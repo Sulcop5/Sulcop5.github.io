@@ -267,7 +267,7 @@
         right: 0;
         height: var(--topbar-height);
         display: grid;
-        grid-template-columns: 1fr auto 1fr;
+        grid-template-columns: auto 1fr;
         align-items: center;
         padding: 0 40px;
         background-color: rgba(255, 255, 251, 0.82);
@@ -278,7 +278,6 @@
       }
 
       .topbar-brand {
-        justify-self: start;
         font-family: var(--font-display);
         font-size: 15px;
         font-weight: 350;
@@ -287,6 +286,7 @@
         text-decoration: none;
         white-space: nowrap;
         line-height: 1.4;
+        text-align: center;
       }
       .topbar-brand__sub {
         display: block;
@@ -298,9 +298,11 @@
       }
 
       .topbar-nav {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
         display: flex;
         align-items: center;
-        justify-content: center;
         gap: 32px;
       }
 
@@ -830,27 +832,40 @@
         font-weight: 300;
         letter-spacing: 0.08em;
         border-top: 1px solid var(--color-border);
-        padding: 48px 20px 36px;
-        line-height: 2.4;
-      }
-      footer::before {
-        content: "∵ ~ ∴ ⊗";
-        display: block;
-        font-size: 14px;
-        letter-spacing: 0.28em;
-        color: var(--color-border);
-        margin-bottom: 20px;
+        padding: 36px 20px 28px;
+        line-height: 1.7;
       }
       footer p {
         margin: 0;
       }
-      footer .footer-note {
-        font-family: var(--font-en);
-        font-size: 12px;
-        font-style: italic;
+      .footer-info {
+        margin-bottom: 12px;
+      }
+      .footer-credit {
+        font-size: 11px;
+        color: var(--color-ink-faint);
+        margin-top: 2px;
+        letter-spacing: 0.06em;
+      }
+      .footer-divider {
+        width: 60px;
+        height: 1px;
+        background: var(--color-border);
+        margin: 0 auto 12px;
+      }
+      .footer-note {
+        font-family: "Nano Old Song", "Kyoka Old Song", var(--font-display);
+        font-size: 15px;
+        font-weight: 400;
+        font-style: normal;
+        color: var(--color-ink-faint);
+        letter-spacing: 0.08em;
+      }
+      .footer-symbols {
+        font-size: 14px;
+        letter-spacing: 0.28em;
         color: var(--color-border);
         margin-top: 8px;
-        letter-spacing: 0.06em;
       }
 
       /* ========================================
@@ -1136,9 +1151,13 @@
 
       <!-- 页脚 -->
       <footer>
-        <p>因果交流电灯 &copy; 2026</p>
-        <p class="footer-note">活きた文字、間のある空間。</p>
-        <p>Powered by GitHub Pages &amp; 明朝体の静けさ.</p>
+        <div class="footer-info">
+          <p>因果交流电灯 &copy; 2026</p>
+          <p class="footer-credit">Powered by GitHub Pages</p>
+        </div>
+        <div class="footer-divider"></div>
+        <p class="footer-note">ふゆから、くるる。</p>
+        <p class="footer-symbols">∵ ~ ∴ ⊗</p>
       </footer>
     </div>
 
