@@ -9,7 +9,15 @@
       href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💡</text></svg>"
     />
 
-    <!-- Font Awesome 6 for brand icons -->
+    <!-- Google Fonts: Shippori Mincho (明朝体) + Cormorant Garamond (英文衬线) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Shippori+Mincho:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome 6 for icons -->
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
@@ -19,31 +27,153 @@
     />
 
     <style>
+      /* ========================================
+         字体生态系统
+         ======================================== */
+
+      /* ---- 本地可变字体映射 ----
+         系统已安装 NotoSerifSC-VF / NotoSerifJP-VF，
+         均为可变字体，支持 weight 200–900。
+         通过 local() 桥接到 CSS font-family 中，
+         让浏览器知道它们是可变字体，可以使用任意中间字重。
+         ---------------------------------------- */
+      @font-face {
+        font-family: "System Serif SC";
+        src: local("Noto Serif SC");
+        font-weight: 200 900;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "System Serif JP";
+        src: local("Noto Serif JP");
+        font-weight: 200 900;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: "System Sans SC";
+        src: local("Noto Sans SC");
+        font-weight: 100 900;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      /* ---- 日式明朝体（优先展示，真正的日本旧字形风格）---- */
+      /* 尚古明朝JP可变 — 支持 weight 200-900，日式字形 */
+      @font-face {
+        font-family: "Shanggu Serif JP";
+        src: local("Shanggu Serif JP VF");
+        font-weight: 200 900;
+        font-style: normal;
+        font-display: swap;
+      }
+      /* 尚古明朝SC可变 — 简中旧字形 */
+      @font-face {
+        font-family: "Shanggu Serif SC";
+        src: local("Shanggu Serif SC VF");
+        font-weight: 200 900;
+        font-style: normal;
+        font-display: swap;
+      }
+      /* 筑紫C旧明朝 Light — 真正的日本フォントワークス明朝 */
+      @font-face {
+        font-family: "Tsukushi Old Mincho";
+        src: local("FOT-TsukuCOldMin Pr6");
+        font-weight: 300;
+        font-style: normal;
+        font-display: swap;
+      }
+      /* 霞鹜致宋MN */
+      @font-face {
+        font-family: "LXGW ZhiSong";
+        src: local("LXGW ZhiSong MN");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+      /* 霞鹜新致宋 */
+      @font-face {
+        font-family: "LXGW Neo ZhiSong";
+        src: local("LXGW Neo ZhiSong");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+      /* 文悦古典明朝 */
+      @font-face {
+        font-family: "Wenyue Classical Mincho";
+        src: local("WenYue GuDianMingChaoTi (Non-Commercial Use)");
+        font-weight: 500;
+        font-style: normal;
+        font-display: swap;
+      }
+      /* 纳米老宋 —— 高自重铅字风格 */
+      @font-face {
+        font-family: "Nano Old Song";
+        src: local("Nano Old Song A"), local("NanoOldSongA-Regular"), local("NanoOldSongA"), local("纳米老宋");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+      /* 京華老宋体 —— 铅字斑驳感 */
+      @font-face {
+        font-family: "Kyoka Old Song";
+        src: local("京華老宋体"), local("Kyoka Old Song"), local("京華老宋體");
+        font-weight: 400;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      /* ---- 本地下载字体 ---- */
+      @font-face {
+        font-family: "ZhuZi Mincho";
+        src: url("fonts/FZFWZhuZiABiaoTMCJW.TTF") format("truetype");
+        font-weight: normal;
+        font-style: normal;
+        font-display: swap;
+      }
       @font-face {
         font-family: "Sarasa Gothic J";
         src: url("fonts/Sarasa Gothic J.ttf") format("truetype");
         font-weight: normal;
         font-style: normal;
-      }
-      @font-face {
-        font-family: "FZFW ZhuZi";
-        src: url("fonts/FZFWZhuZiABiaoTMCJW.TTF") format("truetype");
-        font-weight: normal;
-        font-style: normal;
+        font-display: swap;
       }
 
+      /* ---- 字体栈设计 ----
+         Display (标题/展示): 日式明朝体优先 → 本地可变 → Google Fonts → 系统宋体
+         Body (正文):        霞鹜/尚古 → 本地可变 → Google Fonts → 系统宋体
+         English:            Google Fonts Cormorant Garamond → serif
+         UI (辅助):          本地无衬线可变 → 系统黑体 → sans-serif
+         ---------------------------------------- */
       :root {
-        --bg-color: #fcfaf2;
-        --text-main: #262626;
-        --text-muted: #707c74;
-        --accent-cyan: #0089a7;
-        --accent-amber: #c88a3e;
-        --accent-light: #f0f7f8;
-        --border-color: #c0d6d9;
-        --topbar-height: 62px;
+        /* 展示用 —— 日式明朝体栈 (Light weight preferred) */
+        --font-display: "Shanggu Serif JP", "Tsukushi Old Mincho", "Shanggu Serif SC", "LXGW ZhiSong", "LXGW Neo ZhiSong", "Wenyue Classical Mincho", "System Serif SC", "System Serif JP", "Shippori Mincho", "ZhuZi Mincho", "STSong", "MS Mincho", serif;
+        /* 正文 */
+        --font-body: "LXGW ZhiSong", "LXGW Neo ZhiSong", "Shanggu Serif SC", "System Serif SC", "System Serif JP", "Shippori Mincho", "ZhuZi Mincho", "STSong", serif;
+        /* 英文点缀 */
+        --font-en: "Cormorant Garamond", "Playfair Display", serif;
+        /* UI 辅助 / 标签 */
+        --font-ui: "System Sans SC", "Noto Sans SC", "Sarasa Gothic J", "Microsoft YaHei", sans-serif;
+
+        /* 色彩 —— 传统日本和色 */
+        --color-paper: #FFFFFB;        /* 胡粉 Gofun — 暖纸白 */
+        --color-ink: #2B2B2B;          /* 墨 Sumi — 不纯的黑 */
+        --color-ink-light: #6B6B6B;    /* 淡墨 — 辅助文字 */
+        --color-ink-faint: #A0A0A0;    /* 更淡的墨 — 装饰/水印 */
+        --color-border: #D9D4CE;       /* 利休白茶 — 分隔线 */
+        --color-surface: #F5F2ED;      /* 涩纸色 — 卡片底色 */
+        --color-accent: #393F4C;       /* 蓝铁 Aitetsu — 主点缀 */
+        --color-accent-warm: #8B7355;  /* 煤竹 Susutake — 暖点缀 */
+        --color-accent-bg: rgba(57, 63, 76, 0.04); /* 蓝铁极淡背景 */
+        --topbar-height: 56px;
       }
 
-      * {
+      /* ========================================
+         基础重置
+         ======================================== */
+      *, *::before, *::after {
         box-sizing: border-box;
         margin: 0;
         padding: 0;
@@ -55,64 +185,81 @@
       }
 
       body {
-        font-family:
-          "Sarasa Gothic J",
-          -apple-system,
-          BlinkMacSystemFont,
-          "Segoe UI",
-          Helvetica,
-          Arial,
-          sans-serif;
-        background-color: var(--bg-color);
-        color: var(--text-main);
-        line-height: 1.9;
-        letter-spacing: 0.05em;
-        font-size: 16px;
+        font-family: var(--font-body);
+        background-color: var(--color-paper);
+        color: var(--color-ink);
+        line-height: 2.1;
+        letter-spacing: -0.01em;
+        font-size: 15px;
+        font-weight: 350;
+        font-feature-settings: "palt";
+        text-rendering: optimizeLegibility;
         -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
       }
 
-      /* ===== 动画 ===== */
-      @keyframes fadeInUp {
-        from {
-          opacity: 0;
-          transform: translateY(24px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
+      /* 选中色 */
+      ::selection {
+        background-color: var(--color-accent-warm);
+        color: var(--color-paper);
       }
-      @keyframes shimmer {
-        0%,
-        100% {
-          background-position: -200% 0;
-        }
-        50% {
-          background-position: 200% 0;
-        }
+      ::-moz-selection {
+        background-color: var(--color-accent-warm);
+        color: var(--color-paper);
       }
-      @keyframes pulse-glow {
-        0%,
-        100% {
-          text-shadow: 0 0 0 rgba(0, 137, 167, 0);
-        }
-        50% {
-          text-shadow:
-            0 0 12px rgba(0, 137, 167, 0.25),
-            0 0 24px rgba(0, 137, 167, 0.08);
-        }
+
+      /* 滚动条 —— 和色定制 */
+      ::-webkit-scrollbar {
+        width: 5px;
+        height: 5px;
       }
-      @keyframes float {
-        0%,
-        100% {
-          transform: translateY(0);
-        }
-        50% {
-          transform: translateY(-6px);
+      ::-webkit-scrollbar-track {
+        background: var(--color-paper);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--color-border);
+        border-radius: 3px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--color-ink-faint);
+      }
+      @-moz-document url-prefix() {
+        html {
+          scrollbar-color: var(--color-border) var(--color-paper);
+          scrollbar-width: thin;
         }
       }
 
-      /* ===== 顶部导航栏 ===== */
+      /* ========================================
+         和纸肌理 —— SVG 噪点覆盖层
+         ======================================== */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        pointer-events: none;
+        opacity: 0.04;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+        background-repeat: repeat;
+        background-size: 256px 256px;
+      }
+
+      /* ========================================
+         动效关键帧
+         ======================================== */
+      @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+      @keyframes subtleBreathe {
+        0%, 100% { opacity: 0.55; }
+        50% { opacity: 0.75; }
+      }
+
+      /* ========================================
+         顶部导航栏
+         ======================================== */
       .topbar {
         position: fixed;
         top: 0;
@@ -122,369 +269,605 @@
         display: grid;
         grid-template-columns: 1fr auto 1fr;
         align-items: center;
-        padding: 0 24px;
-        background-color: rgba(252, 250, 242, 0.85);
-        backdrop-filter: blur(12px);
-        -webkit-backdrop-filter: blur(12px);
-        border-bottom: 1px solid var(--border-color);
+        padding: 0 40px;
+        background-color: rgba(255, 255, 251, 0.82);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-bottom: 1px solid var(--color-border);
         z-index: 1000;
       }
 
       .topbar-brand {
         justify-self: start;
-        font-size: 16px;
-        font-weight: 500;
-        letter-spacing: 0.06em;
-        color: var(--text-main);
+        font-family: var(--font-display);
+        font-size: 15px;
+        font-weight: 350;
+        letter-spacing: 0.08em;
+        color: var(--color-ink);
         text-decoration: none;
         white-space: nowrap;
-        text-align: center;
-        line-height: 1.5;
+        line-height: 1.4;
       }
       .topbar-brand__sub {
         display: block;
-        font-size: 11px;
+        font-size: 10px;
         font-weight: 300;
-        letter-spacing: 0.18em;
-        color: var(--text-muted);
-        opacity: 0.55;
+        letter-spacing: 0.2em;
+        color: var(--color-ink-faint);
+        margin-top: 2px;
       }
 
       .topbar-nav {
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: 24px;
+        gap: 32px;
       }
 
       .topbar-nav-link {
-        font-size: 14px;
+        font-size: 13px;
         font-weight: 400;
-        letter-spacing: 0.06em;
-        color: var(--text-muted);
+        letter-spacing: 0.1em;
+        color: var(--color-ink-light);
         text-decoration: none;
-        padding: 6px 0;
-        border-bottom: 2px solid transparent;
+        padding: 4px 0;
         position: relative;
-        transition:
-          color 0.25s ease,
-          border-color 0.25s ease;
+        transition: color 0.6s ease;
       }
-
+      .topbar-nav-link::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 1px;
+        background-color: var(--color-accent);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+      }
       .topbar-nav-link:hover,
       .topbar-nav-link--active {
-        color: var(--accent-cyan);
-        border-bottom-color: var(--accent-cyan);
+        color: var(--color-ink);
+      }
+      .topbar-nav-link:hover::after,
+      .topbar-nav-link--active::after {
+        transform: scaleX(1);
       }
 
       .topbar-social {
-        display: flex;
-        align-items: center;
-        gap: 4px;
-        flex-shrink: 0;
-        justify-self: end;
+        display: none;
       }
 
       .topbar-social-btn {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 40px;
-        height: 40px;
+        width: 36px;
+        height: 36px;
         border-radius: 50%;
         text-decoration: none;
-        color: var(--text-muted);
-        font-size: 20px;
-        transition: all 0.25s ease;
+        color: var(--color-ink-faint);
+        font-size: 18px;
+        transition: all 0.6s ease;
       }
-
       .topbar-social-btn:hover {
-        background-color: var(--accent-light);
-        color: var(--accent-cyan);
+        color: var(--color-ink);
       }
+      .topbar-social-btn--qq:hover { color: #12b7f5; }
+      .topbar-social-btn--github:hover { color: #24292f; }
+      .topbar-social-btn--bilibili:hover { color: #fb7299; }
+      .topbar-social-btn--email:hover { color: #ea4335; }
+      .topbar-social-btn--netease:hover { color: #ec4141; }
 
-      .topbar-social-btn--qq:hover {
-        color: #12b7f5;
-      }
-      .topbar-social-btn--github:hover {
-        color: #24292f;
-      }
-      .topbar-social-btn--bilibili:hover {
-        color: #fb7299;
-      }
-      .topbar-social-btn--email:hover {
-        color: #ea4335;
-      }
-      .topbar-social-btn--netease:hover {
-        color: #ec4141;
-      }
-
-      @media (max-width: 680px) {
-        .topbar-nav {
-          display: none;
-        }
-        .topbar-brand {
-          display: none;
-        }
-        .topbar {
-          justify-content: center;
-        }
-        .topbar-social {
-          margin-left: 0;
-        }
-        h1 {
-          font-size: 24px;
-          letter-spacing: 0.04em;
-        }
-        .h1-sym {
-          margin: 0 4px;
-          font-size: 0.8em;
-        }
-      }
-
-      /* ===== 主体容器 ===== */
+      /* ========================================
+         主体容器
+         ======================================== */
       .container {
-        max-width: 800px;
+        max-width: 720px;
         margin: 0 auto;
-        padding: 24px 24px 80px;
+        padding: 24px 40px 100px;
       }
 
-      /* ===== 个人介绍区域 ===== */
-      header {
+      /* ========================================
+         Hero —— 个人介绍
+         ======================================== */
+      .hero {
+        position: relative;
         text-align: center;
-        padding-top: calc(var(--topbar-height) + 40px);
-        padding-bottom: 56px;
-        border-bottom: 1px solid var(--border-color);
-        margin-bottom: 56px;
+        padding-top: calc(var(--topbar-height) + 72px);
+        padding-bottom: 80px;
+        border-bottom: 1px solid var(--color-border);
+        margin-bottom: 72px;
+      }
+      /* 底部装饰菱形 —— 打断 hero 底边 */
+      .hero::after {
+        content: "◆";
+        position: absolute;
+        bottom: -7px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 10px;
+        color: var(--color-border);
+        background: var(--color-paper);
+        padding: 0 10px;
+        line-height: 1;
+        transition: color 0.8s ease;
+      }
+      .hero:hover::after {
+        color: var(--color-ink-faint);
+      }
+
+      /* 纵书水印 */
+      .hero__watermark {
+        position: absolute;
+        right: -60px;
+        top: calc(var(--topbar-height) + 40px);
+        writing-mode: vertical-rl;
+        font-family: var(--font-display);
+        font-size: 26px;
+        font-weight: 200;
+        letter-spacing: 0.3em;
+        color: var(--color-border);
+        opacity: 0.6;
+        pointer-events: none;
+        user-select: none;
+        animation: subtleBreathe 8s ease-in-out infinite;
+        line-height: 1;
+      }
+      /* 中等屏幕缩小水印 */
+      @media (max-width: 960px) {
+        .hero__watermark {
+          right: 0;
+          font-size: 20px;
+          opacity: 0.40;
+        }
       }
 
       .avatar-container {
-        width: 200px;
-        height: 200px;
-        margin: 0 auto 28px;
-        border: 1px solid var(--border-color);
-        padding: 6px;
-        background-color: #ffffff;
-        border-radius: 4px;
+        width: 140px;
+        height: 140px;
+        margin: 0 auto 36px;
+        border: 1px solid var(--color-border);
+        outline: 1px solid var(--color-border);
+        outline-offset: 5px;
+        padding: 8px;
+        background-color: var(--color-paper);
         transition:
-          transform 0.5s ease,
-          box-shadow 0.5s ease;
-        animation: float 6s ease-in-out infinite;
+          box-shadow 1.2s ease,
+          outline-color 1.2s ease;
       }
       .avatar-container:hover {
-        transform: scale(1.04);
-        box-shadow: 0 8px 32px rgba(0, 137, 167, 0.15);
+        box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+        outline-color: var(--color-ink-faint);
       }
 
       .avatar {
         width: 100%;
         height: 100%;
         object-fit: cover;
+        display: block;
       }
 
-      h1 {
-        font-size: 36px;
-        font-weight: 500;
-        letter-spacing: 0.12em;
-        color: var(--text-main);
-        margin-bottom: 20px;
-        transition: text-shadow 0.5s ease;
+      .hero__name {
+        font-family: var(--font-display);
+        font-size: 60px;
+        font-weight: 200;
+        letter-spacing: 0.16em;
+        color: var(--color-ink);
+        margin-bottom: 8px;
+        line-height: 1.2;
+        transition: opacity 1.5s ease;
       }
-      h1:hover {
-        animation: pulse-glow 2s ease-in-out infinite;
+      .hero__name:hover {
+        opacity: 0.7;
       }
-      .h1-sym {
-        display: inline-block;
-        transition: all 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
-        color: var(--accent-cyan);
+
+      .hero__name-en {
+        font-family: var(--font-en);
+        font-size: 17px;
         font-weight: 300;
-        margin: 0 10px;
+        font-style: italic;
+        letter-spacing: 0.12em;
+        color: var(--color-ink-faint);
+        margin-bottom: 28px;
       }
-      h1:hover .h1-sym--left {
-        transform: translateX(-10px) rotate(-360deg) scale(1.4);
-        color: var(--accent-amber);
+
+      .hero__sym {
+        display: inline-block;
+        color: var(--color-ink-faint);
+        font-weight: 300;
+        margin: 0 8px;
+        font-size: 0.85em;
+        transition: opacity 1.2s ease;
       }
-      h1:hover .h1-sym--right {
-        transform: translateX(10px) rotate(360deg) scale(1.4);
-        color: var(--accent-amber);
+      .hero__name:hover .hero__sym {
+        opacity: 0.35;
       }
 
       .profile-bio {
-        font-size: 17px;
-        color: var(--text-muted);
+        font-size: 15px;
+        color: var(--color-ink-light);
         font-weight: 300;
-        letter-spacing: 0.1em;
-        max-width: 560px;
+        letter-spacing: 0.08em;
+        max-width: 480px;
         margin: 0 auto;
-        line-height: 1.9;
+        line-height: 2.2;
       }
 
-      /* ===== 板块卡片网格 ===== */
+      /* ========================================
+         板块标题
+         ======================================== */
       .section-label {
+        display: none;
         text-align: center;
-        font-size: 26px;
+        font-family: var(--font-ui);
+        font-size: 13px;
         font-weight: 400;
-        letter-spacing: 0.16em;
-        color: var(--text-muted);
-        margin-bottom: 40px;
+        letter-spacing: 0.2em;
+        color: var(--color-ink-faint);
+        margin-bottom: 16px;
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: 18px;
+        gap: 20px;
+        /* 圏点 —— 日文传统着重点，用 minimal dot */
+        -webkit-text-emphasis: dot var(--color-border);
+        text-emphasis: dot var(--color-border);
+        -webkit-text-emphasis-position: over right;
+        text-emphasis-position: over right;
       }
       .section-label::before,
       .section-label::after {
         content: "";
         display: inline-block;
-        width: 48px;
+        width: 40px;
         height: 1px;
-        background: var(--border-color);
+        background: var(--color-border);
         transition:
-          width 0.5s ease,
-          background 0.5s ease;
+          width 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+          background 0.8s ease;
       }
       .section-label:hover::before,
       .section-label:hover::after {
-        width: 64px;
-        background: var(--accent-cyan);
+        width: 56px;
+        background: var(--color-ink-faint);
       }
 
-      .cards-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-        gap: 18px;
-        margin-bottom: 60px;
+      .section-lead {
+        display: none;
+        text-align: center;
+        font-family: var(--font-body);
+        font-size: 14px;
+        font-weight: 300;
+        letter-spacing: 0.06em;
+        color: var(--color-ink-faint);
+        margin-bottom: 56px;
+        line-height: 1.8;
+      }
+
+      /* ========================================
+         社交导航 —— typographish 风格
+         ======================================== */
+      .section-nav {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 32px;
+        margin-bottom: 80px;
+        padding: 24px 0;
+      }
+      .section-nav-link {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+        color: var(--color-ink-faint);
+        padding: 8px 12px;
+        transition:
+          color 0.8s ease,
+          opacity 0.8s ease;
+        position: relative;
+      }
+      .section-nav-link i {
+        font-size: 26px;
+        transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .section-nav-link span {
+        font-family: var(--font-display);
+        font-size: 12px;
+        font-weight: 320;
+        letter-spacing: 0.14em;
+      }
+      .section-nav-link::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%) scaleX(0);
+        width: 24px;
+        height: 1px;
+        background: var(--color-accent);
+        transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .section-nav-link:hover {
+        color: var(--color-ink);
+      }
+      .section-nav-link:hover i {
+        transform: translateY(-2px);
+      }
+      .section-nav-link:hover::after {
+        transform: translateX(-50%) scaleX(1);
+      }
+      .section-nav-link:active {
+        opacity: 0.5;
+      }
+      /* 淡入 */
+      .section-nav-link {
+        animation: fadeIn 1.2s ease both;
+      }
+      .section-nav-link:nth-child(1) { animation-delay: 0.1s; }
+      .section-nav-link:nth-child(2) { animation-delay: 0.2s; }
+      .section-nav-link:nth-child(3) { animation-delay: 0.3s; }
+      .section-nav-link:nth-child(4) { animation-delay: 0.4s; }
+      .section-nav-link:nth-child(5) { animation-delay: 0.5s; }
+
+      /* ========================================
+         卡片列表
+         ======================================== */
+      .cards-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        margin-bottom: 80px;
+        position: relative;
       }
 
       .card {
-        display: block;
+        display: grid;
+        grid-template-columns: 56px 1fr auto;
+        align-items: start;
+        gap: 24px;
         text-decoration: none;
-        padding: 16px 28px;
-        background-color: #ffffff;
-        border: 1px solid var(--border-color);
-        text-align: center;
-        transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
-        animation: fadeInUp 0.6s ease both;
+        padding: 36px 12px 36px 16px;
+        border-bottom: 1px solid var(--color-border);
+        transition:
+          background-color 0.7s ease;
+        animation: fadeIn 1.4s ease both;
+        position: relative;
+        isolation: isolate;
       }
-      .card:nth-child(1) {
-        animation-delay: 0.05s;
+      .card::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 3px;
+        background: var(--color-accent);
+        transform: scaleY(0);
+        transform-origin: top;
+        transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        z-index: 2;
       }
-      .card:nth-child(2) {
-        animation-delay: 0.15s;
+      /* 大字数字水印 —— 老宋铅字 */
+      .card::after {
+        content: var(--card-num, "");
+        position: absolute;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-family: "Nano Old Song", "Kyoka Old Song", "Shanggu Serif JP", "Tsukushi Old Mincho", var(--font-display);
+        font-size: 96px;
+        font-weight: 400;
+        color: var(--color-ink);
+        opacity: 0.04;
+        pointer-events: none;
+        line-height: 1;
+        z-index: 0;
+        user-select: none;
+        transition: opacity 0.8s ease;
       }
-      .card:nth-child(3) {
-        animation-delay: 0.25s;
+      .card:hover::after {
+        opacity: 0.08;
       }
-      .card:nth-child(4) {
-        animation-delay: 0.35s;
+      /* 卡片内容层 —— 确保文字在水印上方 */
+      .card > * {
+        position: relative;
+        z-index: 1;
       }
-      .card:nth-child(5) {
-        animation-delay: 0.45s;
+      .card:nth-child(1) { animation-delay: 0.08s; }
+      .card:nth-child(2) { animation-delay: 0.2s; }
+      .card:nth-child(3) { animation-delay: 0.32s; }
+      .card:nth-child(4) { animation-delay: 0.44s; }
+      .card:nth-child(5) { animation-delay: 0.56s; }
+      .card:first-child {
+        border-top: 1px solid var(--color-border);
+      }
+      /* 极淡的条纹交替 */
+      .card:nth-child(even) {
+        background-color: rgba(57, 63, 76, 0.012);
+      }
+      .card:nth-child(even):hover {
+        background-color: var(--color-accent-bg);
       }
 
       .card:hover {
-        border-color: var(--accent-cyan);
-        background-color: var(--accent-light);
-        transform: translateY(-6px);
-        box-shadow: 0 12px 32px rgba(0, 137, 167, 0.1);
+        background-color: var(--color-accent-bg);
+      }
+      .card:hover::before {
+        transform: scaleY(1);
       }
 
+      /* 卡片序号 */
+      .card-number {
+        font-family: var(--font-display);
+        font-size: 12px;
+        font-weight: 350;
+        font-style: normal;
+        color: var(--color-border);
+        letter-spacing: 0.12em;
+        margin-bottom: 2px;
+        transition: color 0.6s ease;
+        display: block;
+        line-height: 1;
+      }
+      .card:hover .card-number {
+        color: var(--color-accent);
+      }
+
+      /* 图标区 */
       .card-icon {
-        font-size: 45px;
-        margin-bottom: 8px;
-        color: var(--accent-cyan);
-        transition: transform 0.4s ease;
-      }
-      .card:hover .card-icon {
-        transform: scale(1.15);
-      }
-
-      .card-title {
-        font-size: 27px;
-        font-weight: 500;
-        color: var(--text-main);
-        letter-spacing: 0.08em;
-        margin-bottom: 6px;
-      }
-
-      .card-desc {
-        font-size: 15px;
-        color: var(--text-muted);
-        font-weight: 300;
-        letter-spacing: 0.05em;
-        line-height: 1.75;
-      }
-
-      .card-arrow {
-        display: inline-block;
-        margin-top: 10px;
-        font-size: 14px;
-        color: var(--accent-cyan);
-        letter-spacing: 0.08em;
-        transition: transform 0.3s ease;
-      }
-      .card:hover .card-arrow {
-        transform: translateX(4px);
-      }
-
-      /* 未完成提示 */
-      .card--wip {
-        position: relative;
-        overflow: hidden;
-      }
-      .card--wip::after {
-        content: "网页未完成";
-        position: absolute;
-        inset: 0;
         display: flex;
         align-items: center;
         justify-content: center;
-        background: rgba(180, 40, 40, 0.85);
-        color: #fff;
-        font-size: 16px;
-        font-weight: 500;
-        letter-spacing: 0.1em;
-        opacity: 0;
-        transition: opacity 0.3s ease;
-        pointer-events: none;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 1px solid var(--color-border);
+        font-size: 18px;
+        color: var(--color-ink-faint);
+        transition:
+          color 0.6s ease,
+          border-color 0.6s ease,
+          background-color 0.6s ease;
+        flex-shrink: 0;
+        margin-top: 1px;
       }
-      .card--wip:hover::after {
+      .card:hover .card-icon {
+        color: var(--color-accent);
+        border-color: var(--color-accent);
+        background-color: rgba(57, 63, 76, 0.04);
+      }
+
+      /* 内容区 */
+      .card-body {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        min-width: 0;
+      }
+
+      .card-title {
+        font-family: var(--font-display);
+        font-size: 24px;
+        font-weight: 320;
+        color: var(--color-ink);
+        letter-spacing: 0.08em;
+        line-height: 1.3;
+        transition: color 0.6s ease;
+      }
+      .card:hover .card-title {
+        color: var(--color-ink);
+      }
+
+      .card-desc {
+        font-family: var(--font-body);
+        font-size: 14px;
+        color: var(--color-ink-light);
+        font-weight: 300;
+        letter-spacing: 0.04em;
+        line-height: 2;
+      }
+
+      .card-desc small {
+        display: block;
+        font-size: 12px;
+        font-style: italic;
+        color: var(--color-ink-faint);
+        margin-top: 2px;
+        letter-spacing: 0.04em;
+      }
+
+      /* WIP 标签 */
+      .card--wip .card-title::after {
+        content: "未完成";
+        display: inline-block;
+        font-family: var(--font-ui);
+        font-size: 10px;
+        font-weight: 400;
+        letter-spacing: 0.12em;
+        color: var(--color-ink-faint);
+        background: none;
+        border: 1px solid var(--color-border);
+        padding: 2px 8px;
+        margin-left: 12px;
+        vertical-align: middle;
+        position: relative;
+        top: -2px;
+      }
+
+      /* 箭头 */
+      .card-arrow {
+        display: flex;
+        align-items: center;
+        font-size: 15px;
+        color: var(--color-ink-faint);
+        letter-spacing: 0.08em;
+        white-space: nowrap;
+        padding-top: 5px;
+        transition:
+          transform 0.7s cubic-bezier(0.4, 0, 0.2, 1),
+          color 0.6s ease,
+          opacity 0.5s ease;
+        opacity: 0;
+      }
+      .card:hover .card-arrow {
+        transform: translateX(8px);
+        color: var(--color-accent);
         opacity: 1;
       }
 
-      /* ===== 页脚 ===== */
+      /* ========================================
+         页脚
+         ======================================== */
       footer {
         text-align: center;
         font-size: 12px;
-        color: var(--text-muted);
+        color: var(--color-ink-faint);
         font-weight: 300;
-        letter-spacing: 0.06em;
-        border-top: 1px solid var(--border-color);
-        padding-top: 30px;
+        letter-spacing: 0.08em;
+        border-top: 1px solid var(--color-border);
+        padding: 48px 20px 36px;
+        line-height: 2.4;
       }
       footer::before {
         content: "∵ ~ ∴ ⊗";
         display: block;
         font-size: 14px;
-        letter-spacing: 0.2em;
-        color: var(--border-color);
-        margin-bottom: 14px;
+        letter-spacing: 0.28em;
+        color: var(--color-border);
+        margin-bottom: 20px;
+      }
+      footer p {
+        margin: 0;
+      }
+      footer .footer-note {
+        font-family: var(--font-en);
+        font-size: 12px;
+        font-style: italic;
+        color: var(--color-border);
+        margin-top: 8px;
+        letter-spacing: 0.06em;
       }
 
-      /* toast 提示 */
+      /* ========================================
+         Toast 提示
+         ======================================== */
       .toast {
         position: fixed;
         bottom: 80px;
         left: 50%;
         transform: translateX(-50%);
-        background: var(--text-main);
-        color: #fff;
+        background: var(--color-ink);
+        color: var(--color-paper);
         padding: 10px 24px;
-        border-radius: 6px;
         font-size: 13px;
         letter-spacing: 0.06em;
         opacity: 0;
-        transition: opacity 0.3s ease;
+        transition: opacity 0.5s ease;
         pointer-events: none;
         z-index: 3000;
       }
@@ -492,32 +875,73 @@
         opacity: 1;
       }
 
-      h1,
-      h2,
-      h3,
-      .card-title,
-      .section-title,
-      .section-label {
-        font-family:
-          "FZFW ZhuZi",
-          "Sarasa Gothic J",
-          -apple-system,
-          BlinkMacSystemFont,
-          "Segoe UI",
-          Helvetica,
-          Arial,
-          sans-serif;
-      }
-      .card-desc,
-      .profile-bio {
-        font-family:
-          "Sarasa Gothic J",
-          -apple-system,
-          BlinkMacSystemFont,
-          "Segoe UI",
-          Helvetica,
-          Arial,
-          sans-serif;
+      /* ========================================
+         响应式
+         ======================================== */
+      @media (max-width: 780px) {
+        .topbar {
+          padding: 0 20px;
+          justify-content: center;
+        }
+        .topbar-nav {
+          display: none;
+        }
+        .topbar-brand {
+          display: none;
+        }
+        .container {
+          padding: 16px 20px 60px;
+        }
+        .hero__watermark {
+          display: none;
+        }
+        .hero__name {
+          font-size: 36px;
+          font-weight: 250;
+          letter-spacing: 0.1em;
+        }
+        .hero {
+          padding-top: calc(var(--topbar-height) + 40px);
+          padding-bottom: 48px;
+          margin-bottom: 48px;
+        }
+        .card {
+          grid-template-columns: 40px 1fr;
+          gap: 18px;
+          padding: 28px 8px 28px 12px;
+        }
+        .card-number {
+          display: none;
+        }
+        .card::after {
+          display: none;
+        }
+        .card-arrow {
+          display: none;
+        }
+        .card-icon {
+          width: 36px;
+          height: 36px;
+          font-size: 15px;
+        }
+        .card-title {
+          font-size: 20px;
+        }
+        .card-desc {
+          font-size: 13px;
+        }
+        .section-label {
+          margin-bottom: 36px;
+        }
+        .section-nav {
+          gap: 24px;
+        }
+        .section-nav-link i {
+          font-size: 22px;
+        }
+        .section-nav-link span {
+          font-size: 11px;
+        }
       }
     </style>
   </head>
@@ -537,67 +961,48 @@
       </div>
 
       <div class="topbar-social">
-        <!-- GitHub -->
         <a
           href="https://github.com/sulcop5"
           class="topbar-social-btn topbar-social-btn--github"
-          target="_blank"
-          rel="noopener noreferrer"
-          title="GitHub"
-          aria-label="GitHub"
+          target="_blank" rel="noopener noreferrer"
+          title="GitHub" aria-label="GitHub"
         >
           <i class="fa-brands fa-github" aria-hidden="true"></i>
         </a>
-
-        <!-- Bilibili -->
         <a
           href="https://space.bilibili.com/398278423"
           class="topbar-social-btn topbar-social-btn--bilibili"
-          target="_blank"
-          rel="noopener noreferrer"
-          title="哔哩哔哩"
-          aria-label="哔哩哔哩"
+          target="_blank" rel="noopener noreferrer"
+          title="哔哩哔哩" aria-label="哔哩哔哩"
         >
           <i class="fa-brands fa-bilibili" aria-hidden="true"></i>
         </a>
-
-        <!-- QQ -->
         <a
           class="topbar-social-btn topbar-social-btn--qq"
-          title="点击复制QQ号：2263467979"
-          aria-label="复制QQ号"
+          title="点击复制QQ号：2263467979" aria-label="复制QQ号"
           onclick="
             navigator.clipboard.writeText('2263467979');
             var t = document.getElementById('toast');
             t.classList.add('toast--show');
-            setTimeout(function () {
-              t.classList.remove('toast--show');
-            }, 2000);
+            setTimeout(function () { t.classList.remove('toast--show'); }, 2000);
             return false;
           "
           href="javascript:void(0)"
         >
           <i class="fa-brands fa-qq" aria-hidden="true"></i>
         </a>
-
-        <!-- 网易云音乐 -->
         <a
           href="https://y.music.163.com/m/user?id=3384714585"
           class="topbar-social-btn topbar-social-btn--netease"
-          target="_blank"
-          rel="noopener noreferrer"
-          title="网易云音乐"
-          aria-label="网易云音乐"
+          target="_blank" rel="noopener noreferrer"
+          title="网易云音乐" aria-label="网易云音乐"
         >
           <i class="fa-solid fa-music" aria-hidden="true"></i>
         </a>
-
-        <!-- Email -->
         <a
           href="mailto:2263467979@qq.com"
           class="topbar-social-btn topbar-social-btn--email"
-          title="2263467979@qq.com"
-          aria-label="Email"
+          title="2263467979@qq.com" aria-label="Email"
         >
           <i class="fa-solid fa-envelope" aria-hidden="true"></i>
         </a>
@@ -605,90 +1010,135 @@
     </nav>
 
     <div class="container">
-      <!-- ===== 个人介绍 ===== -->
-      <header>
+      <!-- ===== Hero ===== -->
+      <header class="hero">
+        <!-- 纵书水印 -->
+        <div class="hero__watermark" aria-hidden="true">因果交流電灯</div>
+
         <div class="avatar-container">
           <img src="avatar.jpg" alt="因果交流电灯" class="avatar" />
         </div>
-        <h1>
-          <span class="h1-sym h1-sym--left">∵</span>因果交流电灯<span
-            class="h1-sym h1-sym--right"
-            >∴</span
-          >
+        <h1 class="hero__name">
+          <span class="hero__sym">∵</span>因果交流电灯<span class="hero__sym">∴</span>
         </h1>
+        <p class="hero__name-en">Inga Kouryuu Dentou</p>
         <p class="profile-bio">
-          幸せでありますように。<br />
-          <!-- 这里可以放更多个人介绍，比如： -->
-          <!-- 学生 / 开发者 / 喜欢折腾各种东西 -->
+          幸せでありますように。
         </p>
       </header>
 
-      <!-- ===== 板块摘要卡片 ===== -->
+      <!-- ===== 板块卡片 ===== -->
       <main>
         <p class="section-label">探索</p>
+        <p class="section-lead">几个去处，几分在意。</p>
 
-        <div class="cards-grid">
+        <nav class="section-nav">
+          <a href="https://github.com/sulcop5" class="section-nav-link" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-github" aria-hidden="true"></i>
+            <span>GitHub</span>
+          </a>
+          <a href="https://space.bilibili.com/398278423" class="section-nav-link" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-bilibili" aria-hidden="true"></i>
+            <span>Bilibili</span>
+          </a>
+          <a href="#" class="section-nav-link"
+             onclick="navigator.clipboard.writeText('2263467979');var t=document.getElementById('toast');t.classList.add('toast--show');setTimeout(function(){t.classList.remove('toast--show')},2000);return false;">
+            <i class="fa-brands fa-qq" aria-hidden="true"></i>
+            <span>QQ</span>
+          </a>
+          <a href="https://y.music.163.com/m/user?id=3384714585" class="section-nav-link" target="_blank" rel="noopener noreferrer">
+            <i class="fa-solid fa-music" aria-hidden="true"></i>
+            <span>Netease</span>
+          </a>
+          <a href="mailto:2263467979@qq.com" class="section-nav-link">
+            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+            <span>Email</span>
+          </a>
+        </nav>
+
+        <div class="cards-list">
           <!-- 学习笔记 -->
-          <a href="/Notes/" class="card">
+          <a href="/Notes/" class="card" style="--card-num: '壹';">
             <div class="card-icon">
               <i class="fa-solid fa-book" aria-hidden="true"></i>
             </div>
-            <h2 class="card-title">学习笔记</h2>
-            <p class="card-desc">
-              课程笔记、公式集与知识整理。内含有 PDF 和 Markdown 源码。
-            </p>
-            <span class="card-arrow">了解更多 →</span>
+            <div class="card-body">
+              <span class="card-number">No. 01</span>
+              <h2 class="card-title">学习笔记</h2>
+              <p class="card-desc">
+                课程笔记、公式集与知识整理。<small>これらは二十二箇月の/<br>過去とかんずる方角から/<br>紙と鉱質インクをつらね</small>
+              </p>
+            </div>
+            <span class="card-arrow">→</span>
           </a>
 
           <!-- 迫伞部 -->
-          <a href="https://posanbu.github.io/" class="card">
+          <a href="https://posanbu.github.io/" class="card" style="--card-num: '贰';">
             <div class="card-icon">
               <i class="fa-solid fa-umbrella" aria-hidden="true"></i>
             </div>
-            <h2 class="card-title">迫伞部</h2>
-            <p class="card-desc">
-              河豚发电、图片交流、音乐鉴赏、乐谱制作的小团体。官网内有图片、视频、乐谱资源。
-            </p>
-            <span class="card-arrow">官方网站 →</span>
+            <div class="card-body">
+              <span class="card-number">No. 02</span>
+              <h2 class="card-title">迫伞部</h2>
+              <p class="card-desc">
+                河豚发电、图片交流、音乐鉴赏、乐谱制作。<small>神様、どうして私に籠の開け方を教えたのですか。</small>
+              </p>
+            </div>
+            <span class="card-arrow">→</span>
           </a>
 
           <!-- 音乐 -->
-          <a href="/Music/" class="card card--wip">
+          <a href="/Music/" class="card card--wip" style="--card-num: '叁';">
             <div class="card-icon">
               <i class="fa-solid fa-music" aria-hidden="true"></i>
             </div>
-            <h2 class="card-title">音乐</h2>
-            <p class="card-desc">曲目赏析、乐评随感、鉴赏美。</p>
-            <span class="card-arrow">了解更多 →</span>
+            <div class="card-body">
+              <span class="card-number">No. 03</span>
+              <h2 class="card-title">音乐</h2>
+              <p class="card-desc">
+                曲目赏析、乐评随感。<small>Wo die Worte aufhören, fängt die Musik an.</small>
+              </p>
+            </div>
+            <span class="card-arrow">→</span>
           </a>
 
           <!-- Obsidian -->
-          <a href="/Obsidian/" class="card card--wip">
+          <a href="/Obsidian/" class="card card--wip" style="--card-num: '肆';">
             <div class="card-icon">
               <i class="fa-brands fa-markdown" aria-hidden="true"></i>
             </div>
-            <h2 class="card-title">Obsidian</h2>
-            <p class="card-desc">关于 Markdown 使用软件 Obsidian 的教程。</p>
-            <span class="card-arrow">了解更多 →</span>
+            <div class="card-body">
+              <span class="card-number">No. 04</span>
+              <h2 class="card-title">Obsidian</h2>
+              <p class="card-desc">
+                关于 Markdown 笔记软件 Obsidian 的使用教程。<small>Sharpen your thinking.</small>
+              </p>
+            </div>
+            <span class="card-arrow">→</span>
           </a>
 
           <!-- 字体 -->
-          <a href="/Typography/" class="card card--wip">
+          <a href="/Typography/" class="card card--wip" style="--card-num: '伍';">
             <div class="card-icon">
               <i class="fa-solid fa-font" aria-hidden="true"></i>
             </div>
-            <h2 class="card-title">字体</h2>
-            <p class="card-desc">
-              字体鉴赏、排版心得与 CJK 字体相关资源的整理分享。
-            </p>
-            <span class="card-arrow">了解更多 →</span>
+            <div class="card-body">
+              <span class="card-number">No. 05</span>
+              <h2 class="card-title">字体</h2>
+              <p class="card-desc">
+                字体鉴赏、排版心得与 CJK 字体资源整理。<small>美は、物の中に在るのではなく、物と物との間の陰翳、暗がりに在る。</small>
+              </p>
+            </div>
+            <span class="card-arrow">→</span>
           </a>
         </div>
       </main>
 
       <!-- 页脚 -->
       <footer>
-        <p>&copy; 2026 因果交流电灯. Powered by GitHub Pages.</p>
+        <p>因果交流电灯 &copy; 2026</p>
+        <p class="footer-note">活きた文字、間のある空間。</p>
+        <p>Powered by GitHub Pages &amp; 明朝体の静けさ.</p>
       </footer>
     </div>
 
