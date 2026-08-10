@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="495.911376953125" height="90.71426391601562" viewBox="-219.17845153808594 -176.142822265625 495.911376953125 90.71426391601562">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1e1e1e"/></marker></defs>
+<path d="M -182.03573608398438 -116.85714721679688 L 224.25003051757812 -114.57138061523438" stroke="#1e1e1e" stroke-width="2" fill="none" opacity="1.0"/>
+<text x="-199.17845153808594" y="-134.28575134277344" font-size="20" fill="#1e1e1e" text-anchor="start" font-family="sans-serif" opacity="1.0">P(C)</text>
+<text x="195.39297485351562" y="-130.57131958007812" font-size="20" fill="#1e1e1e" text-anchor="start" font-family="sans-serif" opacity="1.0">P(C+1)</text>
+<text x="83.10720825195312" y="-131.7142333984375" font-size="20" fill="#1e1e1e" text-anchor="start" font-family="sans-serif" opacity="1.0">1-α</text>
+<path d="M 105.96426391601562 -116.28565979003906 L 218.53567504882812 -114.57142639160156" stroke="#e03131" stroke-width="2" fill="none" opacity="1.0"/>
+<text x="148.42082977294922" y="-116.02854003906249" font-size="40.11428222656251" fill="#e03131" text-anchor="start" font-family="sans-serif" opacity="1.0">u</text>
+</svg>
