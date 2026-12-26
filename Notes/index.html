@@ -2,6 +2,7 @@
 <html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-81zx8q3sJ21semT+xHsvRdBj+azHafceyAqfUDtKs7M=' 'sha256-xQGNJPZux6YmLm7k75Mc5BAEwtFB/LKWmA/YysCMdPM=' 'sha256-lQQAb0i1anrMyE4ZXBHmxpa1X9zFXDp2B4+LOatkLWM=' 'sha256-osT8xh2Z7T/BNlfkEoYrgnk9Ws4GCcOU56sa+AZUUDc=' 'sha256-A5jSrryGUd6geyRTR5jco93gQ+d+acmQKJrABCT97+Q='">
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
@@ -20,15 +21,16 @@
     <!-- Optional: math rendering. The site works fine without it (raw TeX is shown instead). -->
     <link
       rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css"
+      href="./vendor/katex.min.css"
       crossorigin="anonymous"
     />
     <script
       defer
-      src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"
+      src="./vendor/katex.min.js"
       crossorigin="anonymous"
     ></script>
 
+    <script src="./vendor/purify.min.js"></script>
     <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-6ZPNG4BVK1"></script>
     <script>
@@ -2102,6 +2104,86 @@
         0%, 100% { opacity: 1; }
         50% { opacity: 0.65; }
       }
+      /* 友链样式 —— 页面标题下方 */
+      .friend-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin: 0 0 12px;
+        padding: 4px 0;
+        font-size: 13.5px;
+        color: var(--faint);
+      }
+      .friend-link .fl-label {
+        flex-shrink: 0;
+        color: var(--faint);
+        font-weight: 500;
+        font-size: 12.5px;
+        letter-spacing: 0.04em;
+      }
+      .friend-link a {
+        color: var(--accent);
+        text-decoration: none;
+        font-weight: 500;
+        transition: opacity .2s;
+      }
+      .friend-link a:hover {
+        opacity: 0.7;
+        text-decoration: underline;
+      }
+      /* 友链页面 */
+      .friends-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding: 8px 0;
+      }
+      .friends-card {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 16px 18px;
+        background: var(--card);
+        border-radius: 8px;
+        text-decoration: none;
+        color: var(--ink);
+        transition: box-shadow .2s, transform .2s;
+      }
+      .friends-card:hover {
+        box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+        transform: translateY(-1px);
+      }
+      .friends-card .fc-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: var(--accent);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 17px;
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+      .friends-card .fc-info {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .friends-card .fc-name {
+        font-weight: 600;
+        font-size: 15px;
+      }
+      .friends-card .fc-url {
+        font-size: 13px;
+        color: var(--faint);
+      }
+      .friends-card .fc-desc {
+        font-size: 13px;
+        color: var(--faint);
+        margin-top: 2px;
+      }
     </style>
     <style id="themeVars"></style>
   </head>
@@ -2154,9 +2236,9 @@
         </button>
         <button
           class="rib"
-          id="btnGraph"
-          title="Jump to graph"
-          aria-label="Jump to graph"
+          id="btnFriends"
+          title="友链"
+          aria-label="友链"
         >
           <svg
             width="17"
@@ -2165,11 +2247,11 @@
             fill="none"
             stroke="currentColor"
             stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
           >
-            <circle cx="6" cy="7" r="2.4" />
-            <circle cx="18" cy="9" r="2.4" />
-            <circle cx="11" cy="18" r="2.4" />
-            <path d="m8.2 8.2 7.3 .3M7.3 9.2l2.7 6.6M16.6 11.1l-4 5.3" />
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
           </svg>
         </button>
         <button
@@ -2645,7 +2727,7 @@
               const frag = hash
                 ? `?h=${encodeURIComponent(slugify(hash))}`
                 : "";
-              return `<a class="wiki" data-slug="${note.slug}" href="#/n/${note.slug}${frag}">${text0}</a>`;
+              return `<a class="wiki" data-slug="${esc(note.slug)}" href="#/n/${encodeURIComponent(note.slug)}${frag}">${text0}</a>`;
             },
           );
 
@@ -2845,7 +2927,8 @@
             para.push(line.trim());
             i++;
           }
-          flushPara(para);          // footnotes section
+          flushPara(para);
+          // footnotes section
           if (Object.keys(footnotes).length) {
             out.push(
               '<hr><section class="footnotes"><ol>' +
@@ -2977,8 +3060,18 @@
           tagline: "",
           notes: [],
         };
+        function localAttachment(path) {
+          if (!path) return "";
+          try {
+            const url = new URL(path, location.href);
+            if (url.origin === location.origin && url.protocol === location.protocol &&
+                /^\/Notes\/(files|content\/pdf)\/.+\.(?:pdf|png)$/i.test(url.pathname)) return path;
+          } catch { /* Ignore invalid attachment paths. */ }
+          return "";
+        }
         const notes = (DATA.notes || []).map((n) => ({
           ...n,
+          pdf: localAttachment(n.pdf),
           tags: n.tags || [],
         }));
         const bySlug = new Map(notes.map((n) => [n.slug, n]));
@@ -3055,6 +3148,11 @@
           // slug → H2 heading text that starts unfinished section
           "lagrangian-mechanics": "9 General Relativity",
           // 添加更多笔记: "slug": "章节标题前缀"
+        };
+
+        /* ---------- 友链 ---------- */
+        const FRIEND_LINKS = {
+          "probability-theory": { label: "🔗 友链", url: "https://phiyu.github.io", name: "phiyu.github.io", desc: "于洪飞学长的个人网站" },
         };
 
         /* ---------- themes ---------- */
@@ -3387,7 +3485,7 @@
             kids.forEach((n) => {
               const kid = el("li", "file");
               kid.dataset.slug = n.slug;
-              kid.innerHTML = `<a class="row" href="#/n/${n.slug}">
+              kid.innerHTML = `<a class="row" href="#/n/${encodeURIComponent(n.slug)}">
         ${folderIcon(n.folder || "Notes")}
         <span class="fname">${MD.esc(n.title)}</span></a>`;
               ul.appendChild(kid);
@@ -3427,7 +3525,7 @@
           markActive();
         }
         function markActive() {
-          const slug = (location.hash.match(/^#\/n\/([^?]+)/) || [])[1];
+          const slug = decodeRoute((location.hash.match(/^#\/n\/([^?]+)/) || [])[1] || "");
           document
             .querySelectorAll(".file")
             .forEach((f) =>
@@ -3440,7 +3538,7 @@
 
         /* ---------- shared bits ---------- */
         function cardHTML(n) {
-          return `<a class="card" href="#/n/${n.slug}">
+          return `<a class="card" href="#/n/${encodeURIComponent(n.slug)}">
     <div class="card-top">
       <span class="folder-tag">${MD.esc(n.folder || "Notes")}</span>
     </div>
@@ -3499,7 +3597,7 @@
         <span class="sec-note">${allTags.length} tags</span></div>
       <div class="chips" id="tagChips">
         <button class="chip" data-tag="" aria-pressed="${!activeTag}">All notes <span class="c">${notes.length}</span></button>
-        ${allTags.map(([t, c]) => `<button class="chip" data-tag="${t}" aria-pressed="${activeTag === t}">#${MD.esc(t)} <span class="c">${c}</span></button>`).join("")}
+        ${allTags.map(([t, c]) => `<button class="chip" data-tag="${MD.esc(t)}" aria-pressed="${activeTag === t}">#${MD.esc(t)} <span class="c">${c}</span></button>`).join("")}
       </div>
     </section>
 
@@ -3509,14 +3607,10 @@
       <div class="cards" id="cardGrid"></div>
     </section>
 
-    <section class="sec rise d3" id="graphSec" style="display:none">
-      <div class="sec-head"><span class="sec-title">Link graph</span><span class="sec-rule"></span>
-        <span class="sec-note">Drag a node · click to open</span></div>
-      <div class="graph-shell">
-        <canvas id="graph"></canvas>
-        <div class="graph-legend"><span><i class="hub"></i>Well-connected</span><span><i></i>Note</span>
-        ${orphans.length ? `<span>${orphans.length} unlinked</span>` : ""}</div>
-      </div>
+    <section class="sec rise d3" id="friendsSec">
+      <div class="sec-head"><span class="sec-title">友链</span><span class="sec-rule"></span>
+        <span class="sec-note">Friends & Links</span></div>
+      <div class="friends-list" id="friendsList"></div>
     </section>
 
     <section class="sec rise d4">
@@ -3525,7 +3619,7 @@
         ${recent
           .slice(0, 4)
           .map(
-            (n) => `<a class="bl" href="#/n/${n.slug}">
+            (n) => `<a class="bl" href="#/n/${encodeURIComponent(n.slug)}">
           <b>${MD.esc(n.title)}</b><span>${MD.esc((n.summary || n.plain).slice(0, 140))}…</span>
           <span style="margin-top:6px;font-size:11.5px;color:var(--faint)">${MD.esc(n.folder || "Notes")} · ${fmtDate(n.updated || n.created)}</span></a>`,
           )
@@ -3576,7 +3670,7 @@
         .slice(0, 5)
         .map(
           (n) =>
-            `<li><span class="k" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><a href="#/n/${n.slug}">${MD.esc(n.title)}</a></span><span class="v">${n.in.size}</span></li>`,
+            `<li><span class="k" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><a href="#/n/${encodeURIComponent(n.slug)}">${MD.esc(n.title)}</a></span><span class="v">${n.in.size}</span></li>`,
         )
         .join("")}
     </ul></div>
@@ -3586,7 +3680,7 @@
           .filter((n) => n.pdf)
           .map(
             (n) =>
-              `<li><span class="k" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><a href="#/n/${n.slug}">${MD.esc(n.title)}</a></span><span class="v">PDF</span></li>`,
+              `<li><span class="k" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><a href="#/n/${encodeURIComponent(n.slug)}">${MD.esc(n.title)}</a></span><span class="v">PDF</span></li>`,
           )
           .join("") || '<li><span class="k">No PDFs attached yet</span></li>'
       }
@@ -3595,13 +3689,39 @@
           );
 
           graph.mount();
+
+          // 渲染友链列表
+          const friendsList = $("#friendsList");
+          if (friendsList) {
+            const friends = [
+              { name: "phiyu.github.io",       url: "https://phiyu.github.io",       desc: "于洪飞学长的个人网站", initial: "于" },
+              { name: "futwangalerda.github.io", url: "https://futwangalerda.github.io", desc: "", initial: "F" },
+              { name: "nashchennc.github.io",  url: "https://nashchennc.github.io",  desc: "", initial: "N" },
+              { name: "kclo4-li.github.io",    url: "https://kclo4-li.github.io",    desc: "", initial: "K" },
+              { name: "andrewluan.github.io",  url: "https://andrewluan.github.io",  desc: "", initial: "A" },
+            ];
+            friendsList.innerHTML = friends.map(f => `
+              <a class="friends-card" href="${f.url}" target="_blank" rel="noopener">
+                <div class="fc-avatar">${f.initial}</div>
+                <div class="fc-info">
+                  <span class="fc-name">${f.name}</span>
+                  <span class="fc-desc">${f.desc}</span>
+                </div>
+              </a>
+            `).join("");
+          }
         }
 
         /* ---------- note view ---------- */
         function renderNote(slug, hash) {
           const n = bySlug.get(slug);
           if (!n) return renderMissing(slug);
-          const {html, headings} = MD.parse(n.body, ctx);
+          const {html: raw, headings} = MD.parse(n.body, ctx);
+          const html = DOMPurify.sanitize(raw, {
+            USE_PROFILES: {html: true, svg: true},
+            FORBID_TAGS: ["style", "form", "object", "embed", "iframe", "foreignObject", "use"],
+            ADD_ATTR: ["target"],
+          });
           const sorted = [...notes].sort(byRecent);
           const idx = sorted.findIndex((x) => x.slug === slug);
           const prev = sorted[idx - 1],
@@ -3618,16 +3738,17 @@
           view.innerHTML = `<div class="pad"><div class="wrap">
     <article class="rise">
       <header class="note-head">
-        <div class="note-kicker"><span>${MD.esc(n.folder || "Notes")}</span><span class="sep"></span><span>${n.slug}.md</span></div>
+        <div class="note-kicker"><span>${MD.esc(n.folder || "Notes")}</span><span class="sep"></span><span>${MD.esc(n.slug)}.md</span></div>
         <h1 class="note-title">${MD.esc(n.title)}</h1>
         ${UNFINISHED[n.slug] ? `<div class="unfinished-note-badge">⚠ 本笔记尚未完成</div>` : ""}
+        ${FRIEND_LINKS[n.slug] ? `<div class="friend-link"><span class="fl-label">${FRIEND_LINKS[n.slug].label}</span><a href="${FRIEND_LINKS[n.slug].url}" target="_blank" rel="noopener">${FRIEND_LINKS[n.slug].name}</a> —— ${FRIEND_LINKS[n.slug].desc}</div>` : ""}
         <div class="note-meta">
           <span>Updated ${fmtDate(n.updated || n.created)}</span><span class="sep"></span>
           <span>${readTime(n)} min read</span><span class="sep"></span>
           <span>${n.chars.toLocaleString()} 字符</span><span class="sep"></span>
           <span>${n.out.size} out · ${n.in.size} in</span>
         </div>
-        ${n.tags.length ? `<div class="note-tags">${n.tags.map((t) => `<a class="chip" href="#/tag/${t}">#${MD.esc(t)}</a>`).join("")}</div>` : ""}
+        ${n.tags.length ? `<div class="note-tags">${n.tags.map((t) => `<a class="chip" href="#/tag/${encodeURIComponent(t)}">#${MD.esc(t)}</a>`).join("")}</div>` : ""}
       </header>
 
       ${
@@ -3636,8 +3757,7 @@
         <div class="pdf-ico">PDF</div>
         <div class="pdf-txt"><b>${MD.esc(n.pdf.split("/").pop())}</b><span>Printable version of this note</span></div>
         <button class="btn btn-ghost" id="pdfToggle" type="button">Preview</button>
-        <a class="btn btn-primary" href="${n.pdf}" download
-          onclick="gtag('event','download',{event_category:'pdf',event_label:'${n.pdf.split('/').pop()}'})">
+        <a class="btn btn-primary" href="${MD.esc(n.pdf)}" download data-pdf-download>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"/></svg>
           Download</a>
       </div>
@@ -3654,15 +3774,15 @@
           backs.length
             ? `<div class="backlinks">${backs
                 .map(
-                  (b) => `<a class="bl" href="#/n/${b.slug}">
+                  (b) => `<a class="bl" href="#/n/${encodeURIComponent(b.slug)}">
             <b>${MD.esc(b.title)}</b><span>${mentionSnippet(b, n)}</span></a>`,
                 )
                 .join("")}</div>`
-            : `<p style="color:var(--faint);font-size:13.5px;margin:10px 0 0">Nothing links here yet. Add <code style="font-family:var(--mono);font-size:12px">[[${n.slug}]]</code> in a related note and it will show up.</p>`
+            : `<p style="color:var(--faint);font-size:13.5px;margin:10px 0 0">Nothing links here yet. Add <code style="font-family:var(--mono);font-size:12px">[[${MD.esc(n.slug)}]]</code> in a related note and it will show up.</p>`
         }
         <div class="pager">
-          ${prev ? `<a class="pg" href="#/n/${prev.slug}"><small>← Newer</small><b>${MD.esc(prev.title)}</b></a>` : '<span class="pg ghost"></span>'}
-          ${next ? `<a class="pg next" href="#/n/${next.slug}"><small>Older →</small><b>${MD.esc(next.title)}</b></a>` : '<span class="pg ghost"></span>'}
+          ${prev ? `<a class="pg" href="#/n/${encodeURIComponent(prev.slug)}"><small>← Newer</small><b>${MD.esc(prev.title)}</b></a>` : '<span class="pg ghost"></span>'}
+          ${next ? `<a class="pg next" href="#/n/${encodeURIComponent(next.slug)}"><small>Older →</small><b>${MD.esc(next.title)}</b></a>` : '<span class="pg ghost"></span>'}
         </div>
       </section>
     </article>
@@ -3757,7 +3877,7 @@
   </div></div>`;
           rightPanel(
             `<div class="rblock"><h4>All tags</h4><div class="chips">
-    ${allTags.map(([t, c]) => `<a class="chip" href="#/tag/${t}" ${t === tag ? 'aria-current="page"' : ""}>#${MD.esc(t)} <span class="c">${c}</span></a>`).join("")}
+    ${allTags.map(([t, c]) => `<a class="chip" href="#/tag/${encodeURIComponent(t)}" ${t === tag ? 'aria-current="page"' : ""}>#${MD.esc(t)} <span class="c">${c}</span></a>`).join("")}
   </div></div>`,
             "Tags",
           );
@@ -3794,7 +3914,7 @@
         .map((s) => bySlug.get(s))
         .map(
           (t) =>
-            `<li><span class="k" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><a href="#/n/${t.slug}" class="wiki" data-slug="${t.slug}">${MD.esc(t.title)}</a></span></li>`,
+            `<li><span class="k" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><a href="#/n/${encodeURIComponent(t.slug)}" class="wiki" data-slug="${MD.esc(t.slug)}">${MD.esc(t.title)}</a></span></li>`,
         )
         .join("")}
     </ul></div>`
@@ -3803,7 +3923,7 @@
     ${
       n.tags.length
         ? `<div class="rblock"><h4>Tags</h4><div class="chips">
-      ${n.tags.map((t) => `<a class="chip" href="#/tag/${t}">#${MD.esc(t)}</a>`).join("")}</div></div>`
+      ${n.tags.map((t) => `<a class="chip" href="#/tag/${encodeURIComponent(t)}">#${MD.esc(t)}</a>`).join("")}</div></div>`
         : ""
     }
   `,
@@ -3876,13 +3996,19 @@
           );
         }
         function wirePdf(n) {
+          view.querySelector("[data-pdf-download]")?.addEventListener("click", () => {
+            gtag("event", "download", {event_category: "pdf", event_label: n.pdf.split("/").pop()});
+          });
           const btn = $("#pdfToggle"),
             frame = $("#pdfFrame");
           if (!btn) return;
           btn.addEventListener("click", () => {
             const open = frame.hasAttribute("hidden");
             if (open) {
-              frame.innerHTML = `<iframe src="${n.pdf}" title="PDF preview of ${MD.esc(n.title)}"></iframe>`;
+              const iframe = document.createElement("iframe");
+              iframe.src = n.pdf;
+              iframe.title = "PDF preview of " + n.title;
+              frame.replaceChildren(iframe);
               frame.removeAttribute("hidden");
               btn.textContent = "Hide preview";
             } else {
@@ -4100,11 +4226,11 @@
           toast(`Reading width: ${next}`);
           graph.resize();
         });
-        $("#btnGraph").addEventListener("click", () => {
+        $("#btnFriends").addEventListener("click", () => {
           if (!location.hash.match(/^#\/$|^$/)) {
             location.hash = "#/";
-            setTimeout(() => $("#graphSec") && scrollToEl($("#graphSec")), 90);
-          } else if ($("#graphSec")) scrollToEl($("#graphSec"));
+            setTimeout(() => $("#friendsSec") && scrollToEl($("#friendsSec")), 90);
+          } else if ($("#friendsSec")) scrollToEl($("#friendsSec"));
         });
         $("#btnBack").addEventListener("click", () => history.back());
 
@@ -4351,6 +4477,10 @@
         })();
 
         /* ---------- router ---------- */
+        function decodeRoute(segment) {
+          try { return decodeURIComponent(segment); }
+          catch { return segment; }
+        }
         function route() {
           if (spy) {
             view.removeEventListener("scroll", spy);
@@ -4361,9 +4491,9 @@
           const frag = new URLSearchParams(q).get("h");
           let m;
           if ((m = h.match(/^#\/n\/([^?]+)/)))
-            renderNote(decodeURIComponent(m[1]), frag);
+            renderNote(decodeRoute(m[1]), frag);
           else if ((m = h.match(/^#\/tag\/([^?]+)/)))
-            renderTag(decodeURIComponent(m[1]).toLowerCase());
+            renderTag(decodeRoute(m[1]).toLowerCase());
           else {
             document.title = DATA.name || "Study Vault";
             renderIndex();
