@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="461.51956939697266" height="362.4016423151608" viewBox="-237.71433639526367 -222.00001525878906 461.51956939697266 362.4016423151608">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1e1e1e"/></marker></defs>
+<ellipse cx="-89.71429824829102" cy="-104.85716247558594" rx="97.14285278320312" ry="97.14285278320312" stroke="#1e1e1e" stroke-width="2" fill="none" opacity="1.0"/>
+<path d="M -90.85715103149414 -101.42852783203125 L 164.57152938842773 -101.42852783203125" stroke="#1e1e1e" stroke-width="2" fill="none" opacity="1.0"/>
+<text x="178.85723495483398" y="-100.05703125000002" font-size="37.37143554687498" fill="#1e1e1e" text-anchor="start" font-family="sans-serif" opacity="1.0">q</text>
+<text x="38.85714340209961" y="-108.51430053710936" font-size="34.62861328125002" fill="#1e1e1e" text-anchor="start" font-family="sans-serif" opacity="1.0">d</text>
+<path d="M -50.285709381103516 -109.42852783203125 L -50.285709381103516 -92.28570556640625" stroke="#e03131" stroke-width="4" fill="none" opacity="1.0"/>
+<text x="-81.14285659790039" y="-105.99994506835937" font-size="29.142846679687505" fill="#e03131" text-anchor="start" font-family="sans-serif" opacity="1.0">d'</text>
+<path d="M -217.71433639526367 100.28598022460938 L -185.71433639526367 100.28598022460938" stroke="#1e1e1e" stroke-width="2" fill="none" opacity="1.0"/>
+<path d="M -217.39842510036192 110.1159214899655 L -185.39842510036192 110.1159214899655" stroke="#1e1e1e" stroke-width="2" fill="none" opacity="1.0"/>
+<path d="M -216.8269834499713 120.40162705637175 L -184.8269834499713 120.40162705637175" stroke="#1e1e1e" stroke-width="2" fill="none" opacity="1.0"/>
+<text x="-49.938114981387415" y="-65.26680598671054" font-size="29.224522228506753" fill="#e03131" text-anchor="start" font-family="sans-serif" opacity="1.0">q‘</text>
+</svg>

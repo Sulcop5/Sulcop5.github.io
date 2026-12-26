@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="474.71435546875" height="518.8571166992188" viewBox="-210.57156372070312 -205.42855834960938 474.71435546875 518.8571166992188">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1e1e1e"/></marker></defs>
+<path d="M -172.42855834960938 54 L -172.42855834960938 -185.42855834960938" stroke="#1e1e1e" stroke-width="2" fill="none" opacity="1.0" marker-end="url(#a)"/>
+<path d="M -190.57156372070312 38 L 244.14279174804688 38" stroke="#1e1e1e" stroke-width="2" fill="none" opacity="1.0" marker-end="url(#a)"/>
+<path d="M -135.85726928710938 38.571380615234375 L -30.142974853515625 -136.28582763671875" stroke="#e03131" stroke-width="2" fill="none" opacity="1.0"/>
+<path d="M -29.000030517578125 -135.71435546875 L 171.57131958007812 36.28570556640625" stroke="#e03131" stroke-width="2" fill="none" opacity="1.0"/>
+<path d="M -29.571563720703125 -135.71429443359375 L -29.571563720703125 36.857086181640625" stroke="#e03131" stroke-width="1" fill="none" opacity="1.0"/>
+<text x="-146.57156372070312" y="72.9998779296875" font-size="36" fill="#e03131" text-anchor="start" font-family="sans-serif" opacity="1.0">a</text>
+<text x="166.99978637695312" y="77.99993896484375" font-size="36" fill="#e03131" text-anchor="start" font-family="sans-serif" opacity="1.0">b</text>
+<text x="-37.000030517578125" y="75.0" font-size="36" fill="#e03131" text-anchor="start" font-family="sans-serif" opacity="1.0">c</text>
+<text x="-188.42843627929688" y="113.71438598632812" font-size="28" fill="#1971c2" text-anchor="start" font-family="sans-serif" opacity="1.0">E(X)=(a+b+c)/3</text>
+<text x="-188.42843627929688" y="150.11438598632813" font-size="28" fill="#1971c2" text-anchor="start" font-family="sans-serif" opacity="1.0">Var(X)=(a +b +c -ab-ac-bc)/18</text>
+<text x="-64.00021362304688" y="135.21426391601562" font-size="16" fill="#1971c2" text-anchor="start" font-family="sans-serif" opacity="1.0">2</text>
+<text x="-23.74279022216797" y="134.28573608398438" font-size="16" fill="#1971c2" text-anchor="start" font-family="sans-serif" opacity="1.0">2</text>
+<text x="20.25696563720703" y="135.42849731445312" font-size="16" fill="#1971c2" text-anchor="start" font-family="sans-serif" opacity="1.0">2</text>
+</svg>

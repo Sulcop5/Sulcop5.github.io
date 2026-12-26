@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="292.5714416503906" height="200.5714874267578" viewBox="-223.14288711547852 -308.57135009765625 292.5714416503906 200.5714874267578">
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1e1e1e"/></marker></defs>
+<rect x="-203.14288711547852" y="-246.28573608398438" width="252.57144165039062" height="117.71429443359375" stroke="#1e1e1e" stroke-width="2" fill="none" opacity="1.0"/>
+<path d="M -67.14307022094727 -246.28564453125 L -67.14307022094727 -129.71420288085938" stroke="#1e1e1e" stroke-width="2" fill="none" opacity="1.0"/>
+<path d="M -89.42494333842464 -244.57130432128906 L -89.42494333842464 -127.99986267089844" stroke="#1e1e1e" stroke-width="2" fill="none" opacity="1.0"/>
+<path d="M -174.00024795532227 -163.99990844726562 L -123.14282608032227 -162.85693359375" stroke="#e03131" stroke-width="2" fill="none" opacity="1.0" marker-end="url(#a)"/>
+<path d="M -52.62494865611194 -164.15370693601307 L 40.51811775013806 -164.72505703366932" stroke="#1971c2" stroke-width="2" fill="none" opacity="1.0" marker-end="url(#a)"/>
+<text x="-163.71460342407227" y="-182.05705566406252" font-size="28.22858886718749" fill="#e03131" text-anchor="start" font-family="sans-serif" opacity="1.0">P1</text>
+<text x="-27.021640690388153" y="-179.69998474121095" font-size="28.22858886718749" fill="#1971c2" text-anchor="start" font-family="sans-serif" opacity="1.0">P2</text>
+<text x="-84.17268447875976" y="-220.37138061523436" font-size="23.20000000000001" fill="#1971c2" text-anchor="start" font-family="sans-serif" opacity="1.0">-</text>
+<text x="-84.48219528198241" y="-196.44279174804686" font-size="23.20000000000001" fill="#1971c2" text-anchor="start" font-family="sans-serif" opacity="1.0">-</text>
+<text x="-79.91066207885741" y="-169.01417236328123" font-size="23.20000000000001" fill="#1971c2" text-anchor="start" font-family="sans-serif" opacity="1.0">-</text>
+<text x="-82.19636764526366" y="-145.58564453124998" font-size="23.20000000000001" fill="#1971c2" text-anchor="start" font-family="sans-serif" opacity="1.0">-</text>
+<text x="-88.85754776000977" y="-247.54276123046878" font-size="41.028588867187466" fill="#1971c2" text-anchor="start" font-family="sans-serif" opacity="1.0">σ</text>
+<text x="-83.71448135375977" y="-137.14273071289062" font-size="20" fill="#e03131" text-anchor="start" font-family="sans-serif" opacity="1.0">+</text>
+<text x="-81.21460342407227" y="-207.92843627929688" font-size="20" fill="#e03131" text-anchor="start" font-family="sans-serif" opacity="1.0">+</text>
+<text x="-82.76771926879881" y="-185.58558349609373" font-size="23.20000000000001" fill="#1971c2" text-anchor="start" font-family="sans-serif" opacity="1.0">-</text>
+</svg>

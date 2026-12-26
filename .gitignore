@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+
+public/Notes/vendor/
+tools/notes/index.previous.html
+tools/notes/*.zip
+pixel-diff-out/

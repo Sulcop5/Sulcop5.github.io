@@ -1,0 +1,52 @@
+---
+import SharedHead from '../components/SharedHead.astro';
+import Navigation from '../components/Navigation.astro';
+import '../styles/subsite.css';
+
+interface Props {
+  title: string;
+  heading: string;
+  lead: string;
+  placeholder: string;
+  active?: import('astro').ComponentProps<typeof Navigation>['active'];
+}
+
+const { title, heading, lead, placeholder, active } = Astro.props;
+
+
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+
+    <SharedHead />
+  </head>
+  <body>
+    <nav class="topbar">
+      <a href="/" class="topbar-brand">因果交流电灯</a>
+      <Navigation active={active} />
+      <div class="topbar-social">
+        <a href="https://github.com/sulcop5" class="topbar-social-btn topbar-social-btn--github" target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+        <a href="https://space.bilibili.com/398278423" class="topbar-social-btn topbar-social-btn--bilibili" target="_blank" rel="noopener noreferrer" title="哔哩哔哩" aria-label="哔哩哔哩"><i class="fa-brands fa-bilibili" aria-hidden="true"></i></a>
+        <a href="https://qm.qq.com/q/ScSc6UMCoq" class="topbar-social-btn topbar-social-btn--qq" target="_blank" rel="noopener noreferrer" title="点击链接加我为QQ好友" aria-label="QQ"><i class="fa-brands fa-qq" aria-hidden="true"></i></a>
+        <a href="https://y.music.163.com/m/user?id=3384714585" class="topbar-social-btn" target="_blank" rel="noopener noreferrer" title="网易云音乐" aria-label="网易云音乐"><i class="fa-solid fa-music" aria-hidden="true"></i></a>
+        <a href="mailto:2263467979@qq.com" class="topbar-social-btn topbar-social-btn--email" title="2263467979@qq.com" aria-label="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
+      </div>
+    </nav>
+
+    <div class="container">
+      <div class="page-header">
+        <h1>{heading}</h1>
+        <p>{lead}</p>
+      </div>
+      <main>
+        <div class="placeholder-box">{placeholder}</div>
+      </main>
+      <footer><p>&copy; 2026 因果交流电灯. Powered by GitHub Pages.</p></footer>
+    </div>
+  </body>
+</html>

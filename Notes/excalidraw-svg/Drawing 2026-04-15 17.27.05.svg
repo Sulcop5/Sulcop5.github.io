@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="671.4287719726562" height="314.857177734375" viewBox="-296.7500305175781 -267.7142639160156 671.4287719726562 314.857177734375">
-<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1e1e1e"/></marker></defs>
-<rect x="-276.7500305175781" y="-244.2856903076172" width="180" height="246.2856903076172" stroke="#1e1e1e" stroke-width="2" fill="none" opacity="1.0"/>
-<path d="M -90.75003051757812 -122.09393382764321 L 109.53567504882812 -154.57138061523438" stroke="#1e1e1e" stroke-width="2" fill="none" opacity="1.0" marker-end="url(#a)"/>
-<rect x="111.82156372070312" y="-247.71426391601562" width="242.857177734375" height="274.857177734375" stroke="#1e1e1e" stroke-width="2" fill="none" opacity="1.0"/>
-<text x="31.250091552734375" y="-217.42857360839844" font-size="20" fill="#1e1e1e" text-anchor="start" font-family="sans-serif" opacity="1.0">123哒哒哒</text>
-</svg>

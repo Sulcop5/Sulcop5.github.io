@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="593.1429290771484" height="219.7143096923828" viewBox="-321.8927917480469 -162.16515350341797 593.1429290771484 219.7143096923828">
-<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#1e1e1e"/></marker></defs>
-<rect x="-301.8927917480469" y="-142.16515350341797" width="273.1430358886719" height="178.85720825195312" stroke="#1e1e1e" stroke-width="2" fill="none" opacity="1.0"/>
-<rect x="-21.892898559570312" y="-141.30805206298828" width="273.1430358886719" height="178.85720825195312" stroke="#1e1e1e" stroke-width="2" fill="none" opacity="1.0"/>
-<text x="-217.89279174804688" y="-34.50807342529292" font-size="57.94284667968755" fill="#1e1e1e" text-anchor="start" font-family="sans-serif" opacity="1.0">墙1</text>
-<text x="78.10708618164062" y="-38.050950622558624" font-size="58.39999999999997" fill="#1e1e1e" text-anchor="start" font-family="sans-serif" opacity="1.0">墙2</text>
-</svg>

@@ -1,0 +1,240 @@
+---
+import SharedHead from '../components/SharedHead.astro';
+import Navigation from '../components/Navigation.astro';
+import '../styles/main.css';
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>因果交流电灯 | 个人空间</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💡</text></svg>"
+    />
+
+    <!-- Google Fonts: Shippori Mincho (明朝体) + Cormorant Garamond (英文衬线) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Shippori+Mincho:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <SharedHead />
+  </head>
+  <body>
+    <!-- ===== 顶部导航栏 ===== -->
+    <nav class="topbar">
+      <a href="/" class="topbar-brand"
+        >因果交流电灯<span class="topbar-brand__sub">∵ ~ ∴ ⊗</span></a
+      >
+
+      <Navigation />
+
+      <div class="topbar-social">
+        <a
+          href="https://github.com/sulcop5"
+          class="topbar-social-btn topbar-social-btn--github"
+          target="_blank" rel="noopener noreferrer"
+          title="GitHub" aria-label="GitHub"
+        >
+          <i class="fa-brands fa-github" aria-hidden="true"></i>
+        </a>
+        <a
+          href="https://space.bilibili.com/398278423"
+          class="topbar-social-btn topbar-social-btn--bilibili"
+          target="_blank" rel="noopener noreferrer"
+          title="哔哩哔哩" aria-label="哔哩哔哩"
+        >
+          <i class="fa-brands fa-bilibili" aria-hidden="true"></i>
+        </a>
+        <a
+          class="topbar-social-btn topbar-social-btn--qq"
+          title="点击复制QQ号：2263467979" aria-label="复制QQ号"
+          data-copy-qq
+          href="#"
+        >
+          <i class="fa-brands fa-qq" aria-hidden="true"></i>
+        </a>
+        <a
+          href="https://y.music.163.com/m/user?id=3384714585"
+          class="topbar-social-btn topbar-social-btn--netease"
+          target="_blank" rel="noopener noreferrer"
+          title="网易云音乐" aria-label="网易云音乐"
+        >
+          <i class="fa-solid fa-music" aria-hidden="true"></i>
+        </a>
+        <a
+          href="mailto:2263467979@qq.com"
+          class="topbar-social-btn topbar-social-btn--email"
+          title="2263467979@qq.com" aria-label="Email"
+        >
+          <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+        </a>
+      </div>
+    </nav>
+
+    <div class="container">
+      <!-- ===== Hero ===== -->
+      <header class="hero">
+        <!-- 纵书水印 -->
+        <div class="hero__watermark" aria-hidden="true">因果交流電灯</div>
+
+        <div class="avatar-container">
+          <img src="/avatar.jpg" alt="因果交流电灯" class="avatar" />
+        </div>
+        <h1 class="hero__name">
+          <span class="hero__sym">∵</span>因果交流电灯<span class="hero__sym">∴</span>
+        </h1>
+        <p class="hero__name-en">Inga Kouryuu Dentou</p>
+        <p class="profile-bio">
+          幸せでありますように。
+        </p>
+      </header>
+
+      <!-- ===== 板块卡片 ===== -->
+      <main>
+        <p class="section-label">探索</p>
+        <p class="section-lead">几个去处，几分在意。</p>
+
+        <nav class="section-nav">
+          <a href="https://github.com/sulcop5" class="section-nav-link" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-github" aria-hidden="true"></i>
+            <span>GitHub</span>
+          </a>
+          <a href="https://space.bilibili.com/398278423" class="section-nav-link" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-bilibili" aria-hidden="true"></i>
+            <span>Bilibili</span>
+          </a>
+          <a href="#" class="section-nav-link"
+             data-copy-qq>
+            <i class="fa-brands fa-qq" aria-hidden="true"></i>
+            <span>QQ</span>
+          </a>
+          <a href="https://y.music.163.com/m/user?id=3384714585" class="section-nav-link" target="_blank" rel="noopener noreferrer">
+            <i class="fa-solid fa-music" aria-hidden="true"></i>
+            <span>Netease</span>
+          </a>
+          <a href="mailto:2263467979@qq.com" class="section-nav-link">
+            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+            <span>Email</span>
+          </a>
+        </nav>
+
+        <div class="cards-list">
+          <!-- 学习笔记 -->
+          <a href="/Notes/" class="card" style="--card-num: '壹';">
+            <div class="card-icon">
+              <i class="fa-solid fa-book" aria-hidden="true"></i>
+            </div>
+            <div class="card-body">
+              <span class="card-number">No. 01</span>
+              <h2 class="card-title">学习笔记</h2>
+              <p class="card-desc">
+                课程笔记、公式集与知识整理。<small>これらは二十二箇月の/<br>過去とかんずる方角から/<br>紙と鉱質インクをつらね</small>
+              </p>
+            </div>
+            <span class="card-arrow">→</span>
+          </a>
+
+          <!-- 迫伞部 -->
+          <a href="https://posanbu.github.io/" class="card" style="--card-num: '贰';">
+            <div class="card-icon">
+              <i class="fa-solid fa-umbrella" aria-hidden="true"></i>
+            </div>
+            <div class="card-body">
+              <span class="card-number">No. 02</span>
+              <h2 class="card-title">迫伞部</h2>
+              <p class="card-desc">
+                河豚发电、图片交流、音乐鉴赏、乐谱制作。<small>神様、どうして私に籠の開け方を教えたのですか。</small>
+              </p>
+            </div>
+            <span class="card-arrow">→</span>
+          </a>
+
+          <!-- 音乐 -->
+          <a href="/Music/" class="card card--wip" style="--card-num: '叁';">
+            <div class="card-icon">
+              <i class="fa-solid fa-music" aria-hidden="true"></i>
+            </div>
+            <div class="card-body">
+              <span class="card-number">No. 03</span>
+              <h2 class="card-title">音乐</h2>
+              <p class="card-desc">
+                曲目赏析、乐评随感。<small>Wo die Worte aufhören, fängt die Musik an.</small>
+              </p>
+            </div>
+            <span class="card-arrow">→</span>
+          </a>
+
+          <!-- Obsidian -->
+          <a href="/Obsidian/" class="card card--wip" style="--card-num: '肆';">
+            <div class="card-icon">
+              <i class="fa-brands fa-markdown" aria-hidden="true"></i>
+            </div>
+            <div class="card-body">
+              <span class="card-number">No. 04</span>
+              <h2 class="card-title">Obsidian</h2>
+              <p class="card-desc">
+                关于 Markdown 笔记软件 Obsidian 的使用教程。<small>Sharpen your thinking.</small>
+              </p>
+            </div>
+            <span class="card-arrow">→</span>
+          </a>
+
+          <!-- 字体 -->
+          <a href="/Typography/" class="card card--wip" style="--card-num: '伍';">
+            <div class="card-icon">
+              <i class="fa-solid fa-font" aria-hidden="true"></i>
+            </div>
+            <div class="card-body">
+              <span class="card-number">No. 05</span>
+              <h2 class="card-title">字体</h2>
+              <p class="card-desc">
+                字体鉴赏、排版心得与 CJK 字体资源整理。<small>美は、物の中に在るのではなく、物と物との間の陰翳、暗がりに在る。</small>
+              </p>
+            </div>
+            <span class="card-arrow">→</span>
+          </a>
+        </div>
+      </main>
+
+      <!-- 页脚 -->
+      <footer>
+        <div class="footer-info">
+          <p>因果交流电灯 &copy; 2026</p>
+          <p class="footer-credit">Powered by GitHub Pages</p>
+        </div>
+        <div class="footer-divider"></div>
+        <p class="footer-note">ふゆから、くるる。</p>
+        <p class="footer-symbols">∵ ~ ∴ ⊗</p>
+      </footer>
+    </div>
+
+    <div class="toast" id="toast" role="status">QQ号已复制：2263467979</div>
+    <script is:inline>
+      {
+        const toast = document.getElementById('toast');
+        const success = toast.textContent;
+        let timer;
+        for (const link of document.querySelectorAll('[data-copy-qq]')) {
+          link.addEventListener('click', async (event) => {
+            event.preventDefault();
+            try {
+              await navigator.clipboard.writeText('2263467979');
+              toast.textContent = success;
+            } catch {
+              toast.textContent = '复制失败，请手动复制 QQ 号：2263467979';
+            }
+            clearTimeout(timer);
+            toast.classList.add('toast--show');
+            timer = setTimeout(() => toast.classList.remove('toast--show'), 2000);
+          });
+        }
+      }
+    </script>
+  </body>
+</html>

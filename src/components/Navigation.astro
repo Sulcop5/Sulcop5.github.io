@@ -1,0 +1,16 @@
+---
+const nav = [
+  { label: '学习笔记', href: '/Notes/', key: 'Notes' },
+  { label: '迫伞部', href: 'https://posanbu.github.io/', key: 'posanbu' },
+  { label: '音乐', href: '/Music/', key: 'Music' },
+  { label: 'Obsidian', href: '/Obsidian/', key: 'Obsidian' },
+  { label: '字体', href: '/Typography/', key: 'Typography' },
+] as const;
+interface Props { active?: typeof nav[number]["key"] }
+const {active} = Astro.props;
+---
+      <div class="topbar-nav">
+        {nav.map((item) => (
+          <a href={item.href} aria-current={item.key === active ? "page" : undefined} class={item.key === active ? 'topbar-nav-link topbar-nav-link--active' : 'topbar-nav-link'}>{item.label}</a>
+        ))}
+      </div>
