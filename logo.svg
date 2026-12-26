@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2048 2048" fill="none" stroke-width="116" stroke-linejoin="round" stroke-linecap="round">
+  <style>
+    .compact { display: none }
+    /* Top and both lower bar ends share a radius around the canvas center. */
+    @media (max-width: 24px) {
+      .full { display: none }
+      .compact { display: inline }
+    }
+    @media (prefers-color-scheme: dark) {
+      svg:not([data-tone]) #bulb { stroke: #82d5b5 }
+      svg:not([data-tone]) #sprout { stroke: #bad2aa }
+    }
+  </style>
+  <g id="bulb" stroke="#20382f">
+    <path class="full" d="M1024 128C694 128 427 395 427 725C427 885 477 996 574 1114C673 1234 721 1325 721 1451C721 1515 765 1560 829 1560H1219C1283 1560 1327 1515 1327 1451C1327 1325 1375 1234 1474 1114C1571 996 1621 885 1621 725C1621 395 1354 128 1024 128Z M794 1725H1254 M794 1889.98H1254"/>
+    <path class="compact" transform="scale(128)" stroke-width="1.3" d="M8 .75A5.25 5.25 0 0 0 2.75 6C2.75 8.2 5.5 8.6 5.5 10.5Q5.5 11.3 6.3 11.3H9.7Q10.5 11.3 10.5 10.5C10.5 8.6 13.25 8.2 13.25 6A5.25 5.25 0 0 0 8 .75Z M6 13.2H10 M6.5 15.093H9.5"/>
+  </g>
+  <g id="sprout" stroke="#869982">
+    <path class="full" d="M1024 1186V1070C1024 877 909 754 733 749Q740 937 919 987 M1024 1070C1024 877 1139 754 1315 749Q1308 937 1129 987"/>
+    <path class="compact" transform="scale(128)" stroke-width="1.2" d="M8 9V7.5Q8 4.5 5.25 4.5Q5.25 6.5 7 7 M8 7.5Q8 4.5 10.75 4.5Q10.75 6.5 9 7"/>
+  </g>
+</svg>
