@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 144">
+  <defs>
+    <linearGradient id="light" x1="0" y1=".2" x2=".9" y2=".7">
+      <stop stop-color="#f4f1e9"/><stop offset="1" stop-color="#b4b1aa"/>
+    </linearGradient>
+    <linearGradient id="ink" x1=".2" y1="0" x2=".9" y2=".7">
+      <stop stop-color="#393837"/><stop offset="1" stop-color="#807e7a"/>
+    </linearGradient>
+    <path id="stone" d="M120 10Q123 7 127 10L145 28Q154 55 164 76Q166 80 162 82Q148 91 145 112Q144 117 139 116L103 108L77 82Q74 79 77 75Q91 54 92 37Z"/>
+    <clipPath id="outline"><use href="#stone"/></clipPath>
+  </defs>
+  <g fill="none" stroke="#302e27" opacity=".45">
+    <path d="M31 37.5H192M59 108.5H217M92.5 20V122M145.5 8V127M164.5 52V96M52 77L120 10"/>
+  </g>
+  <g clip-path="url(#outline)">
+    <use href="#stone" fill="url(#light)"/>
+    <path fill="#8e8b86" d="M123 7L128 60L101 75L89 36Z"/>
+    <path fill="#d1cec5" d="M123 7Q106 29 101 75L89 36Z"/>
+    <path fill="#696862" d="M89 35L101 75L71 81Z"/>
+    <path fill="#a7a49d" d="M145 28L155 83L168 78Z"/>
+    <path fill="url(#ink)" d="M71 81L101 74Q117 60 128 59L166 80L143 122L99 111Z"/>
+    <path fill="#302f2e" d="M71 81L101 74Q110 78 117 111L96 111Z"/>
+    <path fill="#54534f" d="M101 74Q119 77 146 119L117 111Q110 78 101 74"/>
+    <path fill="#98978f" d="M128 59L166 80L145 119Q145 83 128 59"/>
+    <path fill="#f4f1e9" opacity=".45" d="M128 59L144 29L150 71Z"/>
+  </g>
+  <use href="#stone" fill="none" stroke="#302e27" stroke-opacity=".76"/>
+  <path d="M0 88.5H240" stroke="#302e27" opacity=".68"/>
+  <ellipse cx="120" cy="131" rx="17" ry="4" fill="#214c3d"/>
+</svg>
