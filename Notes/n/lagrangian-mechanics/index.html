@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-palette="topaz" data-tone="jade">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-BFw4HC/K3dAAvi2wAjasWU86bFukHYEH1hAUo9OH6oI='">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+    <title>拝啓、送るよリリィ · 因果交流电灯</title>
+    <meta name="description" content="一份从变分法讲起的经典力学笔记。沿着最小作用量原理，讨论位形空间、对称性与守恒律。">
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-6ZPNG4BVK1"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-6ZPNG4BVK1");
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/logo.svg?v=6">
+
+    <script type="module" src="/_astro/NotesLayout.astro_astro_type_script_index_0_lang.BU96-iER.js"></script>
+  <link rel="stylesheet" href="/_astro/NotesLayout.CetMRR11.css"></head>
+  <body class="reading" data-left="off" data-right="off" data-width="normal" data-active="lagrangian-mechanics" data-notes="[{&quot;slug&quot;:&quot;atomic-physics&quot;,&quot;title&quot;:&quot;理论控也能记住的量子物理公式&quot;,&quot;folder&quot;:&quot;原子物理&quot;,&quot;order&quot;:9,&quot;tags&quot;:[&quot;原子物理&quot;,&quot;公式集&quot;],&quot;created&quot;:&quot;2026-03-23&quot;,&quot;updated&quot;:&quot;2026-12-25&quot;,&quot;pdf&quot;:&quot;/Notes/files/理论控也能记住的原子物理公式.pdf&quot;,&quot;summary&quot;:&quot;从 Rutherford 散射、黑体辐射和 Bohr 模型讲起，整理原子能级、外磁场效应、X 射线与分子光谱公式。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:1108,&quot;chars&quot;:10261,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;linear-algebra-1&quot;,&quot;title&quot;:&quot;理论控也能看懂的线代笔记（上）&quot;,&quot;folder&quot;:&quot;线性代数&quot;,&quot;order&quot;:6,&quot;tags&quot;:[&quot;线性代数&quot;,&quot;课程笔记&quot;],&quot;created&quot;:&quot;2025-06-19&quot;,&quot;updated&quot;:&quot;2026-10-15&quot;,&quot;pdf&quot;:&quot;/Notes/files/理论控也能看懂的线代笔记 Ver 1.2.pdf&quot;,&quot;summary&quot;:&quot;从解线性方程组出发，依次引入向量组和线性空间，再回过头看矩阵怎样描述线性变换。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:1527,&quot;chars&quot;:12021,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;linear-algebra-2&quot;,&quot;title&quot;:&quot;理论控也能看懂的线代笔记（下）&quot;,&quot;folder&quot;:&quot;线性代数&quot;,&quot;order&quot;:7,&quot;tags&quot;:[&quot;线性代数&quot;,&quot;课程笔记&quot;],&quot;created&quot;:&quot;2025-06-19&quot;,&quot;updated&quot;:&quot;2026-10-15&quot;,&quot;pdf&quot;:&quot;/Notes/files/理论控也能看懂的线代笔记 Ver 1.2.pdf&quot;,&quot;summary&quot;:&quot;从迹、行列式与秩入手，讨论矩阵相似和 Jordan 标准形，再用内积空间理解实对称矩阵与二次型。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:3709,&quot;chars&quot;:32563,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;probability-distributions&quot;,&quot;title&quot;:&quot;概率论分布速查表&quot;,&quot;folder&quot;:&quot;概率统计&quot;,&quot;order&quot;:5,&quot;tags&quot;:[&quot;概率统计&quot;,&quot;速查表&quot;],&quot;created&quot;:&quot;2026-01-09&quot;,&quot;updated&quot;:&quot;2026-07-26&quot;,&quot;pdf&quot;:&quot;/Notes/files/概率论分布速查表.png&quot;,&quot;summary&quot;:&quot;对照常见离散分布和连续分布的参数、概率公式、期望与方差，附正态分布的线性变换性质。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:55,&quot;chars&quot;:397,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;probability-theory&quot;,&quot;title&quot;:&quot;Q 酱的概统笔记（概率论）&quot;,&quot;folder&quot;:&quot;概率统计&quot;,&quot;order&quot;:1,&quot;tags&quot;:[&quot;概率统计&quot;,&quot;课程笔记&quot;],&quot;created&quot;:&quot;2026-01-06&quot;,&quot;updated&quot;:&quot;2026-07-21&quot;,&quot;pdf&quot;:&quot;/Notes/files/Q 酱的概统笔记 v2.3.pdf&quot;,&quot;summary&quot;:&quot;从古典概率和条件概率出发，介绍随机变量、常见分布与数字特征，最后讨论大数定律和中心极限定理。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:2641,&quot;chars&quot;:17371,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;mathematical-statistics&quot;,&quot;title&quot;:&quot;Q 酱的概统笔记（数理统计）&quot;,&quot;folder&quot;:&quot;概率统计&quot;,&quot;order&quot;:2,&quot;tags&quot;:[&quot;概率统计&quot;,&quot;课程笔记&quot;],&quot;created&quot;:&quot;2026-01-06&quot;,&quot;updated&quot;:&quot;2026-07-21&quot;,&quot;pdf&quot;:&quot;/Notes/files/Q 酱的概统笔记 v2.3.pdf&quot;,&quot;summary&quot;:&quot;怎样从样本推断总体？从抽样分布讲到点估计与区间估计，再比较参数检验和非参数检验。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:2814,&quot;chars&quot;:19210,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;optics-formulas&quot;,&quot;title&quot;:&quot;理论控也能记住的光学公式&quot;,&quot;folder&quot;:&quot;光学&quot;,&quot;order&quot;:8,&quot;tags&quot;:[&quot;光学&quot;,&quot;公式集&quot;],&quot;created&quot;:&quot;2025-11-22&quot;,&quot;updated&quot;:&quot;2026-07-21&quot;,&quot;pdf&quot;:&quot;/Notes/files/理论控也能记住的光学公式 v1.3.pdf&quot;,&quot;summary&quot;:&quot;从光线成像到干涉、衍射和偏振，按几何光学与波动光学的脉络整理常用公式。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:1198,&quot;chars&quot;:11889,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;lagrangian-mechanics&quot;,&quot;title&quot;:&quot;拝啓、送るよリリィ&quot;,&quot;folder&quot;:&quot;理论力学&quot;,&quot;order&quot;:4,&quot;tags&quot;:[&quot;理论力学&quot;,&quot;课程笔记&quot;],&quot;created&quot;:&quot;2025-09-22&quot;,&quot;updated&quot;:&quot;2026-07-15&quot;,&quot;pdf&quot;:&quot;&quot;,&quot;summary&quot;:&quot;一份从变分法讲起的经典力学笔记。沿着最小作用量原理，讨论位形空间、对称性与守恒律。&quot;,&quot;unfinished&quot;:&quot;9 General Relativity&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:1553,&quot;chars&quot;:20243,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;thermodynamics-formulas&quot;,&quot;title&quot;:&quot;理论控也能记住的热学公式&quot;,&quot;folder&quot;:&quot;热学&quot;,&quot;order&quot;:10,&quot;tags&quot;:[&quot;热学&quot;,&quot;公式集&quot;],&quot;created&quot;:&quot;2025-06-14&quot;,&quot;updated&quot;:&quot;2026-03-17&quot;,&quot;pdf&quot;:&quot;/Notes/files/理论控也能记住的热学公式 v1.0.pdf&quot;,&quot;summary&quot;:&quot;用热力学第一、第二定律描述宏观过程，再从分子速率分布出发，整理气体输运和相变的常用公式。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:485,&quot;chars&quot;:5119,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;laplace-transform&quot;,&quot;title&quot;:&quot;拉普拉斯变换速查表&quot;,&quot;folder&quot;:&quot;复变函数&quot;,&quot;order&quot;:3,&quot;tags&quot;:[&quot;复变函数&quot;,&quot;速查表&quot;],&quot;created&quot;:&quot;2025-12-24&quot;,&quot;updated&quot;:&quot;2025-12-31&quot;,&quot;pdf&quot;:&quot;/Notes/files/拉普拉斯.png&quot;,&quot;summary&quot;:&quot;按求导、积分和乘除运算整理变换规则，附常用函数与拉普拉斯变换的对照表。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:3,&quot;chars&quot;:24,&quot;mentions&quot;:[],&quot;snippets&quot;:{}}]">
+    <div class="app">
+      <nav class="ribbon scroll" aria-label="笔记工具">
+  <div class="ribbon-head">
+    <button type="button" class="mark" title="打开笔记目录" aria-label="打开笔记目录" aria-controls="fileTree">
+      <img src="/Notes/avatar.jpg" alt="" class="mark-img">
+    </button>
+    <button id="closeTree" type="button" aria-controls="fileTree" title="收起左侧栏" aria-label="收起左侧栏" inert>
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 12H4m7-7-7 7 7 7"></path>
+      </svg>
+    </button>
+  </div>
+  <button id="btnLeft" aria-controls="fileTree" class="rib" type="button" title="笔记目录" aria-label="笔记目录">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"></path>
+    </svg>
+  </button>
+  <button id="btnSearch" aria-controls="fileTree" class="rib" type="button" title="搜索笔记" aria-label="搜索笔记">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6"></path>
+    </svg>
+  </button>
+  <button id="btnOutline" class="rib" type="button" title="文章大纲" aria-label="文章大纲">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M8 6h13M8 12h13M8 18h13M3 6h.2M3 12h.2M3 18h.2"></path>
+    </svg>
+  </button>
+  <button id="btnLinks" class="rib" type="button" title="入链与出链" aria-label="入链与出链">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07L12 5M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07L12 19"></path>
+    </svg>
+  </button>
+  <button id="btnFriends" class="rib" type="button" title="友链" aria-label="友链">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M14 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM3 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1M17 5a3.5 3.5 0 0 1 0 7M20 15q2 1 2 5"></path>
+    </svg>
+  </button>
+  <div class="rib-sp"></div>
+  <button id="btnType" class="rib" type="button" title="正文字号与阅读宽度" aria-label="正文字号与阅读宽度" aria-haspopup="dialog">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M2 19 7.5 5 13 19M4 14h7M16 11q5-2 5 2v6m0-5c-8-1-6 8 0 4"></path>
+    </svg>
+  </button>
+  <button id="btnAppear" class="rib" type="button" title="切换主题" aria-label="切换主题" aria-haspopup="dialog">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 2a10 10 0 1 0 0 20c2 0 2.6-1.5 1.7-3-1.6-2.7.2-4 2.3-4h2a4 4 0 0 0 4-4c0-5-5-9-10-9Z"></path>
+      <path stroke-width="3" d="M6.5 12h.01M9 7.5h.01M14 6.5h.01M18 10h.01"></path>
+    </svg>
+  </button>
+  <a class="rib home-link" href="/" title="返回个人主页" aria-label="返回个人主页">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 10 12 3l9 7v10H15v-7H9v7H3Z"></path>
+    </svg>
+  </a>
+</nav>
+<aside class="side side-l" id="fileTree" aria-label="笔记导航">
+  <div id="navigator">
+    <div class="scroll" id="folders"></div>
+    <div class="list-head">
+      <strong id="folderName"></strong>
+      <select id="kind" aria-label="资料类型">
+        <option value="">全部类型</option>
+      </select>
+    </div>
+    <div class="scroll" id="files"></div>
+  </div>
+  <div id="searchPane" inert>
+    <input type="search" id="palInput" autocomplete="off" placeholder="搜索笔记、章节或正文" aria-label="搜索笔记、章节或正文">
+    <div id="resultCount" role="status"></div>
+    <div id="results" class="scroll"></div>
+  </div>
+</aside>
+      <main class="main">
+        <div id="view" class="view scroll">
+          
+  <div class="pad">
+    <div class="wrap">
+      <article class="rise">
+        <header class="note-head">
+          <div class="note-kicker">
+            <a href="/Notes/">全部笔记</a>　/　理论力学
+          </div>
+          <h1 class="note-title">拝啓、送るよリリィ</h1>
+          <div class="unfinished-note-badge">⚠ 本笔记尚未完成</div>
+          
+          <div class="note-meta">
+            <span title="按原稿创建日期估算">发布于 2025.09.22</span>
+            <span class="sep"></span>
+            <span>更新于 2026.07.15</span>
+            <span class="sep"></span>
+            <span>20,243 字符</span>
+            <a class="note-category" href="/Notes/#/tag/%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0">
+              课程笔记
+            </a>
+          </div>
+        </header>
+        
+        <div class="md" id="mdBody" data-headings="[{&quot;id&quot;:&quot;1-变分法&quot;,&quot;level&quot;:2,&quot;text&quot;:&quot;1 变分法&quot;},{&quot;id&quot;:&quot;11-分部积分&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;1.1 分部积分&quot;},{&quot;id&quot;:&quot;12-边界项&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;1.2 边界项&quot;},{&quot;id&quot;:&quot;13-euler-lagrange-方程&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;1.3 Euler - Lagrange 方程&quot;},{&quot;id&quot;:&quot;2-位形空间&quot;,&quot;level&quot;:2,&quot;text&quot;:&quot;2 位形空间&quot;},{&quot;id&quot;:&quot;211-位形&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;2.1.1 位形&quot;},{&quot;id&quot;:&quot;212-世界线&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;2.1.2 世界线&quot;},{&quot;id&quot;:&quot;22-laplace-妖-cauchy-lipschitz-定理&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;2.2 Laplace 妖; Cauchy - Lipschitz 定理&quot;},{&quot;id&quot;:&quot;221-广义坐标&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;2.2.1 广义坐标&quot;},{&quot;id&quot;:&quot;222-cauchy-lipschitz-定理&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;2.2.2 Cauchy - Lipschitz 定理&quot;},{&quot;id&quot;:&quot;223-laplace-s-demon&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;2.2.3 Laplace 's Demon&quot;},{&quot;id&quot;:&quot;23-相空间&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;2.3 相空间&quot;},{&quot;id&quot;:&quot;24-newton-的破与立&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;2.4 Newton 的破与立&quot;},{&quot;id&quot;:&quot;241-牛一&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;2.4.1 牛一&quot;},{&quot;id&quot;:&quot;242-牛二&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;2.4.2 牛二&quot;},{&quot;id&quot;:&quot;243-牛三&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;2.4.3 牛三&quot;},{&quot;id&quot;:&quot;25-时空观&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;2.5 时空观&quot;},{&quot;id&quot;:&quot;251-galileo-时空&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;2.5.1 Galileo 时空&quot;},{&quot;id&quot;:&quot;252-minkowski-时空&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;2.5.2 Minkowski 时空&quot;},{&quot;id&quot;:&quot;3-最小作用量原理&quot;,&quot;level&quot;:2,&quot;text&quot;:&quot;3 最小作用量原理&quot;},{&quot;id&quot;:&quot;31-作用量&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;3.1 作用量&quot;},{&quot;id&quot;:&quot;32-运动方程&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;3.2 运动方程&quot;},{&quot;id&quot;:&quot;33-广义动量&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;3.3 广义动量&quot;},{&quot;id&quot;:&quot;34-线元&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;3.4 线元&quot;},{&quot;id&quot;:&quot;35-粒子的4-速度&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;3.5 粒子的4-速度&quot;},{&quot;id&quot;:&quot;36-三维相对论时空&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;3.6 三维相对论时空&quot;},{&quot;id&quot;:&quot;37-非相对论极限&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;3.7 非相对论极限&quot;},{&quot;id&quot;:&quot;38-外场中的粒子&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;3.8 外场中的粒子&quot;},{&quot;id&quot;:&quot;39-电磁场中的粒子&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;3.9 电磁场中的粒子&quot;},{&quot;id&quot;:&quot;310-引力场&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;3.10 引力场&quot;},{&quot;id&quot;:&quot;311-非相对论时空总述&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;3.11 非相对论时空总述&quot;},{&quot;id&quot;:&quot;4-对称性和守恒律&quot;,&quot;level&quot;:2,&quot;text&quot;:&quot;4 对称性和守恒律&quot;},{&quot;id&quot;:&quot;41-运动常数&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;4.1 运动常数&quot;},{&quot;id&quot;:&quot;42-退耦&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;4.2 退耦&quot;},{&quot;id&quot;:&quot;43-广义动量&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;4.3 广义动量&quot;},{&quot;id&quot;:&quot;44-理解-何为常数&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;4.4 理解: 何为常数 ?&quot;},{&quot;id&quot;:&quot;45-hamiltonian&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;4.5 Hamiltonian&quot;},{&quot;id&quot;:&quot;5-对称性-和-守恒量&quot;,&quot;level&quot;:2,&quot;text&quot;:&quot;5 对称性 和 守恒量&quot;},{&quot;id&quot;:&quot;51-从普通函数说起&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;5.1 从普通函数说起&quot;},{&quot;id&quot;:&quot;52-何为变换&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;5.2 何为变换?&quot;},{&quot;id&quot;:&quot;53-noether-定理&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;5.3 Noether 定理&quot;},{&quot;id&quot;:&quot;531-正确的变分&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;5.3.1 正确的变分&quot;},{&quot;id&quot;:&quot;532-参数的约定&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;5.3.2 参数的约定&quot;},{&quot;id&quot;:&quot;533-noethers-theorem&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;5.3.3 Noether's theorem&quot;},{&quot;id&quot;:&quot;6-辅助变量&quot;,&quot;level&quot;:2,&quot;text&quot;:&quot;6 辅助变量&quot;},{&quot;id&quot;:&quot;61-完整约束&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;6.1 完整约束&quot;},{&quot;id&quot;:&quot;62-约束条件&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;6.2 约束条件&quot;},{&quot;id&quot;:&quot;7-dalembert-原理&quot;,&quot;level&quot;:2,&quot;text&quot;:&quot;7 d'Alembert' 原理&quot;},{&quot;id&quot;:&quot;71-数学表述&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;7.1 数学表述&quot;},{&quot;id&quot;:&quot;72-jourdains-原理&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;7.2 Jourdain's 原理&quot;},{&quot;id&quot;:&quot;73-gauss-最小约束原理&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;7.3 Gauss 最小约束原理&quot;},{&quot;id&quot;:&quot;8-天体&quot;,&quot;level&quot;:2,&quot;text&quot;:&quot;8 天体&quot;},{&quot;id&quot;:&quot;81-粒子与青鸟&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;8.1 粒子与青鸟&quot;},{&quot;id&quot;:&quot;82-退耦&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;8.2 退耦&quot;},{&quot;id&quot;:&quot;83-守恒量们&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;8.3 守恒量们&quot;},{&quot;id&quot;:&quot;84-binet-方程&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;8.4 Binet 方程&quot;},{&quot;id&quot;:&quot;85-有效势&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;8.5 有效势&quot;},{&quot;id&quot;:&quot;86-kepler-问题&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;8.6 Kepler 问题&quot;},{&quot;id&quot;:&quot;87-bertrands-theorem&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;8.7 Bertrand‘s Theorem&quot;},{&quot;id&quot;:&quot;88-laplace-runge-lenz-矢量&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;8.8 Laplace - Runge - Lenz 矢量&quot;},{&quot;id&quot;:&quot;89-运动常数-隐藏的联系&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;8.9 运动常数; 隐藏的联系&quot;},{&quot;id&quot;:&quot;810-动量空间&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;8.10 动量空间&quot;},{&quot;id&quot;:&quot;9-general-relativity&quot;,&quot;level&quot;:2,&quot;text&quot;:&quot;9 General Relativity&quot;},{&quot;id&quot;:&quot;91-刻画流形的度规&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;9.1 刻画流形的度规&quot;},{&quot;id&quot;:&quot;92-einstein-field-equations&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;9.2 Einstein Field Equations&quot;},{&quot;id&quot;:&quot;921-poisson-方程的局限&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;9.2.1 Poisson 方程的局限&quot;},{&quot;id&quot;:&quot;922-引力消逝之日&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;9.2.2 引力消逝之日&quot;},{&quot;id&quot;:&quot;923-the-schwarzschild-solution&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;9.2.3 The Schwarzschild Solution&quot;},{&quot;id&quot;:&quot;93-拉氏量&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;9.3 拉氏量&quot;}]"><div class="math-block" data-tex="\boldsymbol{\because\ \therefore\ \sim\ \otimes}" data-display="1">\boldsymbol{\because\ \therefore\ \sim\ \otimes}</div>
+<p>本笔记大部分基于高显《经典力学》, 参考袁业飞老师的课堂笔记和朗道《力学》. <img src="/Notes/assets/拝啓、送るよリリィ/拝啓、送るよリリィ.png" alt="拝啓、送るよリリィ.png" loading="lazy" width="500"></p>
+<h2 id="1-变分法">1 变分法<a class="anchor" href="#1-变分法" aria-label="Link to section">#</a></h2>
+<h3 id="11-分部积分">1.1 分部积分<a class="anchor" href="#11-分部积分" aria-label="Link to section">#</a></h3>
+<p>我们可以暂且简单理解为:</p>
+<div class="math-block" data-tex="\mathop{}\!\mathrm{\delta}f'=-\frac{\mathop{}\!\mathrm{d}}{\mathop{}\!\mathrm{d}t}\mathop{}\!\mathrm{\delta}f" data-display="1">\mathop{}\!\mathrm{\delta}f'=-\frac{\mathop{}\!\mathrm{d}}{\mathop{}\!\mathrm{d}t}\mathop{}\!\mathrm{\delta}f</div>
+<h3 id="12-边界项">1.2 边界项<a class="anchor" href="#12-边界项" aria-label="Link to section">#</a></h3>
+<p>对于泛函导数的计算而言, 我们其实可以默认地丢掉边界项 (即 <span class="math" data-tex="L">L</span> 可以相差一个全积分). 其实在上面的运算中我们已经使用过这些法则. 在变分中, 两个积分相差一个边界项用符号 <span class="math" data-tex="\simeq">\simeq</span><code>\simeq</code> 表示.</p>
+<div class="math-block" data-tex="L_{1}\simeq L_{2}\Leftrightarrow L_{1}=L_{2}+\frac{\mathop{}\!\mathrm{d}F}{\mathop{}\!\mathrm{d}t}" data-display="1">L_{1}\simeq L_{2}\Leftrightarrow L_{1}=L_{2}+\frac{\mathop{}\!\mathrm{d}F}{\mathop{}\!\mathrm{d}t} </div>
+<p>同样地, 积分的上下界我们也经常省略.</p>
+<h3 id="13-euler-lagrange-方程">1.3 Euler - Lagrange 方程<a class="anchor" href="#13-euler-lagrange-方程" aria-label="Link to section">#</a></h3>
+<p>基于变分法, 我们就可以推导出, 泛函取极值的必要条件是:</p>
+<div class="math-block" data-tex="-\frac{\mathop{}\!\mathrm{\delta}S}{\mathop{}\!\mathrm{\delta}f}\equiv \boxed{\frac{\mathop{}\!\mathrm{d}}{\mathop{}\!\mathrm{d}t}\left( \frac{ \partial L }{ \partial f' }  \right)-\frac{ \partial L }{ \partial f }}=0" data-display="1">-\frac{\mathop{}\!\mathrm{\delta}S}{\mathop{}\!\mathrm{\delta}f}\equiv \boxed{\frac{\mathop{}\!\mathrm{d}}{\mathop{}\!\mathrm{d}t}\left( \frac{ \partial L }{ \partial f' }  \right)-\frac{ \partial L }{ \partial f }}=0</div>
+<h2 id="2-位形空间">2 位形空间<a class="anchor" href="#2-位形空间" aria-label="Link to section">#</a></h2>
+<h4 id="211-位形">2.1.1 位形<a class="anchor" href="#211-位形" aria-label="Link to section">#</a></h4>
+<p>力学问题研究的是物理系统的位形随时间的演化. 力学的范畴在这一概念下得到了极大的延拓. 它再也不是我们初中和高中所学的"研究物理在三维直角坐标系里运动"这类的问题. "位形"的概念可以是平直坐标系中的坐标, 可以是球坐标系或者柱坐标系中的坐标, 可以是抛物坐标系中的坐标... 上面这些仍是仿射空间. 我们还能继续深入: 其可以包含速度, 包含角速度, 包含任一位置的导数等. 而如何描述位形? 由此我们自然引出了<strong>广义坐标</strong>. 它定义为: 任何一组能够唯一确定某个位形的独立参数. 位形空间的维数即是独立广义坐标的个数.</p>
+<h4 id="212-世界线">2.1.2 世界线<a class="anchor" href="#212-世界线" aria-label="Link to section">#</a></h4>
+<p>位形空间和时间轴合在一起构成更大的空间. 随着时间的演化，位形空间中的点在这个空间中也扫出一个一维流形<sup class="footnote" id="fnref-1"><a href="#fn-1">1</a></sup>, 它被称作世界线 (world line).</p>
+<h3 id="22-laplace-妖-cauchy-lipschitz-定理">2.2 Laplace 妖; Cauchy - Lipschitz 定理<a class="anchor" href="#22-laplace-妖-cauchy-lipschitz-定理" aria-label="Link to section">#</a></h3>
+<h4 id="221-广义坐标">2.2.1 广义坐标<a class="anchor" href="#221-广义坐标" aria-label="Link to section">#</a></h4>
+<p>理论上我们需要了解一个坐标的无穷阶导数, 才能真正地预测一个系统未来的所有发展. 然而, 对于一般的物理系统, 根据现有的物理规律可知, 二阶及以上的导数都完全的由函数在某点的值和其一阶导数决定:</p>
+<div class="math-block" data-tex="f^{(i)}=F_{i}(\boldsymbol{q},\dot{\boldsymbol{q}}),\quad i=2,3\dots" data-display="1">f^{(i)}=F_{i}(\boldsymbol{q},\dot{\boldsymbol{q}}),\quad i=2,3\dots </div>
+<p>从这个意义上来说, 知道了<strong>广义坐标</strong>与<strong>广义速度</strong>, 就可以完全确定一个系统的演化.</p>
+<h4 id="222-cauchy-lipschitz-定理">2.2.2 Cauchy - Lipschitz 定理<a class="anchor" href="#222-cauchy-lipschitz-定理" aria-label="Link to section">#</a></h4>
+<p>不过这需要以下的条件:</p>
+<ol><li>"力"由且仅由广义坐标与广义速度决定;</li><li>力是连续的;</li><li>力是 Lipschitz 的.</li></ol>
+<p>若违反了 Lipschitz 条件, 我们可以构造出知名的 Norton's Dome (诺顿穹顶) 反例.</p>
+<h4 id="223-laplace-s-demon">2.2.3 Laplace 's Demon<a class="anchor" href="#223-laplace-s-demon" aria-label="Link to section">#</a></h4>
+<p>若有一个智者, 它在宇宙的某一瞬间, 精确地知道宇宙中每一个原子的位置和动量; 它能够在一瞬间之内解出所有的微分方程, 那么:</p>
+<blockquote><p>*对于这个智者来说, 没有什么是模糊不清的, 未来就像过去一样, 清晰地呈现在它的眼前.</p>
+<p>過去は未来  未来は今*</p></blockquote>
+<h3 id="23-相空间">2.3 相空间<a class="anchor" href="#23-相空间" aria-label="Link to section">#</a></h3>
+<p>既然知道了某一时刻的广义坐标和广义速度, 就知道了此后系统所有的演化信息, 这称为系统的<strong>状态</strong>. 物理系统所有可能状态的集合, 就被称为"相空间".</p>
+<div class="math-block" data-tex="\begin{aligned}
+&amp;\boldsymbol{D'ou venons-nous?}&nbsp; &amp; \textbf{我们从哪里来?} &amp; \quad\to \mathbf{q_{0}}\\
+&amp;\boldsymbol{Que sommes-nous?}&nbsp; &amp; \textbf{我们是谁?}\\
+&amp;\boldsymbol{Ou allons-nous?}&nbsp; &amp; \textbf{我们往哪里去?} &amp; \quad\to\mathbf{\dot{q}_{0}}\\
+\end{aligned}" data-display="1">\begin{aligned}
+&amp;\boldsymbol{D'ou venons-nous?}&nbsp; &amp; \textbf{我们从哪里来?} &amp; \quad\to \mathbf{q_{0}}\\
+&amp;\boldsymbol{Que sommes-nous?}&nbsp; &amp; \textbf{我们是谁?}\\
+&amp;\boldsymbol{Ou allons-nous?}&nbsp; &amp; \textbf{我们往哪里去?} &amp; \quad\to\mathbf{\dot{q}_{0}}\\
+\end{aligned}</div>
+<p>相空间是 Hamilton 力学的核心概念. 目前仅需有了解, 等到 Hamilton 力学开始时再来看, 会有新一番感受.</p>
+<h3 id="24-newton-的破与立">2.4 Newton 的破与立<a class="anchor" href="#24-newton-的破与立" aria-label="Link to section">#</a></h3>
+<p>惯性参考系是这样一类参考系, 在其中无法通过任何物理规律与现象, 来区分时空中的绝对时刻, 绝对位置和绝对方向. 昨日 今日 明日, 每日的物理规律时时统一; 上海 纽约 东京, 每地的物理规律处处相同; 朝东 朝南 朝西, 各个方向毫无区别. <strong>Newton 三定律, 只不过是定义了这样的经典时空结构而已.</strong></p>
+<h4 id="241-牛一">2.4.1 牛一<a class="anchor" href="#241-牛一" aria-label="Link to section">#</a></h4>
+<p>第一定律描述的, 不应是所谓"物体的懒惰", 而是关于参考系的断言. 它指出:</p>
+<ol><li>存在惯性参考系;</li><li>惯性系的时空具有以下性质:</li><li>时间是均匀的;</li><li>空间是均匀的;</li><li>空间是各向同性的.</li></ol>
+<h4 id="242-牛二">2.4.2 牛二<a class="anchor" href="#242-牛二" aria-label="Link to section">#</a></h4>
+<p>在初高中时, 我们会认为牛一是牛二的一个推广; 我们赞美牛二, 而觉得牛一没什么大不了的. 而现在, 貌似牛二才是大不了的那个?</p>
+<blockquote><p>力是什么? 力是质量乘以加速度. 为什么有加速度? 因为受力.</p>
+<p>质量是什么? 是密度与体积的乘积. 物质的密度又怎么测量? 只能通过测量密度.</p></blockquote>
+<p>当我们从测量的角度出发时, 我们当然可以说这是一个循环定义. 虽然牛二的确符合 Mach 所批判的一样, 不过它真的一文不值吗? 不. 牛二实际上告诉了我们下面两点极其重要的事情:</p>
+<ol><li><strong>宇宙是二阶的.</strong> 瞬间施加的相互作用不会改变位置和速度, 只能改变位置的二阶导数. 这也即下面两点:</li><li>位置和速度关于时间连续.</li><li>我们仅需知道坐标和其一阶导数, 即可知道系统的状态.</li><li><strong>什么是惯性质量</strong>. 牛二里的 <span class="math" data-tex="m">m</span> 看似不起眼, 实际上却同牛一一样具有许多关键的性质, 如: 标量性, 常数性, 线性性. 这些性质将会在某些理论中被推翻.</li></ol>
+<p>牛二可以看作是将相互作用与几何运动联系起来的唯一桥梁.</p>
+<h4 id="243-牛三">2.4.3 牛三<a class="anchor" href="#243-牛三" aria-label="Link to section">#</a></h4>
+<p>牛三则讲述了另一个对称性: <strong>相互作用势能的空间平移对称性</strong>. 若空间是均匀的, 那么势能只能依赖于两个粒子之间的相对距离 <span class="math" data-tex="|\vec{r_{1}}-\vec{r_{2}}|">|\vec{r_{1}}-\vec{r_{2}}|</span>, 而不依赖于它们之间的绝对坐标.</p>
+<h3 id="25-时空观">2.5 时空观<a class="anchor" href="#25-时空观" aria-label="Link to section">#</a></h3>
+<p>这里我们仅简述时空观, 具体的时空观念需在下面的章节中展开.</p>
+<h4 id="251-galileo-时空">2.5.1 Galileo 时空<a class="anchor" href="#251-galileo-时空" aria-label="Link to section">#</a></h4>
+<p>Galileo 时空观即所谓的绝对时空观. 其认为时间与空间是完全独立和分离的. 时间是一维的 均匀的 无限的, 与空间和物质运动都没有关系. 可以写成四维形式:</p>
+<div class="math-block" data-tex="x^\mu\to\tilde{x}^\mu=\Gamma^\mu{}_\nu x^\nu" data-display="1">x^\mu\to\tilde{x}^\mu=\Gamma^\mu{}_\nu x^\nu</div>
+<p>其矩阵表示如下:</p>
+<div class="math-block" data-tex="\Gamma^\mu{}_\nu=\begin{pmatrix}1&amp;0&amp;0&amp;0\\v^1&amp;1&amp;0&amp;0\\v^2&amp;0&amp;1&amp;0\\v^3&amp;0&amp;0&amp;1\end{pmatrix}" data-display="1">\Gamma^\mu{}_\nu=\begin{pmatrix}1&amp;0&amp;0&amp;0\\v^1&amp;1&amp;0&amp;0\\v^2&amp;0&amp;1&amp;0\\v^3&amp;0&amp;0&amp;1\end{pmatrix}</div>
+<p>我们将在之后探讨 Galileo 群的深刻内涵</p>
+<h4 id="252-minkowski-时空">2.5.2 Minkowski 时空<a class="anchor" href="#252-minkowski-时空" aria-label="Link to section">#</a></h4>
+<p>我们取直角坐标:</p>
+<div class="math-block" data-tex="\{x^\mu\}=\{x^0,x^1,x^2,x^3\}=\{ct,x,y,z\}" data-display="1">\{x^\mu\}=\{x^0,x^1,x^2,x^3\}=\{ct,x,y,z\}</div>
+<p>在闵氏时空中, 不变量线元表示为:</p>
+<div class="math-block" data-tex="\mathrm{d}s^2=\eta_{\mu\nu}\mathrm{d}x^\mu\mathrm{d}x^\nu" data-display="1">\mathrm{d}s^2=\eta_{\mu\nu}\mathrm{d}x^\mu\mathrm{d}x^\nu</div>
+<p>其中 <span class="math" data-tex="\eta_{\mu \nu}=\mathrm{diag}(-1,1,1,1)">\eta_{\mu \nu}=\mathrm{diag}(-1,1,1,1)</span>, 它的符号为 <span class="math" data-tex="+2">+2</span>. (待拓充)</p>
+<h2 id="3-最小作用量原理">3 最小作用量原理<a class="anchor" href="#3-最小作用量原理" aria-label="Link to section">#</a></h2>
+<blockquote><p>假设有一个叫哈密顿的人，对牛顿力学一无所知.但是哈密顿做了很多次竖直抛小球的实验，并将小球的高度 <span class="math" data-tex="z">z</span> 与时间 <span class="math" data-tex="t">t</span> 的关系画在一个图上. 哈密顿发现了一个基本事实: 若 <span class="math" data-tex="t_{1}">t_{1}</span> 时刻从高度 <span class="math" data-tex="z=0">z=0</span> 抛出, 在 <span class="math" data-tex="t_2">t_2</span> 时刻小球到达某个高度, 则小球的运动轨迹是"唯一"确定的. 换句话说, 只要小球是 在 <span class="math" data-tex="t_{2}">t_{2}</span> 时刻到达某个高度，那么它一定是沿着图中的实线轨迹运动的. 而虚线轨迹, 虽然也满足同样的端点条件, 却从来没被观测到, 即并没有真实发生. 虽然哈密顿还不知道这些真实轨迹是什么曲线, 但是关键在于: 其是唯一的. 或许存在一个原理，给每条世界线一个"指标", 就能判断众多的路径中哪一条是被自然所选择的. 我们称其为<strong>作用量</strong>.</p></blockquote>
+<h3 id="31-作用量">3.1 作用量<a class="anchor" href="#31-作用量" aria-label="Link to section">#</a></h3>
+<p>在给定时刻 <span class="math" data-tex="t_1">t_1</span> 和 <span class="math" data-tex="t_2">t_2</span> 的位形 <span class="math" data-tex="\{\boldsymbol{q}\left(t_1\right)\}">\{\boldsymbol{q}\left(t_1\right)\}</span> 和 <span class="math" data-tex="\left\{\boldsymbol{q}\left(t_2\right)\right\}">\left\{\boldsymbol{q}\left(t_2\right)\right\}</span> 确定，则联结这两个时刻位形之间的每条"可能"的轨迹 <span class="math" data-tex="\left\{\boldsymbol{q}\left(t\right)\right\}">\left\{\boldsymbol{q}\left(t\right)\right\}</span> 都对应一个数, 记作 <span class="math" data-tex="S">S</span>, 称为该系统的作用量.</p>
+<div class="math-block" data-tex="\boxed{S\left[\boldsymbol{q}\right]=\int_{t_1}^{t_2}\mathrm{d}tL\left(t,\boldsymbol{q},\dot{\boldsymbol{q}}\right)}" data-display="1">\boxed{S\left[\boldsymbol{q}\right]=\int_{t_1}^{t_2}\mathrm{d}tL\left(t,\boldsymbol{q},\dot{\boldsymbol{q}}\right)}</div>
+<p>这里的"可能"如何理解?</p>
+<blockquote><p><em>"虽然我们能在空间上表现一个违反物理规律的事态，但是我们不能在空间上表现一个违反几何规律的事态。"               ⸺路德维希 <span class="math" data-tex="\cdot">\cdot</span> 维特根斯坦 《逻辑哲学论》 3.0321 节</em></p></blockquote>
+<p>作用量必须是不依赖于具体的广义坐标和时间参数选取的, 即作用量必须是广义坐标和时间参数变换下的<strong>标量</strong>.</p>
+<h3 id="32-运动方程">3.2 运动方程<a class="anchor" href="#32-运动方程" aria-label="Link to section">#</a></h3>
+<p>我们对任意广义坐标取变分:</p>
+<div class="math-block" data-tex="\delta S\simeq-\int_{t_1}^{t_2}\mathrm{d}t\left[\frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\partial L}{\partial\dot{q}^a}\right)-\frac{\partial L}{\partial q^a}\right]\delta q^a" data-display="1">\delta S\simeq-\int_{t_1}^{t_2}\mathrm{d}t\left[\frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\partial L}{\partial\dot{q}^a}\right)-\frac{\partial L}{\partial q^a}\right]\delta q^a</div>
+<p>由于其取极值, 有:</p>
+<div class="math-block" data-tex="\frac{\mathop{}\!\mathrm{d}}{\mathrm{d}t}\left(\frac{\partial L}{\partial\dot{q}^a}\right)-\frac{\partial L}{\partial q^a}=0" data-display="1">\frac{\mathop{}\!\mathrm{d}}{\mathrm{d}t}\left(\frac{\partial L}{\partial\dot{q}^a}\right)-\frac{\partial L}{\partial q^a}=0</div>
+<p>称其为<strong>运动方程</strong>.</p>
+<h3 id="33-广义动量">3.3 广义动量<a class="anchor" href="#33-广义动量" aria-label="Link to section">#</a></h3>
+<p>物理系统某个广义坐标 <span class="math" data-tex="q^a">q^a</span> 对应的广义动量定义为:</p>
+<div class="math-block" data-tex="p_a:=\frac{\partial L}{\partial\dot{q}^a}\equiv\frac{\partial L}{\partial v^a}" data-display="1">p_a:=\frac{\partial L}{\partial\dot{q}^a}\equiv\frac{\partial L}{\partial v^a}</div>
+<p>也称为此坐标的共轭动量.</p>
+<h3 id="34-线元">3.4 线元<a class="anchor" href="#34-线元" aria-label="Link to section">#</a></h3>
+<p>我们考虑闵氏时空中的线元:</p>
+<div class="math-block" data-tex="\mathrm{d}s^2=\eta_{\mu\nu}\mathrm{d}x^\mu\mathrm{d}x^\nu" data-display="1">\mathrm{d}s^2=\eta_{\mu\nu}\mathrm{d}x^\mu\mathrm{d}x^\nu</div>
+<p>自然想到作用量的一种简单写法为:</p>
+<div class="math-block" data-tex="\begin{aligned}S=-mc\int\mathrm{d}\tau\sqrt{-\eta_{\mu\nu}\frac{\mathrm{d}x^\mu}{\mathrm{d}\tau}\frac{\mathrm{d}x^\nu}{\mathrm{d}\tau}}\end{aligned}" data-display="1">\begin{aligned}S=-mc\int\mathrm{d}\tau\sqrt{-\eta_{\mu\nu}\frac{\mathrm{d}x^\mu}{\mathrm{d}\tau}\frac{\mathrm{d}x^\nu}{\mathrm{d}\tau}}\end{aligned}</div>
+<p>(作用量需要有形如 <span class="math" data-tex="\left [E\right ]\cdot\left [T\right ]">\left [E\right ]\cdot\left [T\right ]</span> 的量纲)</p>
+<h3 id="35-粒子的4-速度">3.5 粒子的4-速度<a class="anchor" href="#35-粒子的4-速度" aria-label="Link to section">#</a></h3>
+<p>记作:</p>
+<div class="math-block" data-tex="u^\mu:=\frac{\mathrm{d}x^\mu\left(\tau\right)}{\mathrm{d}\tau}" data-display="1">u^\mu:=\frac{\mathrm{d}x^\mu\left(\tau\right)}{\mathrm{d}\tau}</div>
+<p>代入 E-L 方程:</p>
+<div class="math-block" data-tex="\begin{aligned}
+\mathrm{\delta S}&amp;=
+mc\int\mathrm{d}\tau\delta\sqrt{-\eta_{\mu\nu}\frac{\mathrm{d}x^\mu}{\mathrm{d}\tau}\frac{\mathrm{d}x^\nu}{\mathrm{d}\tau}}=m\int\mathrm{d}\tau\eta_{\mu\nu}\delta\left(\frac{\mathrm{d}x^\mu}{\mathrm{d}\tau}\right)\frac{\mathrm{d}x^\nu}{\mathrm{d}\tau}\\
+&amp;\simeq-m\int\mathrm{d}\tau\eta_{\mu\nu}\frac{\mathrm{d}^2x^\nu}{\mathrm{d}\tau^2}\delta x^\mu
+\end{aligned}" data-display="1">\begin{aligned}
+\mathrm{\delta S}&amp;=
+mc\int\mathrm{d}\tau\delta\sqrt{-\eta_{\mu\nu}\frac{\mathrm{d}x^\mu}{\mathrm{d}\tau}\frac{\mathrm{d}x^\nu}{\mathrm{d}\tau}}=m\int\mathrm{d}\tau\eta_{\mu\nu}\delta\left(\frac{\mathrm{d}x^\mu}{\mathrm{d}\tau}\right)\frac{\mathrm{d}x^\nu}{\mathrm{d}\tau}\\
+&amp;\simeq-m\int\mathrm{d}\tau\eta_{\mu\nu}\frac{\mathrm{d}^2x^\nu}{\mathrm{d}\tau^2}\delta x^\mu
+\end{aligned}</div>
+<p>可得:</p>
+<div class="math-block" data-tex="\frac{\mathrm{d}^2x^\mu}{\mathrm{d}\tau^2}=0" data-display="1">\frac{\mathrm{d}^2x^\mu}{\mathrm{d}\tau^2}=0</div>
+<p>即在四维时空内粒子作匀速直线运动.</p>
+<h3 id="36-三维相对论时空">3.6 三维相对论时空<a class="anchor" href="#36-三维相对论时空" aria-label="Link to section">#</a></h3>
+<p>此时我们只考虑 3-速度.</p>
+<div class="math-block" data-tex="S=\int\mathrm{d}tL,\quad\boxed{L=-mc^2\sqrt{1-\frac{\boldsymbol{v}^2}{c^2}}}" data-display="1">S=\int\mathrm{d}tL,\quad\boxed{L=-mc^2\sqrt{1-\frac{\boldsymbol{v}^2}{c^2}}}</div>
+<p>由此我们有 Lorentz factor 的定义:</p>
+<div class="math-block" data-tex="\frac{\mathrm{d}t}{\mathrm{d}\tau}=\frac{1}{\sqrt{1-\frac{\boldsymbol{v}^2}{c^2}}}\equiv\gamma" data-display="1">\frac{\mathrm{d}t}{\mathrm{d}\tau}=\frac{1}{\sqrt{1-\frac{\boldsymbol{v}^2}{c^2}}}\equiv\gamma</div>
+<p>还有广义动量, 能量</p>
+<div class="math-block" data-tex="p_i=\frac{mv_i}{\sqrt{1-\frac{\boldsymbol{v}^2}{c^2}}}" data-display="1">p_i=\frac{mv_i}{\sqrt{1-\frac{\boldsymbol{v}^2}{c^2}}}</div>
+<div class="math-block" data-tex="E:=cp^0=mcu^0=mc^2\frac{\mathrm{d}t}{\mathrm{d}\tau}=\frac{mc^2}{\sqrt{1-\frac{\boldsymbol{v}^2}{c^2}}}" data-display="1">E:=cp^0=mcu^0=mc^2\frac{\mathrm{d}t}{\mathrm{d}\tau}=\frac{mc^2}{\sqrt{1-\frac{\boldsymbol{v}^2}{c^2}}}</div>
+<p>上式给出 Einstein 能量-动量关系:</p>
+<div class="math-block" data-tex="E^2=\boldsymbol{p}^2c^2+m^2c^2" data-display="1">E^2=\boldsymbol{p}^2c^2+m^2c^2</div>
+<h3 id="37-非相对论极限">3.7 非相对论极限<a class="anchor" href="#37-非相对论极限" aria-label="Link to section">#</a></h3>
+<p>考虑 <span class="math" data-tex="\dfrac{v}{c}\ll 1">\dfrac{v}{c}\ll 1</span> 的情景:</p>
+<div class="math-block" data-tex="E=\frac{mc^2}{\sqrt{1-\frac{\boldsymbol{v}^2}{c^2}}}=mc^2+\frac{1}{2}m\boldsymbol{v}^2+\frac{3}{8}m\frac{\boldsymbol{v}^4}{c^2}+\cdots" data-display="1">E=\frac{mc^2}{\sqrt{1-\frac{\boldsymbol{v}^2}{c^2}}}=mc^2+\frac{1}{2}m\boldsymbol{v}^2+\frac{3}{8}m\frac{\boldsymbol{v}^4}{c^2}+\cdots</div>
+<p>常数领头项即为 Einstein 质能等价关系. 与速度相关的领头项即为动能:</p>
+<div class="math-block" data-tex="E\equiv \dfrac{1}{2}m\boldsymbol{v}^2" data-display="1">E\equiv \dfrac{1}{2}m\boldsymbol{v}^2</div>
+<h3 id="38-外场中的粒子">3.8 外场中的粒子<a class="anchor" href="#38-外场中的粒子" aria-label="Link to section">#</a></h3>
+<p>考虑广义相对论: 外场使得时空的仙缘长度发生改变, 乘上一个系数 <span class="math" data-tex="e^\Phi">e^\Phi</span>.</p>
+<div class="math-block" data-tex="S=-mc\int\mathrm{e}^{\Phi}\left|\mathrm{d}s\right|=-mc\int\mathrm{d}\tau\mathrm{e}^{\Phi}\sqrt{-u_{\mu}u^{\mu}}" data-display="1">S=-mc\int\mathrm{e}^{\Phi}\left|\mathrm{d}s\right|=-mc\int\mathrm{d}\tau\mathrm{e}^{\Phi}\sqrt{-u_{\mu}u^{\mu}}</div>
+<p>其中 <span class="math" data-tex="\Phi=\Phi(t,\boldsymbol{x})\equiv \Phi(x)">\Phi=\Phi(t,\boldsymbol{x})\equiv \Phi(x)</span> 必须是无量纲的标量场. 对 <span class="math" data-tex="x^{\mu}">x^{\mu}</span> 变分得到运动方程:</p>
+<div class="math-block" data-tex="\frac{\mathrm{d}^2x_\mu}{\mathrm{d}\tau^2}+\frac{\partial\Phi}{\partial x^\nu}\frac{\partial x^\nu}{\partial\tau}\frac{\mathrm{d}x_\mu}{\mathrm{d}\tau}+c^2\frac{\partial\Phi}{\partial x^\mu}=0" data-display="1">\frac{\mathrm{d}^2x_\mu}{\mathrm{d}\tau^2}+\frac{\partial\Phi}{\partial x^\nu}\frac{\partial x^\nu}{\partial\tau}\frac{\mathrm{d}x_\mu}{\mathrm{d}\tau}+c^2\frac{\partial\Phi}{\partial x^\mu}=0</div>
+<p>再考虑三维形式. 此时作用量为:</p>
+<div class="math-block" data-tex="S=-mc^2\int\mathrm{d}t\mathrm{e}^\Phi\sqrt{1-\frac{\boldsymbol{v}^2}{c^2}}" data-display="1">S=-mc^2\int\mathrm{d}t\mathrm{e}^\Phi\sqrt{1-\frac{\boldsymbol{v}^2}{c^2}}</div>
+<p>运动方程:</p>
+<div class="math-block" data-tex="\dot{p}_i+\dot{\Phi}p_i+mc^2\sqrt{1-\frac{\boldsymbol{v}^2}{c^2}}\frac{\partial\Phi}{\partial x^i}=0" data-display="1">\dot{p}_i+\dot{\Phi}p_i+mc^2\sqrt{1-\frac{\boldsymbol{v}^2}{c^2}}\frac{\partial\Phi}{\partial x^i}=0</div>
+<p>同时考虑"低速""弱场"极限:</p>
+<div class="math-block" data-tex="\frac{|v|}{c}\ll1,\quad|\Phi|\equiv\frac{|V|}{mc^2}\ll1" data-display="1">\frac{|v|}{c}\ll1,\quad|\Phi|\equiv\frac{|V|}{mc^2}\ll1</div>
+<p>运动方程展开至领头阶为:</p>
+<div class="math-block" data-tex="m\ddot{x}_i=-\frac{\partial V}{\partial x^i}" data-display="1">m\ddot{x}_i=-\frac{\partial V}{\partial x^i}</div>
+<p>右侧表示 <span class="math" data-tex="V">V</span> 的空间梯度, 是 Newton 第二定律中保守力的形式. 可知 <span class="math" data-tex="V">V</span> 具有类似于保守势的含义. 类似地我们可以展开作用量的表达式:</p>
+<div class="math-block" data-tex="\begin{align}
+S&amp;=-mc^2\int\mathrm{d}t\mathrm{e}^{\frac{V}{mc^2}}\sqrt{1-\frac{v^2}{c^2}} \\
+&amp;=-mc^2\int\mathrm{d}t\left(1+\frac{V}{mc^2}+\cdots\right)\left(1-\frac{1}{2}\frac{\boldsymbol{v}^2}{c^2}+\cdots\right) \\
+&amp;=-\int\mathrm{d}tmc^2+\int\mathrm{d}t\left(\frac{1}{2}m\boldsymbol{v}^2-V\right)+\cdots
+\end{align}" data-display="1">\begin{align}
+S&amp;=-mc^2\int\mathrm{d}t\mathrm{e}^{\frac{V}{mc^2}}\sqrt{1-\frac{v^2}{c^2}} \\
+&amp;=-mc^2\int\mathrm{d}t\left(1+\frac{V}{mc^2}+\cdots\right)\left(1-\frac{1}{2}\frac{\boldsymbol{v}^2}{c^2}+\cdots\right) \\
+&amp;=-\int\mathrm{d}tmc^2+\int\mathrm{d}t\left(\frac{1}{2}m\boldsymbol{v}^2-V\right)+\cdots
+\end{align}</div>
+<p>保留到领头项, 得到拉格朗日量的前几项:</p>
+<div class="math-block" data-tex="L=\frac{1}{2}m\boldsymbol{v}^2-V\equiv T-V" data-display="1">L=\frac{1}{2}m\boldsymbol{v}^2-V\equiv T-V</div>
+<h3 id="39-电磁场中的粒子">3.9 电磁场中的粒子<a class="anchor" href="#39-电磁场中的粒子" aria-label="Link to section">#</a></h3>
+<p>构造一个标量的最简单方式就是将电磁四势和 4-速度内积, 不过还需要引进额外的参数 <span class="math" data-tex="e">e</span> 来表征粒子和电磁场的耦合强度:</p>
+<div class="math-block" data-tex="S=\int\mathrm{d}\tau L,\quad L=-mc\sqrt{-u_\mu u^\mu}+\frac{e}{c}A_\mu u^\mu" data-display="1">S=\int\mathrm{d}\tau L,\quad L=-mc\sqrt{-u_\mu u^\mu}+\frac{e}{c}A_\mu u^\mu</div>
+<p>经过复杂的变分计算可以得到以下运动方程:</p>
+<div class="math-block" data-tex="\frac{\mathrm{d}p_\mu}{\mathrm{d}\tau}=\frac{e}{c}F_{\mu\nu}u^\nu" data-display="1">\frac{\mathrm{d}p_\mu}{\mathrm{d}\tau}=\frac{e}{c}F_{\mu\nu}u^\nu</div>
+<p>又由于电磁四势可以写成 <span class="math" data-tex="A^\mu=(A_{0},A_{i})=(\varPhi,\boldsymbol{A})">A^\mu=(A_{0},A_{i})=(\varPhi,\boldsymbol{A})</span>. 其中电势为标量, 磁矢势为矢量, 有三个分量, 因此我们对其三维部分变分, 得到:</p>
+<div class="math-block" data-tex="S=\int\mathrm{d}tL,\quad L=-mc^2\sqrt{1-\frac{\boldsymbol{v}^2}{c^2}}-e\varPhi+\frac{e}{c}\boldsymbol{v}\cdot\boldsymbol{A}" data-display="1">S=\int\mathrm{d}tL,\quad L=-mc^2\sqrt{1-\frac{\boldsymbol{v}^2}{c^2}}-e\varPhi+\frac{e}{c}\boldsymbol{v}\cdot\boldsymbol{A}</div>
+<p>运动方程为:</p>
+<div class="math-block" data-tex="\frac{\mathrm{d}\boldsymbol{p}}{\mathrm{d}t}=e\boldsymbol{E}+\frac{e}{c}\boldsymbol{v}\times\boldsymbol{B}" data-display="1">\frac{\mathrm{d}\boldsymbol{p}}{\mathrm{d}t}=e\boldsymbol{E}+\frac{e}{c}\boldsymbol{v}\times\boldsymbol{B}</div>
+<p>其中:</p>
+<div class="math-block" data-tex="\boldsymbol{E}=-\nabla\varPhi-\frac{1}{c}\frac{\partial A}{\partial t},\quad\boldsymbol{B}=\nabla\times\boldsymbol{A}" data-display="1">\boldsymbol{E}=-\nabla\varPhi-\frac{1}{c}\frac{\partial A}{\partial t},\quad\boldsymbol{B}=\nabla\times\boldsymbol{A}</div>
+<p>符合 Maxwell 方程组的写法.</p>
+<h3 id="310-引力场">3.10 引力场<a class="anchor" href="#310-引力场" aria-label="Link to section">#</a></h3>
+<p>可以用测底线方程描绘弯曲的时空, 唯一不同的是, 闵式度规 <span class="math" data-tex="\eta_{\mu\nu}">\eta_{\mu\nu}</span> 被一般的度规 <span class="math" data-tex="g_{\mu\nu}">g_{\mu\nu}</span> 所替代.</p>
+<div class="math-block" data-tex="S=-mc\int|\mathrm{d}s|=-mc\int\sqrt{-g_{\mu\nu}\mathrm{d}x^\mu\mathrm{d}x^\nu}" data-display="1">S=-mc\int|\mathrm{d}s|=-mc\int\sqrt{-g_{\mu\nu}\mathrm{d}x^\mu\mathrm{d}x^\nu}</div>
+<p>这个方程被称为测地线方程. GR 的具体形式过于复杂, 这里不再展示.</p>
+<h3 id="311-非相对论时空总述">3.11 非相对论时空总述<a class="anchor" href="#311-非相对论时空总述" aria-label="Link to section">#</a></h3>
+<p>非相对论时空下的 <span class="math" data-tex="L=T-V">L=T-V</span>, 由于其不显含时间, 时间是平权的. 换言之, 你无法通过 <span class="math" data-tex="q">q</span>, <span class="math" data-tex="\dot{q}">\dot{q}</span>, <span class="math" data-tex="\ddot{q}">\ddot{q}</span> 等参量来判断自己处于哪个时间之中. 非相对论性下, 我们就有下面公式:</p>
+<div class="math-block" data-tex="L=T-V=\frac{1}{2}G_{ab}(\boldsymbol{q})\dot{q}^a\dot{q}^b-V\left(\boldsymbol{q}\right)" data-display="1">L=T-V=\frac{1}{2}G_{ab}(\boldsymbol{q})\dot{q}^a\dot{q}^b-V\left(\boldsymbol{q}\right)</div>
+<h2 id="4-对称性和守恒律">4 对称性和守恒律<a class="anchor" href="#4-对称性和守恒律" aria-label="Link to section">#</a></h2>
+<h3 id="41-运动常数">4.1 运动常数<a class="anchor" href="#41-运动常数" aria-label="Link to section">#</a></h3>
+<p>总存在这样一些由 <span class="math" data-tex="t">t</span>, <span class="math" data-tex="q">q</span>, <span class="math" data-tex="\dot{q}">\dot{q}</span> 等量组成的函数, 其值只取决于初始条件, 它们在真实的运动过程中保持不变. 这样的函数被称为 <strong>运动常数</strong>.</p>
+<div class="math-block" data-tex="\frac{\mathrm{d}C\left(t,\boldsymbol{q}\left(t\right),\dot{\boldsymbol{q}}\left(t\right)\right)}{\mathrm{d}t}|_{\boldsymbol{q}_{\mathrm{cl}}}=0" data-display="1">\frac{\mathrm{d}C\left(t,\boldsymbol{q}\left(t\right),\dot{\boldsymbol{q}}\left(t\right)\right)}{\mathrm{d}t}|_{\boldsymbol{q}_{\mathrm{cl}}}=0</div>
+<p>其中的 cl 指的是 classical. 若运动常数不显含时间 <span class="math" data-tex="t">t</span>, 则其也被称为"整体"运动常数.</p>
+<h3 id="42-退耦">4.2 退耦<a class="anchor" href="#42-退耦" aria-label="Link to section">#</a></h3>
+<p>假定系统由 <span class="math" data-tex="A">A</span> 和 <span class="math" data-tex="B">B</span> 两部分组成, 且有各自的拉格朗日量 <span class="math" data-tex="L_{A}">L_{A}</span>, <span class="math" data-tex="L_{B}">L_{B}</span>, 若其没有相互干扰, 则拉格朗日量具有可加性. 此时, 拉格朗日量和相应的运动方程被称为是退耦的. 常常, 在一组广义坐标中耦合在一起的各个子系统，选取另一组广义坐标后, 就变成退耦的. 我们常常把运动常数分为 "可加" 和 "不可加" 两类. 经典力学框架下有以下守恒量: 1 个能量, 3 个角动量, 3 个动量.</p>
+<h3 id="43-广义动量">4.3 广义动量<a class="anchor" href="#43-广义动量" aria-label="Link to section">#</a></h3>
+<p>若拉格朗日量中不出现某个量, 则称其为 <strong>循环坐标</strong>.</p>
+<div class="math-block" data-tex="0=\frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\partial L}{\partial\dot{q}^a}\right)-\underbrace{\frac{\partial L}{\partial q^a}}_{=0}=\frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\partial L}{\partial\dot{q}^a}\right)" data-display="1">0=\frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\partial L}{\partial\dot{q}^a}\right)-\underbrace{\frac{\partial L}{\partial q^a}}_{=0}=\frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\partial L}{\partial\dot{q}^a}\right)</div>
+<p>则有这个循环坐标的共轭动量:</p>
+<div class="math-block" data-tex="p_a:=\frac{\partial L}{\partial\dot{q}^a}=\text{const.}" data-display="1">p_a:=\frac{\partial L}{\partial\dot{q}^a}=\text{const.}</div>
+<p><strong>循环坐标的共轭动量是守恒量.</strong></p>
+<h3 id="44-理解-何为常数">4.4 理解: 何为常数 ?<a class="anchor" href="#44-理解-何为常数" aria-label="Link to section">#</a></h3>
+<p>运动常数, 广义动量是不是常数? 不是. 它们都是通过 E-L 方程, 经过数学推导得出的, 其"常数"性暗含了 <strong>最小作用量原理</strong>. 因此, 我们无法将其反代回 Lagrange 量中. 这是数学上的谬误.</p>
+<h3 id="45-hamiltonian">4.5 Hamiltonian<a class="anchor" href="#45-hamiltonian" aria-label="Link to section">#</a></h3>
+<p>Hamiltonian 定义为以下的式子:</p>
+<div class="math-block" data-tex="h(t,\boldsymbol{q},\boldsymbol{p}):= \frac{ \partial L }{ \partial \dot{\boldsymbol{q}}^a}\dot{\boldsymbol{q}}^a-L" data-display="1">h(t,\boldsymbol{q},\boldsymbol{p}):= \frac{ \partial L }{ \partial \dot{\boldsymbol{q}}^a}\dot{\boldsymbol{q}}^a-L </div>
+<p>根据常微分方程理论中的 Beltrami 不变量, 我们有以下结论:</p>
+<div class="math-block" data-tex="\dfrac{\mathop{}\!\mathrm{d}h}{\mathop{}\!\mathrm{d}t}=-\frac{ \partial L }{ \partial t }" data-display="1">\dfrac{\mathop{}\!\mathrm{d}h}{\mathop{}\!\mathrm{d}t}=-\frac{ \partial L }{ \partial t } </div>
+<p>则, 若 Lagrange 量不显含时间 <span class="math" data-tex="t">t</span>, 就有 Hamiltonian 守恒. 由于其数学得来方式和量纲, 我们也可以称其为 "Jacobi 积分" 或者 "广义能量".</p>
+<p><strong>Hamiltonian, 正如 Lagrange 量在 Lagrange 力学中的地位一样, 也是 Hamilton 力学的核心.</strong></p>
+<h2 id="5-对称性-和-守恒量">5 对称性 和 守恒量<a class="anchor" href="#5-对称性-和-守恒量" aria-label="Link to section">#</a></h2>
+<p>在谈论对称性时, 我们需抛弃几何中的对称性观点, 而采用物理学中关于对称性的定义: <strong>对称性, 即系统在某种变换下的不变性</strong>.</p>
+<h3 id="51-从普通函数说起">5.1 从普通函数说起<a class="anchor" href="#51-从普通函数说起" aria-label="Link to section">#</a></h3>
+<p>想到普通函数的"不变", 我们自然可以想到, 在一个函数的极值点附近, 无论对其进行怎样的变分操作, 函数值都不会改变. 极值点, 换言之对函数梯度的限制. 我们把 <code>\boxed</code> 看作是 "约束" (还有囚禁 ?)</p>
+<div class="math-block" data-tex="\boxed{\nabla F=0}\quad \to \quad \delta F=0" data-display="1">\boxed{\nabla F=0}\quad \to \quad \delta F=0</div>
+<p>而对称性中的不变的含义是, 我们假想一系列垂直于等高线的小向量, 易知在这些方向做变分, 可以得到 <span class="math" data-tex="F">F</span> 不变. 这是对于变分的约束.</p>
+<div class="math-block" data-tex="\boxed{\delta_{\mathrm{s}} x^i\perp \nabla F}\quad \to \quad \delta F=0" data-display="1">\boxed{\delta_{\mathrm{s}} x^i\perp \nabla F}\quad \to \quad \delta F=0</div>
+<h3 id="52-何为变换">5.2 何为变换?<a class="anchor" href="#52-何为变换" aria-label="Link to section">#</a></h3>
+<p>变换, 可以对时间, 可以对广义坐标, 而在现在我们将其定义为一个<strong>单参连续变换群</strong>. 它并不任意, 而是要满足某些约束条件. 下面作一些解读:</p>
+<ol><li>单参: 顾名思义, 变换只需要由一个参数描述. 那如果多参怎么办呢? 多参下的守恒一定可以分解成多个单参下的守恒.</li><li>连续: 是<strong>李群</strong>. 李群既是可以积分的流形, 也是可以作变换的群.</li><li>无穷小: 我们着重讨论的是在恒等元附近的一个无穷小变换 <span class="math" data-tex="\epsilon">\epsilon</span>.</li></ol>
+<p>在理论力学中, 对称变换其实对应着位形空间中的特殊方向: 它和泛函导数 <span class="math" data-tex="\dfrac{\delta S}{\delta q^a}">\dfrac{\delta S}{\delta q^a}</span> 内积为 <span class="math" data-tex="0">0</span>.</p>
+<h3 id="53-noether-定理">5.3 Noether 定理<a class="anchor" href="#53-noether-定理" aria-label="Link to section">#</a></h3>
+<p>由于没有李代数基础, 采用比较简单的方式理解 Noether 定理.</p>
+<h4 id="531-正确的变分">5.3.1 正确的变分<a class="anchor" href="#531-正确的变分" aria-label="Link to section">#</a></h4>
+<p>变分, 只不过是某些单参数无穷小操作. 有下面式子:</p>
+<div class="math-block" data-tex="q_{\alpha }^{(t)}\to q_{\alpha ;\varepsilon }^{(t)}" data-display="1">q_{\alpha }^{(t)}\to q_{\alpha ;\varepsilon }^{(t)}</div>
+<p>右上角的小括号代表底流形在特定时间上的切片. 分到每一个小坐标上, 可以有:</p>
+<div class="math-block" data-tex="\text{Operation}
+\begin{cases}
+t\to t+\boxed{?}\cdot \varepsilon  \\
+q_{1}\to q_{1} +\boxed{?}\cdot \varepsilon \\
+\quad \vdots \\
+q_{n}\to q_{n} +\boxed{?}\cdot \varepsilon
+\end{cases}" data-display="1">\text{Operation}
+\begin{cases}
+t\to t+\boxed{?}\cdot \varepsilon  \\
+q_{1}\to q_{1} +\boxed{?}\cdot \varepsilon \\
+\quad \vdots \\
+q_{n}\to q_{n} +\boxed{?}\cdot \varepsilon
+\end{cases}</div>
+<h4 id="532-参数的约定">5.3.2 参数的约定<a class="anchor" href="#532-参数的约定" aria-label="Link to section">#</a></h4>
+<p>其中这些问号可以是 <span class="math" data-tex="0">0</span>, 也可以是某些量. 下面我们用一些字母具体化这些量:</p>
+<div class="math-block" data-tex="\begin{cases}
+\xi_{\alpha}\equiv \dfrac{\delta q_{\alpha}}{\varepsilon} \\
+\eta \equiv \dfrac{\delta t}{\varepsilon} \\
+\varphi \equiv \dfrac{\int \delta L}{\varepsilon}
+\end{cases}" data-display="1">\begin{cases}
+\xi_{\alpha}\equiv \dfrac{\delta q_{\alpha}}{\varepsilon} \\
+\eta \equiv \dfrac{\delta t}{\varepsilon} \\
+\varphi \equiv \dfrac{\int \delta L}{\varepsilon}
+\end{cases}</div>
+<p>由此得到了 Noether charge 的表达式:</p>
+<div class="math-block" data-tex="Q=\frac{ \partial L }{ \partial \dot{\boldsymbol{q}_{\alpha}}}\xi^\alpha+L\eta-\varphi" data-display="1">Q=\frac{ \partial L }{ \partial \dot{\boldsymbol{q}_{\alpha}}}\xi^\alpha+L\eta-\varphi</div>
+<p>其中第一项是求和规定, 第三项在多数题目中为 <span class="math" data-tex="0">0</span>, 代表 Lagrange 量在此变换下严格不变. 若采用严谨的数学表达式, 有:</p>
+<div class="math-block" data-tex="\begin{gather}
+\delta_\mathrm{s}t=\epsilon\eta\left(t,\boldsymbol{q},\dot{\boldsymbol{q}}\right) \\
+\delta_\mathrm{s}q^a=\epsilon\xi^a\left(t,\boldsymbol{q},\dot{\boldsymbol{q}}\right) \\
+F=\varphi\left(t,\boldsymbol{q},\dot{\boldsymbol{q}}\right)
+\end{gather}" data-display="1">\begin{gather}
+\delta_\mathrm{s}t=\epsilon\eta\left(t,\boldsymbol{q},\dot{\boldsymbol{q}}\right) \\
+\delta_\mathrm{s}q^a=\epsilon\xi^a\left(t,\boldsymbol{q},\dot{\boldsymbol{q}}\right) \\
+F=\varphi\left(t,\boldsymbol{q},\dot{\boldsymbol{q}}\right)
+\end{gather}</div>
+<h4 id="533-noethers-theorem">5.3.3 Noether's theorem<a class="anchor" href="#533-noethers-theorem" aria-label="Link to section">#</a></h4>
+<p><strong>如果一个系统具有连续对称性, 那么当运动方程满足时, 一定存在对应的运动常数</strong>. 这个常数被称为 Noether Charge.</p>
+<h2 id="6-辅助变量">6 辅助变量<a class="anchor" href="#6-辅助变量" aria-label="Link to section">#</a></h2>
+<h3 id="61-完整约束">6.1 完整约束<a class="anchor" href="#61-完整约束" aria-label="Link to section">#</a></h3>
+<p><strong>完整约束</strong>, 也称为<strong>几何约束</strong>, 是指对力学系统中质点的位置施加的限制. 这种限制可以通过一个只包含系统坐标和时间的方程来表示. 或者, 包含一个可积分的速度方程. 完整约束一般具有如下的形式:</p>
+<div class="math-block" data-tex="\phi(t,\boldsymbol{q})=0" data-display="1">\phi(t,\boldsymbol{q})=0</div>
+<h3 id="62-约束条件">6.2 约束条件<a class="anchor" href="#62-约束条件" aria-label="Link to section">#</a></h3>
+<p>若系统满足约束方程:</p>
+<div class="math-block" data-tex="\phi(t,\boldsymbol{q})=0" data-display="1">\phi(t,\boldsymbol{q})=0</div>
+<p>则我们可以将 Lagrange 量改写成如下的三元函数:</p>
+<div class="math-block" data-tex="\tilde{L}(\boldsymbol{q},\dot{\boldsymbol{q}},t)={L}(\boldsymbol{q},\dot{\boldsymbol{q}},t)+\lambda(t)\phi(t,\boldsymbol{q})" data-display="1">\tilde{L}(\boldsymbol{q},\dot{\boldsymbol{q}},t)={L}(\boldsymbol{q},\dot{\boldsymbol{q}},t)+\lambda(t)\phi(t,\boldsymbol{q})</div>
+<p>若我们把 <span class="math" data-tex="\lambda">\lambda</span> 看作单独的变量, 则可以得到另外的 E-L 方程:</p>
+<div class="math-block" data-tex="\begin{aligned}
+\frac{\mathrm{d}}{\mathrm{d}t}\frac{\partial\tilde{L}}{\partial\dot{q}^a}-\frac{\partial\tilde{L}}{\partial q^a}&amp;=\frac{\mathrm{d}}{\mathrm{d}t}\frac{\partial L}{\partial\dot{q}^a}-\frac{\partial L}{\partial q^a}-\boxed{\lambda\frac{\partial\phi}{\partial q^a}}=0\\
+\frac{\mathrm{d}}{\mathrm{d}t}\frac{\partial\tilde{L}}{\partial\dot{\lambda}}-\frac{\partial\tilde{L}}{\partial\lambda}&amp;=-\phi=0
+\end{aligned}" data-display="1">\begin{aligned}
+\frac{\mathrm{d}}{\mathrm{d}t}\frac{\partial\tilde{L}}{\partial\dot{q}^a}-\frac{\partial\tilde{L}}{\partial q^a}&amp;=\frac{\mathrm{d}}{\mathrm{d}t}\frac{\partial L}{\partial\dot{q}^a}-\frac{\partial L}{\partial q^a}-\boxed{\lambda\frac{\partial\phi}{\partial q^a}}=0\\
+\frac{\mathrm{d}}{\mathrm{d}t}\frac{\partial\tilde{L}}{\partial\dot{\lambda}}-\frac{\partial\tilde{L}}{\partial\lambda}&amp;=-\phi=0
+\end{aligned}</div>
+<p>还有一种情况被称为等周约束:</p>
+<div class="math-block" data-tex="\int\mathrm{d}t\,\phi\left(t,\boldsymbol{q},\dot{\boldsymbol{q}}\right)=\text{const.}" data-display="1">\int\mathrm{d}t\,\phi\left(t,\boldsymbol{q},\dot{\boldsymbol{q}}\right)=\text{const.}</div>
+<p>这种情况下仍可以使用 Lagrange 乘数法, 因为作用量是积分式, 而作用量加上常数不影响极值.</p>
+<h2 id="7-dalembert-原理">7 d'Alembert' 原理<a class="anchor" href="#7-dalembert-原理" aria-label="Link to section">#</a></h2>
+<p>应当被时代抛弃者.</p>
+<h3 id="71-数学表述">7.1 数学表述<a class="anchor" href="#71-数学表述" aria-label="Link to section">#</a></h3>
+<p>对于一个理想约束系统来说, 理想约束系统所受主动力和惯性力产生的总虚功为零. 数学化的表述为:</p>
+<div class="math-block" data-tex="\sum_{\alpha=1}^N\left(\boldsymbol{F}_{(\alpha)}-m_{(\alpha)} \ddot{\boldsymbol{x}}_{(\alpha)}\right) \cdot \delta \boldsymbol{x}_{(\alpha)}=0" data-display="1">\sum_{\alpha=1}^N\left(\boldsymbol{F}_{(\alpha)}-m_{(\alpha)} \ddot{\boldsymbol{x}}_{(\alpha)}\right) \cdot \delta \boldsymbol{x}_{(\alpha)}=0</div>
+<p>若系统已经达到平衡状态, 则有:</p>
+<div class="math-block" data-tex="\sum_{\alpha=1}^N\boldsymbol{F}_{(\alpha)}\delta \boldsymbol{x}_{(\alpha)}=0" data-display="1">\sum_{\alpha=1}^N\boldsymbol{F}_{(\alpha)}\delta \boldsymbol{x}_{(\alpha)}=0</div>
+<h3 id="72-jourdains-原理">7.2 Jourdain's 原理<a class="anchor" href="#72-jourdains-原理" aria-label="Link to section">#</a></h3>
+<p>也可称为虚功率原理.</p>
+<div class="math-block" data-tex="\sum_{\alpha=1}^N\left(\boldsymbol{F}_{(\alpha)}-m_{(\alpha)} \ddot{\boldsymbol{x}}_{(\alpha)}\right) \cdot \delta \dot{\boldsymbol{x}}_{(\alpha)}=0" data-display="1">\sum_{\alpha=1}^N\left(\boldsymbol{F}_{(\alpha)}-m_{(\alpha)} \ddot{\boldsymbol{x}}_{(\alpha)}\right) \cdot \delta \dot{\boldsymbol{x}}_{(\alpha)}=0</div>
+<h3 id="73-gauss-最小约束原理">7.3 Gauss 最小约束原理<a class="anchor" href="#73-gauss-最小约束原理" aria-label="Link to section">#</a></h3>
+<div class="math-block" data-tex="\delta Z=\sum_{\alpha=1}^N\left(\boldsymbol{F}_{(\alpha)}-m_{(\alpha)} \ddot{\boldsymbol{x}}_{(\alpha)}\right) \cdot \delta \boldsymbol{x}_{(\alpha)}=0" data-display="1">\delta Z=\sum_{\alpha=1}^N\left(\boldsymbol{F}_{(\alpha)}-m_{(\alpha)} \ddot{\boldsymbol{x}}_{(\alpha)}\right) \cdot \delta \boldsymbol{x}_{(\alpha)}=0</div>
+<h2 id="8-天体">8 天体<a class="anchor" href="#8-天体" aria-label="Link to section">#</a></h2>
+<h3 id="81-粒子与青鸟">8.1 粒子与青鸟<a class="anchor" href="#81-粒子与青鸟" aria-label="Link to section">#</a></h3>
+<p>对于 Galileo 时空观:</p>
+<div class="math-block" data-tex="L=\frac{1}{2} m_1 \dot{\boldsymbol{x}}_1^2+\frac{1}{2} m_2 \dot{\boldsymbol{x}}_2^2-V\left(\left|\boldsymbol{x}_1-\boldsymbol{x}_2\right|\right)" data-display="1">L=\frac{1}{2} m_1 \dot{\boldsymbol{x}}_1^2+\frac{1}{2} m_2 \dot{\boldsymbol{x}}_2^2-V\left(\left|\boldsymbol{x}_1-\boldsymbol{x}_2\right|\right)</div>
+<p>我们观察得到, 由于势能项的存在, 第一个粒子的运动方程与包含了第二个粒子的位置信息, 同理第二个粒子的运动方程也包含了第一个粒子的运动信息, 我们把这样的关系称为 "<strong>耦合</strong>".</p>
+<h3 id="82-退耦">8.2 退耦<a class="anchor" href="#82-退耦" aria-label="Link to section">#</a></h3>
+<p>通常而言, 我们可以通过选取新的广义坐标使得两体系统退耦, 即使得耦合的两个粒子等效为两个相互独立的单粒子的运动. 选取两体系统的质心和相对位矢分别如下:</p>
+<div class="math-block" data-tex="\boldsymbol{x}_{\mathrm{c}}:= \frac{m_1 \boldsymbol{x}_1+m_2 \boldsymbol{x}_2}{m_1+m_2}, \quad \boldsymbol{r}:= \boldsymbol{x}_1-\boldsymbol{x}_2" data-display="1">\boldsymbol{x}_{\mathrm{c}}:= \frac{m_1 \boldsymbol{x}_1+m_2 \boldsymbol{x}_2}{m_1+m_2}, \quad \boldsymbol{r}:= \boldsymbol{x}_1-\boldsymbol{x}_2</div>
+<p>并且规定 <strong>约化质量</strong>:</p>
+<div class="math-block" data-tex="\mu\equiv \dfrac{m_{1}m_{2}}{m_{1}+m_{2}}" data-display="1">\mu\equiv \dfrac{m_{1}m_{2}}{m_{1}+m_{2}}</div>
+<p>则系统的拉格朗日量转化为:</p>
+<div class="math-block" data-tex="L=\frac{1}{2}\mu \dot{\boldsymbol{r}}^{2}-V(r)" data-display="1">L=\frac{1}{2}\mu \dot{\boldsymbol{r}}^{2}-V(r)</div>
+<h3 id="83-守恒量们">8.3 守恒量们<a class="anchor" href="#83-守恒量们" aria-label="Link to section">#</a></h3>
+<p>根据坐标转化, 共轭动量守恒等工具, 可以方便求出下面一些守恒量:</p>
+<ol><li>角动量守恒:</li></ol>
+<div class="math-block" data-tex="p_{\phi}=mr^{2}\dot{\phi}=\text{const.}" data-display="1">p_{\phi}=mr^{2}\dot{\phi}=\text{const.}</div>
+<ol start="2"><li>Hamiltonian:</li></ol>
+<div class="math-block" data-tex="h \equiv \frac{1}{2} m\left(\dot{r}^2+r^2 \dot{\phi}^2\right)+V(r)=\text{const.}" data-display="1">h \equiv \frac{1}{2} m\left(\dot{r}^2+r^2 \dot{\phi}^2\right)+V(r)=\text{const.}</div>
+<h3 id="84-binet-方程">8.4 Binet 方程<a class="anchor" href="#84-binet-方程" aria-label="Link to section">#</a></h3>
+<p>作变量代换 <span class="math" data-tex="u=\dfrac{1}{r}">u=\dfrac{1}{r}</span>, 并且通过角动量的式子把 <span class="math" data-tex="\mathop{}\!\mathrm{d}t">\mathop{}\!\mathrm{d}t</span> 全部换成 <span class="math" data-tex="\mathop{}\!\mathrm{d}\phi">\mathop{}\!\mathrm{d}\phi</span>, 再对 Hamiltonian 求导, 就可以得到 Binet 方程:</p>
+<div class="math-block" data-tex="\frac{\mathop{}\!\mathrm{d}^{2}u}{\mathop{}\!\mathrm{d}\theta ^{2}}+u=-\dfrac{\mu}{L^{2}} \frac{\mathop{}\!\mathrm{d}V(u)}{\mathop{}\!\mathrm{d}u}" data-display="1">\frac{\mathop{}\!\mathrm{d}^{2}u}{\mathop{}\!\mathrm{d}\theta ^{2}}+u=-\dfrac{\mu}{L^{2}} \frac{\mathop{}\!\mathrm{d}V(u)}{\mathop{}\!\mathrm{d}u}</div>
+<h3 id="85-有效势">8.5 有效势<a class="anchor" href="#85-有效势" aria-label="Link to section">#</a></h3>
+<p>径向运动可以看成单粒子在有效势能场中的一维运动:</p>
+<div class="math-block" data-tex="V_{\mathrm{eff}}=V(r)+\dfrac{L^{2}}{2mr}" data-display="1">V_{\mathrm{eff}}=V(r)+\dfrac{L^{2}}{2mr}</div>
+<p>则径向可以得到以下方程:</p>
+<div class="math-block" data-tex="\dfrac{1}{2}m\dot{\boldsymbol{r}}^{2}=E-V_{\mathrm{eff}}=E-V(r)+\dfrac{L^{2}}{2mr}" data-display="1">\dfrac{1}{2}m\dot{\boldsymbol{r}}^{2}=E-V_{\mathrm{eff}}=E-V(r)+\dfrac{L^{2}}{2mr}</div>
+<p>由此我们可以绘制一个 <span class="math" data-tex="V_{\mathrm{eff}}-r">V_{\mathrm{eff}}-r</span> 图像, 并在此图像上绘制出 <span class="math" data-tex="y=E">y=E</span> 这条直线. 其与图像的交点就是所谓的 "turning point". 观察其与图像的纵向距离, 即为径向速度的平方. 这个结构可以说是一个"势阱". 若是有突出的一部分, 可以认为其是一个"势垒", 含义是在这种状态下粒子的运动会被约束, 但一旦允许能量提高再降低, 则粒子会被限制在另一个可能的状态下. 在经典的图景下势垒可能并不显著, 因为我们很难想象一个随着距离的增大而增加的势能. 但在某些特殊情况下 (如 yyf 第七周作业) 中会有体现.</p>
+<h3 id="86-kepler-问题">8.6 Kepler 问题<a class="anchor" href="#86-kepler-问题" aria-label="Link to section">#</a></h3>
+<p>由上式可以得到:</p>
+<div class="math-block" data-tex="\dot{\boldsymbol{r}}=\frac{2}{m}(E-V(r))-\frac{L^2}{m^2 r^2}" data-display="1">\dot{\boldsymbol{r}}=\frac{2}{m}(E-V(r))-\frac{L^2}{m^2 r^2}</div>
+<p>由此可以写出时间的积分形式:</p>
+<div class="math-block" data-tex="\int \mathop{}\!\mathrm{d}t= \pm \int \frac{\mathrm{d} r}{\sqrt{\frac{2}{m}(E-V(r))-\frac{L^2}{m^2 r^2}}}" data-display="1">\int \mathop{}\!\mathrm{d}t= \pm \int \frac{\mathrm{d} r}{\sqrt{\frac{2}{m}(E-V(r))-\frac{L^2}{m^2 r^2}}}</div>
+<p>再根据角动量的定义式: <span class="math" data-tex="L=mr^{2} \dfrac{\mathop{}\!\mathrm{d}\phi}{\mathop{}\!\mathrm{d}t}">L=mr^{2} \dfrac{\mathop{}\!\mathrm{d}\phi}{\mathop{}\!\mathrm{d}t}</span>, 得到 <span class="math" data-tex="\mathop{}\!\mathrm{d}\phi=\dfrac{L}{mr^{2}}\mathop{}\!\mathrm{d}t">\mathop{}\!\mathrm{d}\phi=\dfrac{L}{mr^{2}}\mathop{}\!\mathrm{d}t</span>, 于是代入上式得到下式:</p>
+<div class="math-block" data-tex="\int \mathop{}\!\mathrm{d}\phi=2 \int_{r_1}^{r_2} \frac{L}{r^2} \frac{\mathrm{~d} r}{\sqrt{2 m(E-V(r))-\frac{L^2}{r^2}}}" data-display="1">\int \mathop{}\!\mathrm{d}\phi=2 \int_{r_1}^{r_2} \frac{L}{r^2} \frac{\mathrm{~d} r}{\sqrt{2 m(E-V(r))-\frac{L^2}{r^2}}}</div>
+<p>接下来我们按照 Newton 的假设, 假设引力势的表达式为 <span class="math" data-tex="V=-\dfrac{\alpha}{r}">V=-\dfrac{\alpha}{r}</span>, 以此求解轨道方程. 首先有:</p>
+<div class="math-block" data-tex="\int \mathop{}\!\mathrm{d}\phi=2 \int_{r_1}^{r_2} \frac{L}{r^2} \frac{\mathrm{~d} r}{\sqrt{2 m(E+\frac{\alpha}{r})-\frac{L^2}{r^2}}}" data-display="1">\int \mathop{}\!\mathrm{d}\phi=2 \int_{r_1}^{r_2} \frac{L}{r^2} \frac{\mathrm{~d} r}{\sqrt{2 m(E+\frac{\alpha}{r})-\frac{L^2}{r^2}}}</div>
+<p>作变量代换, 其中 <span class="math" data-tex="p">p</span> 和 <span class="math" data-tex="e">e</span> 分别为焦准距和离心率:</p>
+<div class="math-block" data-tex="p\equiv \frac{L^2}{m\alpha},\quad e\equiv \sqrt{1+\frac{2EL^2}{m\alpha^2}}" data-display="1">p\equiv \frac{L^2}{m\alpha},\quad e\equiv \sqrt{1+\frac{2EL^2}{m\alpha^2}}</div>
+<p>查积分表, 可以得到:</p>
+<div class="math-block" data-tex="\phi=\int\mathrm{d}r\frac{p}{r^2}\frac{1}{\sqrt{e^2-\left(1-\frac{p}{r}\right)^2}}\xlongequal{u=1-\frac{p}{r}}\int\frac{\mathrm{d}u}{\sqrt{e^2-u^2}}=\arcsin\left(\frac{u}{e}\right)+\phi_0" data-display="1">\phi=\int\mathrm{d}r\frac{p}{r^2}\frac{1}{\sqrt{e^2-\left(1-\frac{p}{r}\right)^2}}\xlongequal{u=1-\frac{p}{r}}\int\frac{\mathrm{d}u}{\sqrt{e^2-u^2}}=\arcsin\left(\frac{u}{e}\right)+\phi_0</div>
+<p>所以椭圆方程为:</p>
+<div class="math-block" data-tex="r\left(\phi\right)=\frac{p}{1+e\cos\phi}" data-display="1">r\left(\phi\right)=\frac{p}{1+e\cos\phi}</div>
+<p>根据上面得到的离心率表达式, 可以分类讨论:</p>
+<ol><li><span class="math" data-tex="E&gt;0">E&gt;0</span>: 离心率大于 <span class="math" data-tex="1">1</span>, 轨道为双曲线. 这对应着图像中只有一个近日点.</li><li><span class="math" data-tex="E=0">E=0</span>: 离心率等于 <span class="math" data-tex="1">1</span>, 轨道为抛物线. 这同样对应着图像只有一个近日点, 不过有一条渐近线.</li><li><span class="math" data-tex="E&lt;0">E&lt;0</span>: 离心率小于 <span class="math" data-tex="1">1</span>, 轨道为椭圆. 这对应着星体在近日点和远日点之间往返.</li></ol>
+<p>设定上, 对于任意引力势, 这样就可以解出轨道方程, 但很遗憾只有少数几个势能的表达式允许我们得到解析解. 不过我们关心的一个问题是, 轨道是否闭合? 也即, 给定引力势的情况下, 绕一圈之后, 星体是否还会出现在原来的位置?</p>
+<h3 id="87-bertrands-theorem">8.7 Bertrand‘s Theorem<a class="anchor" href="#87-bertrands-theorem" aria-label="Link to section">#</a></h3>
+<p>在所有满足中心力势能函数 <span class="math" data-tex="V(r)">V(r)</span> 的力场中，只有两种类型的势能可以使得所有有界且非圆形的运动轨道都是闭合的:</p>
+<ol><li><strong>径向谐振子势</strong>: <span class="math" data-tex="V(r)=\dfrac{1}{2}kr^{2}">V(r)=\dfrac{1}{2}kr^{2}</span></li><li><strong>平方反比引力势</strong>: <span class="math" data-tex="V(r)=-\dfrac{k}{r}">V(r)=-\dfrac{k}{r}</span></li></ol>
+<p>若增加一个小小的偏移量, 轨道就会产生所谓的"进动", 即轨道不再闭合成一个椭圆, 而是变成一个以某角度旋转的椭圆. 正是水星的进动证实了爱因斯坦场方程中的 GR 项, 证实了广义相对论.</p>
+<h3 id="88-laplace-runge-lenz-矢量">8.8 Laplace - Runge - Lenz 矢量<a class="anchor" href="#88-laplace-runge-lenz-矢量" aria-label="Link to section">#</a></h3>
+<p>LRL 矢量可以定义为:</p>
+<div class="math-block" data-tex="\boldsymbol{A}:= \boldsymbol{p}\times\boldsymbol{L}-\alpha m\boldsymbol{\hat{r}}" data-display="1">\boldsymbol{A}:= \boldsymbol{p}\times\boldsymbol{L}-\alpha m\boldsymbol{\hat{r}}</div>
+<p>只要力场是有心力场, LRL 矢量就一定是守恒量. 其大小和方向具有以下性质:</p>
+<ol><li><span class="math" data-tex="|A|=m\alpha e">|A|=m\alpha e</span>.</li><li><span class="math" data-tex="A">A</span> 的方向指向近星点.</li></ol>
+<p>因此我们可以利用 <span class="math" data-tex="A">A</span> 的偏移来尝试刻画进动 ( <span class="math" data-tex="m=1">m=1</span> ).</p>
+<div class="math-block" data-tex="\begin{align}
+\dfrac{\mathop{}\!\mathrm{d}A}{\mathop{}\!\mathrm{d}t}&amp;= \boldsymbol{\dot{p}}\times\boldsymbol{L}-\alpha \frac{\mathop{}\!\mathrm{d}\boldsymbol{\hat{r}}}{\mathop{}\!\mathrm{d}t}\\
+&amp;=(-\dfrac{k}{r^3}\boldsymbol{r})\times (\boldsymbol{r}\times \boldsymbol{p})-l\left(\frac{\boldsymbol{r}}{r}-\frac{\boldsymbol{r}}{r^{2}}\dot{r} \right)\\
+&amp;\cdots \text{Wild Vector Baroque}\\
+&amp;=0
+\end{align}" data-display="1">\begin{align}
+\dfrac{\mathop{}\!\mathrm{d}A}{\mathop{}\!\mathrm{d}t}&amp;= \boldsymbol{\dot{p}}\times\boldsymbol{L}-\alpha \frac{\mathop{}\!\mathrm{d}\boldsymbol{\hat{r}}}{\mathop{}\!\mathrm{d}t}\\
+&amp;=(-\dfrac{k}{r^3}\boldsymbol{r})\times (\boldsymbol{r}\times \boldsymbol{p})-l\left(\frac{\boldsymbol{r}}{r}-\frac{\boldsymbol{r}}{r^{2}}\dot{r} \right)\\
+&amp;\cdots \text{Wild Vector Baroque}\\
+&amp;=0
+\end{align}</div>
+<p>可知, 只要中间的力项稍微偏离了平方反比, 结果都不再是 <span class="math" data-tex="0">0</span>.</p>
+<h3 id="89-运动常数-隐藏的联系">8.9 运动常数; 隐藏的联系<a class="anchor" href="#89-运动常数-隐藏的联系" aria-label="Link to section">#</a></h3>
+<p>在 Kepler 问题中, 我们有总能量 <span class="math" data-tex="E">E</span> 、角动量 <span class="math" data-tex="\vec{L}">\vec{L}</span> 和 LRL 矢量 <span class="math" data-tex="\vec{A}">\vec{A}</span> 这 <span class="math" data-tex="3">3</span> 个运动常数，即总共得到 <span class="math" data-tex="1+3+3=7">1+3+3=7</span> 个运动常数. 用箭头是为了告诉你矢量有三个分量. 而开普勒问题作为 <span class="math" data-tex="3">3</span> 维空间中单粒子系统, 自由度为 <span class="math" data-tex="3">3</span> , 有 <span class="math" data-tex="5">5</span> 个整体运动常数. 这源于以下事实: 本来的相空间维度为 <span class="math" data-tex="2s">2s</span>, 而世界线在位形空间中是一维流形,  其由时间参数化. 消去 <span class="math" data-tex="t">t</span> 后, 轨迹还剩下 <span class="math" data-tex="2s-1">2s-1</span> 个方程, 对应着三维空间的 Kepler 问题即为五个运动常数. (详见高显 5.1) 由此我们自然地得知: 上述 <span class="math" data-tex="7">7</span> 个运动常数之间一定存在着某些联系. 这引导我们推导下列的两个方程:</p>
+<ol><li><span class="math" data-tex="A">A</span> 的方向:</li></ol>
+<div class="math-block" data-tex="\boldsymbol{A}\cdot \boldsymbol{L}\equiv 0" data-display="1">\boldsymbol{A}\cdot \boldsymbol{L}\equiv 0</div>
+<ol start="2"><li><span class="math" data-tex="A">A</span> 的大小:</li></ol>
+<div class="math-block" data-tex="\boldsymbol{A}^{2}=(m\alpha e)^{2}\xlongequal{e= \sqrt{1+\frac{2EL^2}{m\alpha^2}}}m^{2}\alpha ^{2}+2mE\boldsymbol{L}^{2}" data-display="1">\boldsymbol{A}^{2}=(m\alpha e)^{2}\xlongequal{e= \sqrt{1+\frac{2EL^2}{m\alpha^2}}}m^{2}\alpha ^{2}+2mE\boldsymbol{L}^{2}</div>
+<p>LPL 矢量的大小并不是自由的, 它其实受到其他两个运动常数的限制, 减去上述两个方程所限制的自由度, 我们会发现, 其实运动常数仍然是 <span class="math" data-tex="5">5</span> 个, 我们算出 <span class="math" data-tex="7">7</span> 个的原因是: 没有发现三个常数之间隐藏的限制条件.</p>
+<p>实际上, 这预示着 Kepler 系统是一个"最大超可积系统". 其轨道严格闭合, 相空间是一维流形. 在后续, 我们将用 Poisson 括号对其隐含的 <span class="math" data-tex="\mathrm{SO}(4)">\mathrm{SO}(4)</span> 对称性进行探究.</p>
+<h3 id="810-动量空间">8.10 动量空间<a class="anchor" href="#810-动量空间" aria-label="Link to section">#</a></h3>
+<p>根据 LPL 矢量的定义式:</p>
+<div class="math-block" data-tex="\boldsymbol{A}-\boldsymbol{p}\times\boldsymbol{L}=-\alpha m\boldsymbol{\hat{r}}" data-display="1">\boldsymbol{A}-\boldsymbol{p}\times\boldsymbol{L}=-\alpha m\boldsymbol{\hat{r}}</div>
+<p>两边对自己做内积, 得到:</p>
+<div class="math-block" data-tex="\left(\boldsymbol{p}-\frac{\boldsymbol{L}\times\boldsymbol{A}}{L^2}\right)^2=\left(\frac{\alpha m}{L}\right)^2" data-display="1">\left(\boldsymbol{p}-\frac{\boldsymbol{L}\times\boldsymbol{A}}{L^2}\right)^2=\left(\frac{\alpha m}{L}\right)^2</div>
+<p>注意到这个式子中, 除了 <span class="math" data-tex="p">p</span> 以外的字母全部为常数, 由此我们得到了动量在相空间中的轨迹. 我们以角动量方向为 <span class="math" data-tex="e_{z}">e_{z}</span>, LPL 矢量方向为 <span class="math" data-tex="e_{x}">e_{x}</span>, 可以得到 <span class="math" data-tex="\boldsymbol{L}\times \boldsymbol{A}">\boldsymbol{L}\times \boldsymbol{A}</span> 的方向为 <span class="math" data-tex="e_{y}">e_{y}</span>. 由此, <span class="math" data-tex="p">p</span> 的轨迹确定为: 以 <span class="math" data-tex="(0, A/L)">(0, A/L)</span> 为圆心, <span class="math" data-tex="\alpha m/L">\alpha m/L</span> 为半径的圆.</p>
+<h2 id="9-general-relativity">9 General Relativity<a class="anchor" href="#9-general-relativity" aria-label="Link to section">#</a></h2>
+<h3 id="91-刻画流形的度规">9.1 刻画流形的度规<a class="anchor" href="#91-刻画流形的度规" aria-label="Link to section">#</a></h3>
+<p>如何刻画四维的时空流形? 我们只需给出度规. 而所谓的"线元" <span class="math" data-tex="\mathop{}\!\mathrm{d}s^{2}">\mathop{}\!\mathrm{d}s^{2}</span>, 只是度规张量场在某特定坐标卡下的简记. 真实的含义应该为:</p>
+<div class="math-block" data-tex="\mathop{}\!\mathrm{d}s^{2}\equiv g_{\mu \nu}\mathop{}\!\mathrm{d}x^\mu \otimes \mathop{}\!\mathrm{d}x^\nu" data-display="1">\mathop{}\!\mathrm{d}s^{2}\equiv g_{\mu \nu}\mathop{}\!\mathrm{d}x^\mu \otimes \mathop{}\!\mathrm{d}x^\nu</div>
+<p>Riemannian 度规要求正定性, 但设定上, 度规只要求对称且非退化  (满秩). 给定一个度规, 就可以计算其 Riemann 曲率张量. 根据这些张量是否为 <span class="math" data-tex="0">0</span> 可以得出空间是否平直. 平直空间等价于所有曲率张量全部为 <span class="math" data-tex="0">0</span>.</p>
+<h3 id="92-einstein-field-equations">9.2 Einstein Field Equations<a class="anchor" href="#92-einstein-field-equations" aria-label="Link to section">#</a></h3>
+<h4 id="921-poisson-方程的局限">9.2.1 Poisson 方程的局限<a class="anchor" href="#921-poisson-方程的局限" aria-label="Link to section">#</a></h4>
+<p>Newton 力学中, 我们有如下的 Poisson 方程:</p>
+<div class="math-block" data-tex="\nabla^2 \Phi = 4\pi G \rho" data-display="1">\nabla^2 \Phi = 4\pi G \rho</div>
+<p>这告诉了我们, 空间中物质的分布如何决定了引力的分布. 而这造成了许多矛盾. 比如:</p>
+<ol><li>超距作用的速度可以趋于无穷, 这违反了信息传播小于光速的基本原理.</li><li>根据质能等价关系, 能量 动量等应该也可以弯曲时空. 然而 Poisson 方程中的源过于单一. 因此, 我们需要对其进行一些改造.</li></ol>
+<p>在讲述 Newton 三定律的一章中, 我们引入了<strong>惯性质量</strong>这一概念, 而在 Poisson 方程中, 引力质量却惊人地和惯性质量划了等号. 这是巧合吗? 不. 这触及了引力的本质: <strong>引力场和加速场, 其实是不可分的</strong>.</p>
+<h4 id="922-引力消逝之日">9.2.2 引力消逝之日<a class="anchor" href="#922-引力消逝之日" aria-label="Link to section">#</a></h4>
+<p>引力不是力, 而是几何. 我们所说的受力, 只不过是粒子在弯曲的时空中沿<strong>测地线</strong>行走; 而引力只不过是时空流形的弯曲. Einstein 对原本的方程做了如下升级: 他将描述势场弯曲的&nbsp;<span class="math" data-tex="\nabla ^{2}\Phi">\nabla ^{2}\Phi</span> 替换为描述时空弯曲的 Riemann 曲率张量; 将单一的物质分布 <span class="math" data-tex="\rho">\rho</span> 替换为能量-动量张量 <span class="math" data-tex="T_{\mu \nu}">T_{\mu \nu}</span>. 这就是 Einstein 场方程:</p>
+<div class="math-block" data-tex="G_{\mu\nu} = \frac{8\pi G}{c^4} T_{\mu\nu}" data-display="1">G_{\mu\nu} = \frac{8\pi G}{c^4} T_{\mu\nu}</div>
+<p>现在, 不仅时间与空间成为了一体, 物质与时空也成为了一体.</p>
+<blockquote><p><em>Matter tells space how to curve; Space tells matter how to move.</em></p></blockquote>
+<h4 id="923-the-schwarzschild-solution">9.2.3 The Schwarzschild Solution<a class="anchor" href="#923-the-schwarzschild-solution" aria-label="Link to section">#</a></h4>
+<p>引入 Schwarzschild 坐标:</p>
+<div class="math-block" data-tex="x^\mu:=(t,r,\theta,\varphi)" data-display="1">x^\mu:=(t,r,\theta,\varphi)</div>
+<p>这是在真空, 球对称, 静态的环境下, 我们得到的第一个场方程的解. 对于广义相对论而言, 其展开形式为:</p>
+<div class="math-block" data-tex="g_{\mu\nu}=
+\begin{bmatrix}
+-\left(1-\dfrac{2GM}{c^{2}r}\right)c^{2} &amp; 0 &amp; 0 &amp; 0\\
+0 &amp; \left(1-\dfrac{2GM}{c^{2}r}\right)^{-1} &amp; 0 &amp; 0 \\
+0 &amp; 0 &amp; r^{2} &amp; 0 \\
+0 &amp; 0 &amp; 0 &amp; r^{2}\sin \theta
+\end{bmatrix}" data-display="1">g_{\mu\nu}=
+\begin{bmatrix}
+-\left(1-\dfrac{2GM}{c^{2}r}\right)c^{2} &amp; 0 &amp; 0 &amp; 0\\
+0 &amp; \left(1-\dfrac{2GM}{c^{2}r}\right)^{-1} &amp; 0 &amp; 0 \\
+0 &amp; 0 &amp; r^{2} &amp; 0 \\
+0 &amp; 0 &amp; 0 &amp; r^{2}\sin \theta
+\end{bmatrix}</div>
+<p>若取 <span class="math" data-tex="c=1">c=1</span>, 有:</p>
+<div class="math-block" data-tex="g_{\mu\nu}=
+\begin{bmatrix}
+-\left(1-\dfrac{2GM}{r}\right) &amp; 0 &amp; 0 &amp; 0\\
+0 &amp; \left(1-\dfrac{2GM}{r}\right)^{-1} &amp; 0 &amp; 0 \\
+0 &amp; 0 &amp; r^{2} &amp; 0 \\
+0 &amp; 0 &amp; 0 &amp; r^{2}\sin \theta
+\end{bmatrix}" data-display="1">g_{\mu\nu}=
+\begin{bmatrix}
+-\left(1-\dfrac{2GM}{r}\right) &amp; 0 &amp; 0 &amp; 0\\
+0 &amp; \left(1-\dfrac{2GM}{r}\right)^{-1} &amp; 0 &amp; 0 \\
+0 &amp; 0 &amp; r^{2} &amp; 0 \\
+0 &amp; 0 &amp; 0 &amp; r^{2}\sin \theta
+\end{bmatrix}</div>
+<p>即:</p>
+<div class="math-block" data-tex="\mathop{}\!\mathrm{d}s^{2}=-\left(1-\dfrac{2GM}{r}\right)\mathop{}\!\mathrm{d}t^{2}-\left(1-\dfrac{2GM}{r}\right)^{-1}\mathop{}\!\mathrm{d}r^{2}+r^{2}\mathop{}\!\mathrm{d}\theta ^{2}+r^{2}\sin ^{2}\theta \mathop{}\!\mathrm{d}\varphi ^{2}" data-display="1">\mathop{}\!\mathrm{d}s^{2}=-\left(1-\dfrac{2GM}{r}\right)\mathop{}\!\mathrm{d}t^{2}-\left(1-\dfrac{2GM}{r}\right)^{-1}\mathop{}\!\mathrm{d}r^{2}+r^{2}\mathop{}\!\mathrm{d}\theta ^{2}+r^{2}\sin ^{2}\theta \mathop{}\!\mathrm{d}\varphi ^{2}</div>
+<p>上述场方程中, 时间不在是一个不变的量, 在力场大的地方它会很慢, 以至于当 <span class="math" data-tex="r&lt;r_{c}=\dfrac{2GM}{c^{2}}">r&lt;r_{c}=\dfrac{2GM}{c^{2}}</span> 时, 时间平方项前的系数甚至改变了. 这就是常说的 Schwarzschild 半径. 在这个半径以内, 连光都无法逃逸出弯曲的时空.</p>
+<p>当 <span class="math" data-tex="r\to \infty">r\to \infty</span> 或 <span class="math" data-tex="r\to 0">r\to 0</span> 时, 为渐进平直空间, 符合边界原理.</p>
+<h3 id="93-拉氏量">9.3 拉氏量<a class="anchor" href="#93-拉氏量" aria-label="Link to section">#</a></h3>
+<p>在 GR 中, 拉氏量的表达式如下:</p>
+<div class="math-block" data-tex="L=-\dfrac{1}{2}\left(1-\dfrac{2GM}{r}\right)\dot{t}^{2}-\dfrac{1}{2}\left(1-\dfrac{2GM}{r}\right)\dot{t}^{2}" data-display="1">L=-\dfrac{1}{2}\left(1-\dfrac{2GM}{r}\right)\dot{t}^{2}-\dfrac{1}{2}\left(1-\dfrac{2GM}{r}\right)\dot{t}^{2}</div>
+<hr><section class="footnotes"><ol><li id="fn-1"><a href="#fnref-1" class="footnote-backref">↩</a> 流形的定义参见微分流形教材.</li></ol></section></div>
+        <div class="pager">
+          <a class="pg" href="/Notes/n/optics-formulas/">
+              <small>← 上一篇</small>
+              <b>理论控也能记住的光学公式</b>
+            </a>
+          <a class="pg next" href="/Notes/n/thermodynamics-formulas/">
+              <small>下一篇 →</small>
+              <b>理论控也能记住的热学公式</b>
+            </a>
+        </div>
+      </article>
+    </div>
+  </div>
+
+        </div>
+      </main>
+      <aside class="side side-r" aria-label="笔记详情">
+        <div class="pane-tabs">
+          <button id="tocTab">大纲</button>
+          <button id="inTab">入链</button>
+          <button id="outTab">出链</button>
+          <button id="closeOutline" class="rib" type="button" title="收起右侧栏" aria-label="收起右侧栏">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 6 12 12M6 18 18 6"></path>
+            </svg>
+          </button>
+        </div>
+        <div class="side-body scroll" id="rightBody"></div>
+        <div class="side-body scroll" id="relations" hidden></div>
+      </aside>
+    </div>
+    <div class="scrim-side" id="sideScrim"></div>
+
+    <!-- Theme picker -->
+<div class="scrim" id="themeScrim" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div class="theme-pop">
+    <div class="theme-pop-head">
+      <span id="settingsTitle"></span> 
+      <button id="closeSettings" aria-label="关闭外观设置">
+        ×
+      </button>
+    </div>
+    <div id="typeSettings">
+      <div class="settings-row">
+        正文字号<div id="sizeOptions"></div>
+      </div>
+      <div class="settings-row">
+        正文字间距<div id="spacingOptions" role="group" aria-label="正文字间距"></div>
+      </div>
+      <div class="settings-row">
+        正文行距<div id="leadingOptions" role="group" aria-label="正文行距"></div>
+      </div>
+      <div class="settings-row">
+        阅读宽度<div id="widthOptions" role="group" aria-label="阅读宽度"></div>
+      </div>
+    </div>
+    <div id="toneSettings">
+      <div class="mode-options" role="group" aria-label="明暗模式">
+        <button data-mode="light">日间</button>
+        <button data-mode="dark">夜间</button>
+        <button data-mode="system" title="跟随浏览器的明暗偏好">
+          跟随系统
+        </button>
+      </div>
+      <h3 id="toneLabel">颜色主题</h3>
+      <div class="theme-grid" role="group" aria-labelledby="toneLabel"></div>
+    </div>
+  </div>
+</div>
+<div class="peek" id="peek" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

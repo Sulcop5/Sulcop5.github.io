@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-palette="topaz" data-tone="jade">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-BFw4HC/K3dAAvi2wAjasWU86bFukHYEH1hAUo9OH6oI='">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+    <title>理论控也能记住的量子物理公式 · 因果交流电灯</title>
+    <meta name="description" content="从 Rutherford 散射、黑体辐射和 Bohr 模型讲起，整理原子能级、外磁场效应、X 射线与分子光谱公式。">
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-6ZPNG4BVK1"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-6ZPNG4BVK1");
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/logo.svg?v=6">
+
+    <script type="module" src="/_astro/NotesLayout.astro_astro_type_script_index_0_lang.BU96-iER.js"></script>
+  <link rel="stylesheet" href="/_astro/NotesLayout.CetMRR11.css"></head>
+  <body class="reading" data-left="off" data-right="off" data-width="normal" data-active="atomic-physics" data-notes="[{&quot;slug&quot;:&quot;atomic-physics&quot;,&quot;title&quot;:&quot;理论控也能记住的量子物理公式&quot;,&quot;folder&quot;:&quot;原子物理&quot;,&quot;order&quot;:9,&quot;tags&quot;:[&quot;原子物理&quot;,&quot;公式集&quot;],&quot;created&quot;:&quot;2026-03-23&quot;,&quot;updated&quot;:&quot;2026-12-25&quot;,&quot;pdf&quot;:&quot;/Notes/files/理论控也能记住的原子物理公式.pdf&quot;,&quot;summary&quot;:&quot;从 Rutherford 散射、黑体辐射和 Bohr 模型讲起，整理原子能级、外磁场效应、X 射线与分子光谱公式。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:1108,&quot;chars&quot;:10261,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;linear-algebra-1&quot;,&quot;title&quot;:&quot;理论控也能看懂的线代笔记（上）&quot;,&quot;folder&quot;:&quot;线性代数&quot;,&quot;order&quot;:6,&quot;tags&quot;:[&quot;线性代数&quot;,&quot;课程笔记&quot;],&quot;created&quot;:&quot;2025-06-19&quot;,&quot;updated&quot;:&quot;2026-10-15&quot;,&quot;pdf&quot;:&quot;/Notes/files/理论控也能看懂的线代笔记 Ver 1.2.pdf&quot;,&quot;summary&quot;:&quot;从解线性方程组出发，依次引入向量组和线性空间，再回过头看矩阵怎样描述线性变换。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:1527,&quot;chars&quot;:12021,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;linear-algebra-2&quot;,&quot;title&quot;:&quot;理论控也能看懂的线代笔记（下）&quot;,&quot;folder&quot;:&quot;线性代数&quot;,&quot;order&quot;:7,&quot;tags&quot;:[&quot;线性代数&quot;,&quot;课程笔记&quot;],&quot;created&quot;:&quot;2025-06-19&quot;,&quot;updated&quot;:&quot;2026-10-15&quot;,&quot;pdf&quot;:&quot;/Notes/files/理论控也能看懂的线代笔记 Ver 1.2.pdf&quot;,&quot;summary&quot;:&quot;从迹、行列式与秩入手，讨论矩阵相似和 Jordan 标准形，再用内积空间理解实对称矩阵与二次型。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:3709,&quot;chars&quot;:32563,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;probability-distributions&quot;,&quot;title&quot;:&quot;概率论分布速查表&quot;,&quot;folder&quot;:&quot;概率统计&quot;,&quot;order&quot;:5,&quot;tags&quot;:[&quot;概率统计&quot;,&quot;速查表&quot;],&quot;created&quot;:&quot;2026-01-09&quot;,&quot;updated&quot;:&quot;2026-07-26&quot;,&quot;pdf&quot;:&quot;/Notes/files/概率论分布速查表.png&quot;,&quot;summary&quot;:&quot;对照常见离散分布和连续分布的参数、概率公式、期望与方差，附正态分布的线性变换性质。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:55,&quot;chars&quot;:397,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;probability-theory&quot;,&quot;title&quot;:&quot;Q 酱的概统笔记（概率论）&quot;,&quot;folder&quot;:&quot;概率统计&quot;,&quot;order&quot;:1,&quot;tags&quot;:[&quot;概率统计&quot;,&quot;课程笔记&quot;],&quot;created&quot;:&quot;2026-01-06&quot;,&quot;updated&quot;:&quot;2026-07-21&quot;,&quot;pdf&quot;:&quot;/Notes/files/Q 酱的概统笔记 v2.3.pdf&quot;,&quot;summary&quot;:&quot;从古典概率和条件概率出发，介绍随机变量、常见分布与数字特征，最后讨论大数定律和中心极限定理。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:2641,&quot;chars&quot;:17371,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;mathematical-statistics&quot;,&quot;title&quot;:&quot;Q 酱的概统笔记（数理统计）&quot;,&quot;folder&quot;:&quot;概率统计&quot;,&quot;order&quot;:2,&quot;tags&quot;:[&quot;概率统计&quot;,&quot;课程笔记&quot;],&quot;created&quot;:&quot;2026-01-06&quot;,&quot;updated&quot;:&quot;2026-07-21&quot;,&quot;pdf&quot;:&quot;/Notes/files/Q 酱的概统笔记 v2.3.pdf&quot;,&quot;summary&quot;:&quot;怎样从样本推断总体？从抽样分布讲到点估计与区间估计，再比较参数检验和非参数检验。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:2814,&quot;chars&quot;:19210,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;optics-formulas&quot;,&quot;title&quot;:&quot;理论控也能记住的光学公式&quot;,&quot;folder&quot;:&quot;光学&quot;,&quot;order&quot;:8,&quot;tags&quot;:[&quot;光学&quot;,&quot;公式集&quot;],&quot;created&quot;:&quot;2025-11-22&quot;,&quot;updated&quot;:&quot;2026-07-21&quot;,&quot;pdf&quot;:&quot;/Notes/files/理论控也能记住的光学公式 v1.3.pdf&quot;,&quot;summary&quot;:&quot;从光线成像到干涉、衍射和偏振，按几何光学与波动光学的脉络整理常用公式。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:1198,&quot;chars&quot;:11889,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;lagrangian-mechanics&quot;,&quot;title&quot;:&quot;拝啓、送るよリリィ&quot;,&quot;folder&quot;:&quot;理论力学&quot;,&quot;order&quot;:4,&quot;tags&quot;:[&quot;理论力学&quot;,&quot;课程笔记&quot;],&quot;created&quot;:&quot;2025-09-22&quot;,&quot;updated&quot;:&quot;2026-07-15&quot;,&quot;pdf&quot;:&quot;&quot;,&quot;summary&quot;:&quot;一份从变分法讲起的经典力学笔记。沿着最小作用量原理，讨论位形空间、对称性与守恒律。&quot;,&quot;unfinished&quot;:&quot;9 General Relativity&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:1553,&quot;chars&quot;:20243,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;thermodynamics-formulas&quot;,&quot;title&quot;:&quot;理论控也能记住的热学公式&quot;,&quot;folder&quot;:&quot;热学&quot;,&quot;order&quot;:10,&quot;tags&quot;:[&quot;热学&quot;,&quot;公式集&quot;],&quot;created&quot;:&quot;2025-06-14&quot;,&quot;updated&quot;:&quot;2026-03-17&quot;,&quot;pdf&quot;:&quot;/Notes/files/理论控也能记住的热学公式 v1.0.pdf&quot;,&quot;summary&quot;:&quot;用热力学第一、第二定律描述宏观过程，再从分子速率分布出发，整理气体输运和相变的常用公式。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:485,&quot;chars&quot;:5119,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;laplace-transform&quot;,&quot;title&quot;:&quot;拉普拉斯变换速查表&quot;,&quot;folder&quot;:&quot;复变函数&quot;,&quot;order&quot;:3,&quot;tags&quot;:[&quot;复变函数&quot;,&quot;速查表&quot;],&quot;created&quot;:&quot;2025-12-24&quot;,&quot;updated&quot;:&quot;2025-12-31&quot;,&quot;pdf&quot;:&quot;/Notes/files/拉普拉斯.png&quot;,&quot;summary&quot;:&quot;按求导、积分和乘除运算整理变换规则，附常用函数与拉普拉斯变换的对照表。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:3,&quot;chars&quot;:24,&quot;mentions&quot;:[],&quot;snippets&quot;:{}}]">
+    <div class="app">
+      <nav class="ribbon scroll" aria-label="笔记工具">
+  <div class="ribbon-head">
+    <button type="button" class="mark" title="打开笔记目录" aria-label="打开笔记目录" aria-controls="fileTree">
+      <img src="/Notes/avatar.jpg" alt="" class="mark-img">
+    </button>
+    <button id="closeTree" type="button" aria-controls="fileTree" title="收起左侧栏" aria-label="收起左侧栏" inert>
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 12H4m7-7-7 7 7 7"></path>
+      </svg>
+    </button>
+  </div>
+  <button id="btnLeft" aria-controls="fileTree" class="rib" type="button" title="笔记目录" aria-label="笔记目录">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"></path>
+    </svg>
+  </button>
+  <button id="btnSearch" aria-controls="fileTree" class="rib" type="button" title="搜索笔记" aria-label="搜索笔记">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6"></path>
+    </svg>
+  </button>
+  <button id="btnOutline" class="rib" type="button" title="文章大纲" aria-label="文章大纲">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M8 6h13M8 12h13M8 18h13M3 6h.2M3 12h.2M3 18h.2"></path>
+    </svg>
+  </button>
+  <button id="btnLinks" class="rib" type="button" title="入链与出链" aria-label="入链与出链">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07L12 5M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07L12 19"></path>
+    </svg>
+  </button>
+  <button id="btnFriends" class="rib" type="button" title="友链" aria-label="友链">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M14 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM3 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1M17 5a3.5 3.5 0 0 1 0 7M20 15q2 1 2 5"></path>
+    </svg>
+  </button>
+  <div class="rib-sp"></div>
+  <button id="btnType" class="rib" type="button" title="正文字号与阅读宽度" aria-label="正文字号与阅读宽度" aria-haspopup="dialog">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M2 19 7.5 5 13 19M4 14h7M16 11q5-2 5 2v6m0-5c-8-1-6 8 0 4"></path>
+    </svg>
+  </button>
+  <button id="btnAppear" class="rib" type="button" title="切换主题" aria-label="切换主题" aria-haspopup="dialog">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 2a10 10 0 1 0 0 20c2 0 2.6-1.5 1.7-3-1.6-2.7.2-4 2.3-4h2a4 4 0 0 0 4-4c0-5-5-9-10-9Z"></path>
+      <path stroke-width="3" d="M6.5 12h.01M9 7.5h.01M14 6.5h.01M18 10h.01"></path>
+    </svg>
+  </button>
+  <a class="rib home-link" href="/" title="返回个人主页" aria-label="返回个人主页">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 10 12 3l9 7v10H15v-7H9v7H3Z"></path>
+    </svg>
+  </a>
+</nav>
+<aside class="side side-l" id="fileTree" aria-label="笔记导航">
+  <div id="navigator">
+    <div class="scroll" id="folders"></div>
+    <div class="list-head">
+      <strong id="folderName"></strong>
+      <select id="kind" aria-label="资料类型">
+        <option value="">全部类型</option>
+      </select>
+    </div>
+    <div class="scroll" id="files"></div>
+  </div>
+  <div id="searchPane" inert>
+    <input type="search" id="palInput" autocomplete="off" placeholder="搜索笔记、章节或正文" aria-label="搜索笔记、章节或正文">
+    <div id="resultCount" role="status"></div>
+    <div id="results" class="scroll"></div>
+  </div>
+</aside>
+      <main class="main">
+        <div id="view" class="view scroll">
+          
+  <div class="pad">
+    <div class="wrap">
+      <article class="rise">
+        <header class="note-head">
+          <div class="note-kicker">
+            <a href="/Notes/">全部笔记</a>　/　原子物理
+          </div>
+          <h1 class="note-title">理论控也能记住的量子物理公式</h1>
+          
+          
+          <div class="note-meta">
+            <span title="按原稿创建日期估算">发布于 2026.03.23</span>
+            <span class="sep"></span>
+            <span>更新于 2026.12.25</span>
+            <span class="sep"></span>
+            <span>10,261 字符</span>
+            <a class="note-category" href="/Notes/#/tag/%E5%85%AC%E5%BC%8F%E9%9B%86">
+              公式集
+            </a>
+          </div>
+        </header>
+        
+            <div class="pdf-panel">
+              <div class="pdf-ico">PDF</div>
+              <div class="pdf-txt">
+                <b>理论控也能记住的原子物理公式.pdf</b>
+              </div>
+              <button class="btn btn-ghost" id="pdfToggle" type="button">
+                预览
+              </button>
+              <a class="btn btn-primary" href="/Notes/files/理论控也能记住的原子物理公式.pdf" download data-pdf-download>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"></path>
+                </svg>
+                下载
+              </a>
+            </div>
+            <div class="pdf-frame" id="pdfFrame" hidden></div>
+          
+        <div class="md" id="mdBody" data-headings="[{&quot;id&quot;:&quot;0-常用量&quot;,&quot;level&quot;:2,&quot;text&quot;:&quot;0 常用量&quot;},{&quot;id&quot;:&quot;1-rutherford-散射&quot;,&quot;level&quot;:2,&quot;text&quot;:&quot;1 Rutherford 散射&quot;},{&quot;id&quot;:&quot;2-黑体辐射与-bohr-原子模型&quot;,&quot;level&quot;:2,&quot;text&quot;:&quot;2 黑体辐射与 Bohr 原子模型&quot;},{&quot;id&quot;:&quot;21-黑体辐射&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;2.1 黑体辐射&quot;},{&quot;id&quot;:&quot;22-光电效应与物质波&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;2.2 光电效应与物质波&quot;},{&quot;id&quot;:&quot;23-bohr-原子模型&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;2.3 Bohr 原子模型&quot;},{&quot;id&quot;:&quot;各物理量与核电荷数-z-的幂次关系&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;各物理量与核电荷数 $Z$ 的幂次关系&quot;},{&quot;id&quot;:&quot;24-davisson-germer-实验&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;2.4 Davisson - Germer 实验&quot;},{&quot;id&quot;:&quot;3-波函数与量子数&quot;,&quot;level&quot;:2,&quot;text&quot;:&quot;3 波函数与量子数&quot;},{&quot;id&quot;:&quot;31-量子数&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;3.1 量子数&quot;},{&quot;id&quot;:&quot;32-波函数&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;3.2 波函数&quot;},{&quot;id&quot;:&quot;33-势阶与势垒&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;3.3 势阶与势垒&quot;},{&quot;id&quot;:&quot;34-stern-gerlach-实验&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;3.4 Stern - Gerlach 实验&quot;},{&quot;id&quot;:&quot;35-电偶极跃迁&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;3.5 电偶极跃迁&quot;},{&quot;id&quot;:&quot;4-精细结构与外磁场&quot;,&quot;level&quot;:2,&quot;text&quot;:&quot;4 精细结构与外磁场&quot;},{&quot;id&quot;:&quot;41-自旋与轨道的相互作用&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;4.1 自旋与轨道的相互作用&quot;},{&quot;id&quot;:&quot;42-相对论修正&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;4.2 相对论修正&quot;},{&quot;id&quot;:&quot;43-zeeman-效应&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;4.3 Zeeman 效应&quot;},{&quot;id&quot;:&quot;44-lamb-移位&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;4.4 Lamb 移位&quot;},{&quot;id&quot;:&quot;5-碱金属与多电子原子&quot;,&quot;level&quot;:2,&quot;text&quot;:&quot;5 碱金属与多电子原子&quot;},{&quot;id&quot;:&quot;51-碱金属&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;5.1 碱金属&quot;},{&quot;id&quot;:&quot;52-he-原子的能级&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;5.2 He 原子的能级&quot;},{&quot;id&quot;:&quot;53-ls-耦合与-jj-耦合&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;5.3 $LS$ 耦合与 $jj$ 耦合&quot;},{&quot;id&quot;:&quot;54-间隔定则与-hund-定则&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;5.4 间隔定则与 Hund 定则&quot;},{&quot;id&quot;:&quot;55-电偶极跃迁选择定则&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;5.5 电偶极跃迁选择定则&quot;},{&quot;id&quot;:&quot;6-x-射线&quot;,&quot;level&quot;:2,&quot;text&quot;:&quot;6 X 射线&quot;},{&quot;id&quot;:&quot;61-轫致辐射&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;6.1 轫致辐射&quot;},{&quot;id&quot;:&quot;62-靶材料的特征谱&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;6.2 靶材料的特征谱&quot;},{&quot;id&quot;:&quot;7-双原子分子与-raman-散射&quot;,&quot;level&quot;:2,&quot;text&quot;:&quot;7 双原子分子与 Raman 散射&quot;},{&quot;id&quot;:&quot;71-分子的转动&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;7.1 分子的转动&quot;},{&quot;id&quot;:&quot;72-分子的振动&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;7.2 分子的振动&quot;},{&quot;id&quot;:&quot;73-raman-散射&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;7.3 Raman 散射&quot;},{&quot;id&quot;:&quot;8-g-因子与能级修正&quot;,&quot;level&quot;:2,&quot;text&quot;:&quot;8 $g$ 因子与能级修正&quot;},{&quot;id&quot;:&quot;81-单个价电子的-g-因子&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;8.1 单个价电子的 $g$ 因子&quot;},{&quot;id&quot;:&quot;82-氢原子的精细结构与超精细结构&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;8.2 氢原子的精细结构与超精细结构&quot;},{&quot;id&quot;:&quot;83-碱金属&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;8.3 碱金属&quot;},{&quot;id&quot;:&quot;84-多电子原子&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;8.4 多电子原子&quot;}]"><div class="math-block" data-tex="\begin{gather}
+\textbf{因 果 交 流 电 灯}\\
+\because \quad \therefore \quad \sim \quad \otimes
+\end{gather}" data-display="1">\begin{gather}
+\textbf{因 果 交 流 电 灯}\\
+\because \quad \therefore \quad \sim \quad \otimes
+\end{gather}</div>
+<hr>
+<h2 id="0-常用量">0 常用量<a class="anchor" href="#0-常用量" aria-label="Link to section">#</a></h2>
+<ol><li>Planck 常数 <span class="math" data-tex="h=6.626\times 10^{-34}\,\mathrm{kg\cdot m^2\cdot s^{-1}}">h=6.626\times 10^{-34}\,\mathrm{kg\cdot m^2\cdot s^{-1}}</span>, 量纲与角动量相同. <span class="math" data-tex="hc\simeq 1240\,\mathrm{eV\cdot nm}">hc\simeq 1240\,\mathrm{eV\cdot nm}</span>.</li><li>质量与静能</li><li><span class="math" data-tex="1\,\mathrm{u}\cdot c^2\simeq 931.5\,\mathrm{MeV}">1\,\mathrm{u}\cdot c^2\simeq 931.5\,\mathrm{MeV}</span>.</li><li>电子 <span class="math" data-tex="m_e=9.10\times 10^{-31}\,\mathrm{kg}">m_e=9.10\times 10^{-31}\,\mathrm{kg}</span>, <span class="math" data-tex="m_ec^2=0.511\,\mathrm{MeV}">m_ec^2=0.511\,\mathrm{MeV}</span>.</li><li>质子 <span class="math" data-tex="m_pc^2=938.3\,\mathrm{MeV}">m_pc^2=938.3\,\mathrm{MeV}</span>, 中子 <span class="math" data-tex="m_nc^2=939.6\,\mathrm{MeV}">m_nc^2=939.6\,\mathrm{MeV}</span>, <span class="math" data-tex="\mu">\mu</span> 子 <span class="math" data-tex="m_\mu\simeq 207m_e">m_\mu\simeq 207m_e</span>.</li><li>精细结构常数 <span class="math" data-tex="\alpha=\dfrac{e^2}{4\pi\varepsilon_0\hbar c}\simeq\dfrac{1}{137}">\alpha=\dfrac{e^2}{4\pi\varepsilon_0\hbar c}\simeq\dfrac{1}{137}</span>.</li><li>Rydberg 能量 <span class="math" data-tex="hcR_\infty=\dfrac{1}{2}m_ec^2\alpha^2\simeq 13.6057\,\mathrm{eV}">hcR_\infty=\dfrac{1}{2}m_ec^2\alpha^2\simeq 13.6057\,\mathrm{eV}</span>.</li><li>Bohr 磁子 <span class="math" data-tex="\mu_B=\dfrac{e\hbar}{2m_e}=5.788\times 10^{-5}\,\mathrm{eV/T}=9.274\times 10^{-24}\,\mathrm{J/T}">\mu_B=\dfrac{e\hbar}{2m_e}=5.788\times 10^{-5}\,\mathrm{eV/T}=9.274\times 10^{-24}\,\mathrm{J/T}</span>.<sup class="footnote" id="fnref-1"><a href="#fn-1">1</a></sup></li><li>Coulomb 相互作用 <span class="math" data-tex="\dfrac{e^2}{4\pi\varepsilon_0}\simeq 1.44\,\mathrm{eV\cdot nm}">\dfrac{e^2}{4\pi\varepsilon_0}\simeq 1.44\,\mathrm{eV\cdot nm}</span>.</li><li>Compton 波长 <span class="math" data-tex="\lambda_c=\dfrac{h}{m_ec}\simeq 2.43\,\mathrm{pm}">\lambda_c=\dfrac{h}{m_ec}\simeq 2.43\,\mathrm{pm}</span>.</li><li>Bohr 半径 <span class="math" data-tex="a_0=\dfrac{\lambda_c}{2\pi\alpha}=\dfrac{4\pi\varepsilon_0\hbar^2}{m_ee^2}\simeq 0.0529\,\mathrm{nm}">a_0=\dfrac{\lambda_c}{2\pi\alpha}=\dfrac{4\pi\varepsilon_0\hbar^2}{m_ee^2}\simeq 0.0529\,\mathrm{nm}</span>.<sup class="footnote" id="fnref-2"><a href="#fn-2">2</a></sup></li></ol>
+<hr>
+<h2 id="1-rutherford-散射">1 Rutherford 散射<a class="anchor" href="#1-rutherford-散射" aria-label="Link to section">#</a></h2>
+<p><img src="/Notes/atomic-physics/散射几何.svg" alt="瞄准距离与散射角" loading="lazy"></p>
+<ol><li>记简化因子 <span class="math" data-tex="D=\dfrac{Z_1Z_2e^2}{8\pi\varepsilon_0 E_k}">D=\dfrac{Z_1Z_2e^2}{8\pi\varepsilon_0 E_k}</span>.<sup class="footnote" id="fnref-3"><a href="#fn-3">3</a></sup></li><li>瞄准距离 <span class="math" data-tex="b=D\cot\dfrac{\theta}{2}">b=D\cot\dfrac{\theta}{2}</span>, 散射角 <span class="math" data-tex="\theta">\theta</span>.</li><li>最近距离 <span class="math" data-tex="r_m=D\left(1+\csc\dfrac{\theta}{2}\right)">r_m=D\left(1+\csc\dfrac{\theta}{2}\right)</span>. 对心碰撞 <span class="math" data-tex="b=0">b=0</span>, <span class="math" data-tex="r_{\min}=2D">r_{\min}=2D</span>.</li><li>散射截面</li><li>微分截面 <span class="math" data-tex="\dfrac{\mathrm d\sigma}{\mathrm d\Omega}=\dfrac{D^2}{4\sin^4(\theta/2)}">\dfrac{\mathrm d\sigma}{\mathrm d\Omega}=\dfrac{D^2}{4\sin^4(\theta/2)}</span>.<sup class="footnote" id="fnref-4"><a href="#fn-4">4</a></sup></li><li>积分截面 <span class="math" data-tex="\sigma(\theta&gt;\theta_0)=\pi D^2\cot^2\dfrac{\theta_0}{2}">\sigma(\theta&gt;\theta_0)=\pi D^2\cot^2\dfrac{\theta_0}{2}</span>.</li><li>薄靶散射概率 <span class="math" data-tex="P(\theta&gt;\theta_0)\simeq nt\,\sigma(\theta&gt;\theta_0)">P(\theta&gt;\theta_0)\simeq nt\,\sigma(\theta&gt;\theta_0)</span>, 原子数密度 <span class="math" data-tex="n">n</span>, 靶厚 <span class="math" data-tex="t">t</span>.</li><li>散射粒子数 (固定 <span class="math" data-tex="\theta">\theta</span>, 入射粒子数 <span class="math" data-tex="J">J</span>, 探测立体角 <span class="math" data-tex="\Omega">\Omega</span>)</li></ol>
+<div class="math-block" data-tex="\Delta N\simeq Jnt\,\dfrac{\mathrm d\sigma}{\mathrm d\Omega}\,\Omega
+\propto \dfrac{Z_1^2Z_2^2}{E_k^2}Jnt\Omega" data-display="1">\Delta N\simeq Jnt\,\dfrac{\mathrm d\sigma}{\mathrm d\Omega}\,\Omega
+\propto \dfrac{Z_1^2Z_2^2}{E_k^2}Jnt\Omega</div>
+<ol start="7"><li>量级估计 <span class="math" data-tex="E_k\sim 4">E_k\sim 4</span>–<span class="math" data-tex="8\,\mathrm{MeV}">8\,\mathrm{MeV}</span>, <span class="math" data-tex="r_{\text{核}}\sim 10\,\mathrm{fm}">r_{\text{核}}\sim 10\,\mathrm{fm}</span>, <span class="math" data-tex="b\sim 11\,\mathrm{fm}">b\sim 11\,\mathrm{fm}</span>, <span class="math" data-tex="r_{\min}\sim 45\,\mathrm{fm}">r_{\min}\sim 45\,\mathrm{fm}</span>. 靶厚 <span class="math" data-tex="t\sim 0.1\,\mu\mathrm m">t\sim 0.1\,\mu\mathrm m</span>, <span class="math" data-tex="n\sim 10^{29}\,\mathrm{m^{-3}}">n\sim 10^{29}\,\mathrm{m^{-3}}</span>.</li></ol>
+<hr>
+<h2 id="2-黑体辐射与-bohr-原子模型">2 黑体辐射与 Bohr 原子模型<a class="anchor" href="#2-黑体辐射与-bohr-原子模型" aria-label="Link to section">#</a></h2>
+<h3 id="21-黑体辐射">2.1 黑体辐射<a class="anchor" href="#21-黑体辐射" aria-label="Link to section">#</a></h3>
+<p>热统里有 <span class="math" data-tex="\beta=1/(k_BT)">\beta=1/(k_BT)</span>.</p>
+<ol><li>Planck 公式</li><li>按频率 <span class="math" data-tex="u_\nu(\nu,T)=\dfrac{8\pi h\nu^3}{c^3}\dfrac{1}{e^{\beta h\nu}-1}">u_\nu(\nu,T)=\dfrac{8\pi h\nu^3}{c^3}\dfrac{1}{e^{\beta h\nu}-1}</span>.<sup class="footnote" id="fnref-5"><a href="#fn-5">5</a></sup></li><li>按波长 <span class="math" data-tex="u_\lambda(\lambda,T)=\dfrac{8\pi hc}{\lambda^5}\dfrac{1}{e^{\beta hc/\lambda}-1}">u_\lambda(\lambda,T)=\dfrac{8\pi hc}{\lambda^5}\dfrac{1}{e^{\beta hc/\lambda}-1}</span>.<sup class="footnote" id="fnref-6"><a href="#fn-6">6</a></sup></li><li>Wien 位移定律</li><li>峰值波长 <span class="math" data-tex="\lambda_m T=b=2.8978\times 10^6\,\mathrm{nm\cdot K}">\lambda_m T=b=2.8978\times 10^6\,\mathrm{nm\cdot K}</span>.</li><li>对应光子能量 <span class="math" data-tex="E_m(\mathrm{eV})\simeq\dfrac{T(\mathrm K)}{2337}">E_m(\mathrm{eV})\simeq\dfrac{T(\mathrm K)}{2337}</span>.</li><li>Stefan - Boltzmann 定律 <span class="math" data-tex="M(T)=\sigma T^4">M(T)=\sigma T^4</span>.<sup class="footnote" id="fnref-7"><a href="#fn-7">7</a></sup></li></ol>
+<h3 id="22-光电效应与物质波">2.2 光电效应与物质波<a class="anchor" href="#22-光电效应与物质波" aria-label="Link to section">#</a></h3>
+<ol><li>光电效应 (逸出功 <span class="math" data-tex="W_0">W_0</span>)</li><li>最大初动能 <span class="math" data-tex="E_{k,\max}=h\nu-W_0=\hbar\omega-W_0">E_{k,\max}=h\nu-W_0=\hbar\omega-W_0</span>.</li><li>遏止电压 <span class="math" data-tex="U_c(\mathrm V)=\dfrac{1240}{\lambda(\mathrm{nm})}-W_0(\mathrm{eV})">U_c(\mathrm V)=\dfrac{1240}{\lambda(\mathrm{nm})}-W_0(\mathrm{eV})</span>.</li><li>不确定关系 <span class="math" data-tex="\Delta x\cdot\Delta p_x\geq\dfrac{\hbar}{2}">\Delta x\cdot\Delta p_x\geq\dfrac{\hbar}{2}</span>, <span class="math" data-tex="\Delta E\cdot\Delta t\gtrsim\dfrac{\hbar}{2}">\Delta E\cdot\Delta t\gtrsim\dfrac{\hbar}{2}</span>.</li><li>de Broglie 波长 <span class="math" data-tex="\lambda=\dfrac{h}{p}">\lambda=\dfrac{h}{p}</span>.</li></ol>
+<h3 id="23-bohr-原子模型">2.3 Bohr 原子模型<a class="anchor" href="#23-bohr-原子模型" aria-label="Link to section">#</a></h3>
+<ol><li>轨道半径 <span class="math" data-tex="r_n=a_0\dfrac{n^2}{Z}">r_n=a_0\dfrac{n^2}{Z}</span>.</li><li>相对速率 <span class="math" data-tex="v_n=\dfrac{Z\alpha c}{n}">v_n=\dfrac{Z\alpha c}{n}</span>. 注意这个速率在固定 <span class="math" data-tex="Z,n">Z,n</span> 时<strong>与质量无关</strong> (这个结论可以套用于同位素、<span class="math" data-tex="\mu">\mu</span> 子原子).</li><li>能级 <span class="math" data-tex="E_n=-\dfrac{m_ee^4}{8\varepsilon_0^2h^2}\dfrac{Z^2}{n^2}=-hcR_\infty\dfrac{Z^2}{n^2}">E_n=-\dfrac{m_ee^4}{8\varepsilon_0^2h^2}\dfrac{Z^2}{n^2}=-hcR_\infty\dfrac{Z^2}{n^2}</span>.</li><li>Rydberg 常数</li><li>核质量无限大 <span class="math" data-tex="R_\infty=\dfrac{m_ee^4}{8\varepsilon_0^2h^3c}">R_\infty=\dfrac{m_ee^4}{8\varepsilon_0^2h^3c}</span>.</li><li>核质量有限 <span class="math" data-tex="R_M=R_\infty\dfrac{M}{M+m_e}">R_M=R_\infty\dfrac{M}{M+m_e}</span>.</li><li>幂次关系 (核电荷数 <span class="math" data-tex="Z">Z</span>, 主量子数 <span class="math" data-tex="n">n</span>, 约化质量 <span class="math" data-tex="\mu">\mu</span>)<sup class="footnote" id="fnref-8"><a href="#fn-8">8</a></sup></li></ol>
+<div class="math-block" data-tex="r_n\propto\dfrac{n^2}{Z\mu},\qquad
+v_n\propto\dfrac{Z}{n},\qquad
+|E_n|\propto\dfrac{\mu Z^2}{n^2}" data-display="1">r_n\propto\dfrac{n^2}{Z\mu},\qquad
+v_n\propto\dfrac{Z}{n},\qquad
+|E_n|\propto\dfrac{\mu Z^2}{n^2}</div>
+<h4 id="各物理量与核电荷数-z-的幂次关系">各物理量与核电荷数 <span class="math" data-tex="Z">Z</span> 的幂次关系<a class="anchor" href="#各物理量与核电荷数-z-的幂次关系" aria-label="Link to section">#</a></h4>
+<table><thead><tr><th>物理量</th><th>符号</th><th>与核电荷数 <span class="math" data-tex="Z">Z</span> 的比例关系</th></tr></thead><tbody><tr><td>轨道半径</td><td><span class="math" data-tex="r_n">r_n</span></td><td><span class="math" data-tex="\propto Z^{-1}">\propto Z^{-1}</span></td></tr><tr><td>轨道速度</td><td><span class="math" data-tex="v_n">v_n</span></td><td><span class="math" data-tex="\propto Z">\propto Z</span></td></tr><tr><td>轨道角动量</td><td><span class="math" data-tex="L">L</span></td><td>与 <span class="math" data-tex="Z">Z</span> 无关</td></tr><tr><td>动能</td><td><span class="math" data-tex="E_k">E_k</span></td><td><span class="math" data-tex="\propto Z^2">\propto Z^2</span></td></tr><tr><td>势能</td><td><span class="math" data-tex="E_p">E_p</span></td><td><span class="math" data-tex="\propto Z^2">\propto Z^2</span></td></tr><tr><td>系统总能量</td><td><span class="math" data-tex="E_n">E_n</span></td><td><span class="math" data-tex="\propto Z^2">\propto Z^2</span></td></tr><tr><td>基态电离能</td><td><span class="math" data-tex="I">I</span></td><td><span class="math" data-tex="\propto Z^2">\propto Z^2</span></td></tr><tr><td>轨道周期</td><td><span class="math" data-tex="T">T</span></td><td><span class="math" data-tex="\propto Z^{-2}">\propto Z^{-2}</span></td></tr><tr><td>轨道频率</td><td><span class="math" data-tex="f">f</span></td><td><span class="math" data-tex="\propto Z^2">\propto Z^2</span></td></tr><tr><td>轨道角速度</td><td><span class="math" data-tex="\omega">\omega</span></td><td><span class="math" data-tex="\propto Z^2">\propto Z^2</span></td></tr><tr><td>光谱线波长</td><td><span class="math" data-tex="\lambda">\lambda</span></td><td><span class="math" data-tex="\propto Z^{-2}">\propto Z^{-2}</span></td></tr><tr><td>光谱线频率</td><td><span class="math" data-tex="\nu">\nu</span></td><td><span class="math" data-tex="\propto Z^2">\propto Z^2</span></td></tr><tr><td>波数</td><td><span class="math" data-tex="\tilde{\nu}">\tilde{\nu}</span></td><td><span class="math" data-tex="\propto Z^2">\propto Z^2</span></td></tr></tbody></table>
+<h3 id="24-davisson-germer-实验">2.4 Davisson - Germer 实验<a class="anchor" href="#24-davisson-germer-实验" aria-label="Link to section">#</a></h3>
+<ol><li>电子波长 <span class="math" data-tex="\lambda=\dfrac{h}{\sqrt{2m_e eV}}">\lambda=\dfrac{h}{\sqrt{2m_e eV}}</span>, 即 <span class="math" data-tex="\lambda(\mathrm{nm})=\dfrac{1.227}{\sqrt{V(\mathrm V)}}">\lambda(\mathrm{nm})=\dfrac{1.227}{\sqrt{V(\mathrm V)}}</span>. 加速电压 <span class="math" data-tex="V=54\,\mathrm V">V=54\,\mathrm V</span>.</li><li>Bragg 条件 <span class="math" data-tex="n\lambda=2d\sin\theta">n\lambda=2d\sin\theta</span>, 其中 <span class="math" data-tex="\theta">\theta</span> 为掠射角.</li><li>散射角 <span class="math" data-tex="\varphi=2\theta">\varphi=2\theta</span> (入射与散射波矢的夹角).</li></ol>
+<hr>
+<h2 id="3-波函数与量子数">3 波函数与量子数<a class="anchor" href="#3-波函数与量子数" aria-label="Link to section">#</a></h2>
+<h3 id="31-量子数">3.1 量子数<a class="anchor" href="#31-量子数" aria-label="Link to section">#</a></h3>
+<ol><li>主量子数 <span class="math" data-tex="n=1,2,3,\ldots">n=1,2,3,\ldots</span></li><li>轨道角动量量子数 <span class="math" data-tex="l=0,1,\ldots,n-1">l=0,1,\ldots,n-1</span>.<sup class="footnote" id="fnref-9"><a href="#fn-9">9</a></sup></li><li>磁量子数 <span class="math" data-tex="m_l=-l,-l+1,\ldots,l">m_l=-l,-l+1,\ldots,l</span>.</li><li>自旋量子数 <span class="math" data-tex="s">s</span>, 自旋磁量子数 <span class="math" data-tex="m_s=-s,-s+1,\ldots,s">m_s=-s,-s+1,\ldots,s</span>.</li></ol>
+<h3 id="32-波函数">3.2 波函数<a class="anchor" href="#32-波函数" aria-label="Link to section">#</a></h3>
+<ol><li>定态波函数 <span class="math" data-tex="\Psi(x,t)=\psi(x)e^{-iEt/\hbar}">\Psi(x,t)=\psi(x)e^{-iEt/\hbar}</span>.</li><li>定态 Schrödinger 方程</li></ol>
+<div class="math-block" data-tex="-\dfrac{\hbar^2}{2m}\dfrac{\mathrm d^2\psi}{\mathrm dx^2}+V(x)\psi=E\psi" data-display="1">-\dfrac{\hbar^2}{2m}\dfrac{\mathrm d^2\psi}{\mathrm dx^2}+V(x)\psi=E\psi</div>
+<ol start="3"><li>平均值</li><li>坐标 <span class="math" data-tex="\langle x\rangle=\displaystyle\int x|\psi(x)|^2\,\mathrm dx">\langle x\rangle=\displaystyle\int x|\psi(x)|^2\,\mathrm dx</span>.</li><li>径向距离 <span class="math" data-tex="\langle r\rangle=\displaystyle\int r|\psi(\boldsymbol r)|^2\,\mathrm d^3r">\langle r\rangle=\displaystyle\int r|\psi(\boldsymbol r)|^2\,\mathrm d^3r</span>.</li></ol>
+<h3 id="33-势阶与势垒">3.3 势阶与势垒<a class="anchor" href="#33-势阶与势垒" aria-label="Link to section">#</a></h3>
+<p><img src="/Notes/atomic-physics/势阶与势垒.svg" alt="势阶与矩形势垒" loading="lazy"></p>
+<ol><li>常势区 (<span class="math" data-tex="E&gt;V_0">E&gt;V_0</span>) 波数 <span class="math" data-tex="k=\dfrac{\sqrt{2m(E-V_0)}}{\hbar}">k=\dfrac{\sqrt{2m(E-V_0)}}{\hbar}</span>, 右行波 <span class="math" data-tex="Ae^{ikx}">Ae^{ikx}</span>, 左行波 <span class="math" data-tex="Be^{-ikx}">Be^{-ikx}</span>.</li><li>势阶 (<span class="math" data-tex="E&gt;V_0">E&gt;V_0</span>, 左入射, 左侧 <span class="math" data-tex="V=0">V=0</span>, 右侧 <span class="math" data-tex="V=V_0">V=V_0</span>)</li></ol>
+<div class="math-block" data-tex="\begin{aligned}
+\psi_1&amp;=Ae^{ik_1x}+Be^{-ik_1x},&amp; k_1&amp;=\dfrac{\sqrt{2mE}}{\hbar}\\
+\psi_2&amp;=Ce^{ik_2x},&amp; k_2&amp;=\dfrac{\sqrt{2m(E-V_0)}}{\hbar}
+\end{aligned}" data-display="1">\begin{aligned}
+\psi_1&amp;=Ae^{ik_1x}+Be^{-ik_1x},&amp; k_1&amp;=\dfrac{\sqrt{2mE}}{\hbar}\\
+\psi_2&amp;=Ce^{ik_2x},&amp; k_2&amp;=\dfrac{\sqrt{2m(E-V_0)}}{\hbar}
+\end{aligned}</div>
+<ol start="3"><li>边界条件与反射</li><li><span class="math" data-tex="x=0">x=0</span> 处 <span class="math" data-tex="\psi">\psi</span> 连续 <span class="math" data-tex="A+B=C">A+B=C</span>.</li><li><span class="math" data-tex="x=0">x=0</span> 处 <span class="math" data-tex="\psi'">\psi'</span> 连续 <span class="math" data-tex="ik_1(A-B)=ik_2C">ik_1(A-B)=ik_2C</span>.</li><li>反射振幅 <span class="math" data-tex="r=\dfrac BA=\dfrac{k_1-k_2}{k_1+k_2}">r=\dfrac BA=\dfrac{k_1-k_2}{k_1+k_2}</span>.</li><li>反射率 <span class="math" data-tex="R=\left(\dfrac{k_1-k_2}{k_1+k_2}\right)^2">R=\left(\dfrac{k_1-k_2}{k_1+k_2}\right)^2</span>.<sup class="footnote" id="fnref-10"><a href="#fn-10">10</a></sup></li><li>势阶 <span class="math" data-tex="E&lt;V_0">E&lt;V_0</span> 时, <span class="math" data-tex="R=1">R=1</span>.</li><li>矩形厚势垒的透射率 (<span class="math" data-tex="E&lt;V_0">E&lt;V_0</span>, 宽度 <span class="math" data-tex="a">a</span>, <span class="math" data-tex="\kappa=\dfrac{\sqrt{2m(V_0-E)}}{\hbar}">\kappa=\dfrac{\sqrt{2m(V_0-E)}}{\hbar}</span>)</li></ol>
+<div class="math-block" data-tex="T\simeq 16\dfrac{E}{V_0}\left(1-\dfrac{E}{V_0}\right)e^{-2\kappa a}" data-display="1">T\simeq 16\dfrac{E}{V_0}\left(1-\dfrac{E}{V_0}\right)e^{-2\kappa a}</div>
+<h3 id="34-stern-gerlach-实验">3.4 Stern - Gerlach 实验<a class="anchor" href="#34-stern-gerlach-实验" aria-label="Link to section">#</a></h3>
+<p><img src="/Notes/atomic-physics/原子束分裂.svg" alt="原子束在非均匀磁场中分成两束" loading="lazy"></p>
+<ol><li>非均匀磁场中的受力 <span class="math" data-tex="F_z=\mu_z\dfrac{\partial B_z}{\partial z}">F_z=\mu_z\dfrac{\partial B_z}{\partial z}</span>.<sup class="footnote" id="fnref-11"><a href="#fn-11">11</a></sup></li><li>磁矩的 <span class="math" data-tex="z">z</span> 分量</li><li>自旋磁矩 <span class="math" data-tex="\mu_{sz}=-g_s\mu_Bm_s">\mu_{sz}=-g_s\mu_Bm_s</span>, <span class="math" data-tex="m_s=\pm\dfrac12">m_s=\pm\dfrac12</span>.</li><li>总磁矩 <span class="math" data-tex="\mu_z=-g_J\mu_BM_J">\mu_z=-g_J\mu_BM_J</span>.</li><li>屏上偏移量 (磁场区长 <span class="math" data-tex="L">L</span>, 出口至屏距离 <span class="math" data-tex="D">D</span>, 纵向动能 <span class="math" data-tex="E_k=k_BT">E_k=k_BT</span>)<sup class="footnote" id="fnref-12"><a href="#fn-12">12</a></sup></li></ol>
+<div class="math-block" data-tex="z=\dfrac{1}{2k_BT}\mu_z\dfrac{\partial B_z}{\partial z}L\left(\dfrac L2+D\right)" data-display="1">z=\dfrac{1}{2k_BT}\mu_z\dfrac{\partial B_z}{\partial z}L\left(\dfrac L2+D\right)</div>
+<ol start="4"><li>注意到固定 <span class="math" data-tex="\mu_z">\mu_z</span> 和磁场梯度时, <span class="math" data-tex="z\propto T^{-1}">z\propto T^{-1}</span>, <strong>与原子质量无关</strong>.</li><li>电子磁子 <span class="math" data-tex="\mu_B=\dfrac{e\hbar}{2m_e}">\mu_B=\dfrac{e\hbar}{2m_e}</span>. 对 <span class="math" data-tex="\mu">\mu</span> 子取 <span class="math" data-tex="m_e\to m_\mu">m_e\to m_\mu</span>.</li></ol>
+<h3 id="35-电偶极跃迁">3.5 电偶极跃迁<a class="anchor" href="#35-电偶极跃迁" aria-label="Link to section">#</a></h3>
+<ol><li><span class="math" data-tex="\Delta n">\Delta n</span> 任意.</li><li><span class="math" data-tex="\Delta l=\pm 1">\Delta l=\pm 1</span>, 宇称 <span class="math" data-tex="(-1)^l">(-1)^l</span> 改变.</li><li>偏振分量 (量子化轴 <span class="math" data-tex="z">z</span>)</li><li><span class="math" data-tex="\pi">\pi</span> 分量 <span class="math" data-tex="\Delta m_l=0">\Delta m_l=0</span>.</li><li><span class="math" data-tex="\sigma^\pm">\sigma^\pm</span> 分量 <span class="math" data-tex="\Delta m_l=\pm1">\Delta m_l=\pm1</span>, 沿 <span class="math" data-tex="z">z</span> 轴观察为旋向相反的圆偏振光.</li><li>能级宽度与寿命 <span class="math" data-tex="\Gamma\tau\sim\hbar">\Gamma\tau\sim\hbar</span>.</li></ol>
+<hr>
+<h2 id="4-精细结构与外磁场">4 精细结构与外磁场<a class="anchor" href="#4-精细结构与外磁场" aria-label="Link to section">#</a></h2>
+<h3 id="41-自旋与轨道的相互作用">4.1 自旋与轨道的相互作用<a class="anchor" href="#41-自旋与轨道的相互作用" aria-label="Link to section">#</a></h3>
+<ol><li><span class="math" data-tex="H_{LS}=\xi(r)\boldsymbol L\cdot\boldsymbol S">H_{LS}=\xi(r)\boldsymbol L\cdot\boldsymbol S</span>. 计入 Thomas 进动后</li></ol>
+<div class="math-block" data-tex="\xi(r)=\dfrac{1}{2m_e^2c^2}\dfrac1r\dfrac{\mathrm dV}{\mathrm dr}
+=\dfrac{Ze^2}{8\pi\varepsilon_0m_e^2c^2}\dfrac{1}{r^3}" data-display="1">\xi(r)=\dfrac{1}{2m_e^2c^2}\dfrac1r\dfrac{\mathrm dV}{\mathrm dr}
+=\dfrac{Ze^2}{8\pi\varepsilon_0m_e^2c^2}\dfrac{1}{r^3}</div>
+<ol start="2"><li><span class="math" data-tex="\boldsymbol L\cdot\boldsymbol S=\dfrac12(\boldsymbol J^2-\boldsymbol L^2-\boldsymbol S^2)">\boldsymbol L\cdot\boldsymbol S=\dfrac12(\boldsymbol J^2-\boldsymbol L^2-\boldsymbol S^2)</span>, 本征值为 <span class="math" data-tex="\dfrac{\hbar^2}{2}[j(j+1)-l(l+1)-s(s+1)]">\dfrac{\hbar^2}{2}[j(j+1)-l(l+1)-s(s+1)]</span>.</li><li><span class="math" data-tex="l\ne 0">l\ne 0</span> 时, <span class="math" data-tex="\left\langle\dfrac{1}{r^3}\right\rangle=\dfrac{Z^3}{a_0^3n^3l(l+\frac12)(l+1)}">\left\langle\dfrac{1}{r^3}\right\rangle=\dfrac{Z^3}{a_0^3n^3l(l+\frac12)(l+1)}</span>.</li><li>自旋轨道修正. <span class="math" data-tex="j=l+\dfrac12">j=l+\dfrac12</span> 上移, <span class="math" data-tex="j=l-\dfrac12">j=l-\dfrac12</span> 下移. <span class="math" data-tex="l=0">l=0</span> 时修正为零.</li></ol>
+<div class="math-block" data-tex="\Delta E_{LS}=-E_n\dfrac{\alpha^2Z^2}{n^2}
+\dfrac{n[j(j+1)-l(l+1)-s(s+1)]}{2l(l+\frac12)(l+1)}" data-display="1">\Delta E_{LS}=-E_n\dfrac{\alpha^2Z^2}{n^2}
+\dfrac{n[j(j+1)-l(l+1)-s(s+1)]}{2l(l+\frac12)(l+1)}</div>
+<h3 id="42-相对论修正">4.2 相对论修正<a class="anchor" href="#42-相对论修正" aria-label="Link to section">#</a></h3>
+<ol><li>动能修正 (下移)</li></ol>
+<div class="math-block" data-tex="\Delta E_T=-E_n\dfrac{\alpha^2Z^2}{n^2}\left(\dfrac34-\dfrac{n}{l+\frac12}\right)" data-display="1">\Delta E_T=-E_n\dfrac{\alpha^2Z^2}{n^2}\left(\dfrac34-\dfrac{n}{l+\frac12}\right)</div>
+<ol start="2"><li>Darwin 项 (仅 <span class="math" data-tex="l=0">l=0</span> 上移)</li></ol>
+<div class="math-block" data-tex="\Delta E_D=
+\begin{cases}
+-E_n\dfrac{\alpha^2Z^2}{n^2}\,n,&amp;l=0\\
+0,&amp;l\ne 0
+\end{cases}" data-display="1">\Delta E_D=
+\begin{cases}
+-E_n\dfrac{\alpha^2Z^2}{n^2}\,n,&amp;l=0\\
+0,&amp;l\ne 0
+\end{cases}</div>
+<ol start="3"><li>总修正 <span class="math" data-tex="\Delta E_{nj}=\Delta E_T+\Delta E_D+\Delta E_{LS}">\Delta E_{nj}=\Delta E_T+\Delta E_D+\Delta E_{LS}</span>.<sup class="footnote" id="fnref-13"><a href="#fn-13">13</a></sup></li></ol>
+<div class="math-block" data-tex="\begin{aligned}
+\Delta E_{nj}
+&amp;=-E_n\dfrac{\alpha^2Z^2}{n^2}\left(\dfrac34-\dfrac n{j+\frac12}\right)\\
+&amp;=\dfrac{m_ec^2\alpha^4Z^4}{2n^4}\left(\dfrac34-\dfrac n{j+\frac12}\right)
+\end{aligned}" data-display="1">\begin{aligned}
+\Delta E_{nj}
+&amp;=-E_n\dfrac{\alpha^2Z^2}{n^2}\left(\dfrac34-\dfrac n{j+\frac12}\right)\\
+&amp;=\dfrac{m_ec^2\alpha^4Z^4}{2n^4}\left(\dfrac34-\dfrac n{j+\frac12}\right)
+\end{aligned}</div>
+<ol start="4"><li>双重态间隔 (固定 <span class="math" data-tex="n,l">n,l</span>, <span class="math" data-tex="l\ne0">l\ne0</span>) <span class="math" data-tex="\Delta E_{\mathrm{split}}\propto Z^4">\Delta E_{\mathrm{split}}\propto Z^4</span></li></ol>
+<div class="math-block" data-tex="\Delta E_{\mathrm{split}}=\dfrac{Z^4\alpha^4m_ec^2}{2n^3}\dfrac{1}{l(l+1)}" data-display="1">\Delta E_{\mathrm{split}}=\dfrac{Z^4\alpha^4m_ec^2}{2n^3}\dfrac{1}{l(l+1)}</div>
+<h3 id="43-zeeman-效应">4.3 Zeeman 效应<a class="anchor" href="#43-zeeman-效应" aria-label="Link to section">#</a></h3>
+<ol><li>反常 Zeeman 效应 (弱场)</li><li>能级移动 <span class="math" data-tex="\Delta E=g_J\mu_BBM_J">\Delta E=g_J\mu_BBM_J</span>, 共 <span class="math" data-tex="2J+1">2J+1</span> 个磁子能级.</li><li>Lande 因子 (<span class="math" data-tex="J\ne0">J\ne0</span>)</li></ol>
+<div class="math-block" data-tex="g_J=1+\dfrac{J(J+1)+S(S+1)-L(L+1)}{2J(J+1)}" data-display="1">g_J=1+\dfrac{J(J+1)+S(S+1)-L(L+1)}{2J(J+1)}</div>
+<ol start="2"><li>特例 <span class="math" data-tex="L=0">L=0</span>, <span class="math" data-tex="J\ne0">J\ne0</span> 时 <span class="math" data-tex="g_J=2">g_J=2</span>.</li><li>Paschen - Back 效应 (强场, 轨道与自旋解耦) <span class="math" data-tex="\Delta E=\mu_BB(m_l+2m_s)">\Delta E=\mu_BB(m_l+2m_s)</span>.</li></ol>
+<h3 id="44-lamb-移位">4.4 Lamb 移位<a class="anchor" href="#44-lamb-移位" aria-label="Link to section">#</a></h3>
+<p><img src="/Notes/atomic-physics/氢原子能级.svg" alt="氢原子第二能级的精细结构与 Lamb 移位" loading="lazy"></p>
+<ol><li><span class="math" data-tex="2S_{1/2}">2S_{1/2}</span> 与 <span class="math" data-tex="2P_{1/2}">2P_{1/2}</span> 在精细结构下简并, Lamb 移位使前者更高.</li><li>移位量级 <span class="math" data-tex="\Delta E_{\mathrm{Lamb}}\propto\dfrac{Z^4}{n^3}">\Delta E_{\mathrm{Lamb}}\propto\dfrac{Z^4}{n^3}</span>. 同一 <span class="math" data-tex="n">n</span> 下, <span class="math" data-tex="S_{1/2}">S_{1/2}</span> 态的移位远大于 <span class="math" data-tex="j&gt;\dfrac12">j&gt;\dfrac12</span> 的态.</li><li>电子自旋因子 <span class="math" data-tex="g_s=2(1+a_e)">g_s=2(1+a_e)</span>, 反常磁矩系数 <span class="math" data-tex="a_e">a_e</span>.<sup class="footnote" id="fnref-14"><a href="#fn-14">14</a></sup></li></ol>
+<hr>
+<h2 id="5-碱金属与多电子原子">5 碱金属与多电子原子<a class="anchor" href="#5-碱金属与多电子原子" aria-label="Link to section">#</a></h2>
+<h3 id="51-碱金属">5.1 碱金属<a class="anchor" href="#51-碱金属" aria-label="Link to section">#</a></h3>
+<ol><li>能级 <span class="math" data-tex="E_n=-\dfrac12\mu c^2\alpha^2\dfrac{(Z^\ast)^2}{n^2}">E_n=-\dfrac12\mu c^2\alpha^2\dfrac{(Z^\ast)^2}{n^2}</span>, 有效核电荷数 <span class="math" data-tex="Z^\ast">Z^\ast</span>.</li><li>精细结构分裂能 (有效主量子数 <span class="math" data-tex="n^\ast">n^\ast</span>, 有效核电荷数 <span class="math" data-tex="Z_{\mathrm{fs}}">Z_{\mathrm{fs}}</span>)</li></ol>
+<div class="math-block" data-tex="\delta E_{LS}\simeq\dfrac{\mu c^2\alpha^4Z_{\mathrm{fs}}^4}{2(n^\ast)^3}\dfrac1{l(l+1)}" data-display="1">\delta E_{LS}\simeq\dfrac{\mu c^2\alpha^4Z_{\mathrm{fs}}^4}{2(n^\ast)^3}\dfrac1{l(l+1)}</div>
+<ol start="3"><li>能量与波数的换算 <span class="math" data-tex="1\,\mathrm{eV}\ \longleftrightarrow\ 8065.5\,\mathrm{cm^{-1}}">1\,\mathrm{eV}\ \longleftrightarrow\ 8065.5\,\mathrm{cm^{-1}}</span>.</li></ol>
+<h3 id="52-he-原子的能级">5.2 He 原子的能级<a class="anchor" href="#52-he-原子的能级" aria-label="Link to section">#</a></h3>
+<ol><li>正氦 (三重态, <span class="math" data-tex="S=1">S=1</span>) <span class="math" data-tex="\Delta E=K-J">\Delta E=K-J</span>. 自旋可平行, 电子较远, 排斥较弱.<sup class="footnote" id="fnref-15"><a href="#fn-15">15</a></sup></li><li>仲氦 (单重态, <span class="math" data-tex="S=0">S=0</span>) <span class="math" data-tex="\Delta E=K+J">\Delta E=K+J</span>. 自旋反平行, 电子靠近的概率较大, 排斥较强.</li><li>直接积分 <span class="math" data-tex="K">K</span> 与交换积分 <span class="math" data-tex="J">J</span> (电子轨道 <span class="math" data-tex="a,b">a,b</span>, 电子间距 <span class="math" data-tex="r_{12}">r_{12}</span>)</li></ol>
+<div class="math-block" data-tex="K=\dfrac{e^2}{4\pi\varepsilon_0}\left\langle ab\left|\dfrac1{r_{12}}\right|ab\right\rangle,\qquad
+J=\dfrac{e^2}{4\pi\varepsilon_0}\left\langle ab\left|\dfrac1{r_{12}}\right|ba\right\rangle" data-display="1">K=\dfrac{e^2}{4\pi\varepsilon_0}\left\langle ab\left|\dfrac1{r_{12}}\right|ab\right\rangle,\qquad
+J=\dfrac{e^2}{4\pi\varepsilon_0}\left\langle ab\left|\dfrac1{r_{12}}\right|ba\right\rangle</div>
+<ol start="4"><li>屏蔽分裂 <span class="math" data-tex="\Delta E_1">\Delta E_1</span>, 交换分裂 <span class="math" data-tex="\Delta E_2=E_{\text{单}}-E_{\text{三}}=2J">\Delta E_2=E_{\text{单}}-E_{\text{三}}=2J</span> (同一组态).<sup class="footnote" id="fnref-16"><a href="#fn-16">16</a></sup></li></ol>
+<p><img src="/Notes/atomic-physics/氦原子能级.svg" alt="氦原子的单重态与三重态" loading="lazy"></p>
+<h3 id="53-ls-耦合与-jj-耦合">5.3 <span class="math" data-tex="LS">LS</span> 耦合与 <span class="math" data-tex="jj">jj</span> 耦合<a class="anchor" href="#53-ls-耦合与-jj-耦合" aria-label="Link to section">#</a></h3>
+<p>使用 <span class="math" data-tex="\oplus">\oplus</span> 表示角动量相加.</p>
+<ol><li><span class="math" data-tex="LS">LS</span> 耦合 (例 <span class="math" data-tex="2p3p">2p3p</span>)</li><li>轨道 <span class="math" data-tex="L=l_1\oplus l_2">L=l_1\oplus l_2</span>, <span class="math" data-tex="l_1=l_2=1">l_1=l_2=1</span>, <span class="math" data-tex="L=2,1,0">L=2,1,0</span>.</li><li>自旋 <span class="math" data-tex="S=s_1\oplus s_2">S=s_1\oplus s_2</span>, <span class="math" data-tex="s_1=s_2=\dfrac12">s_1=s_2=\dfrac12</span>, <span class="math" data-tex="S=0,1">S=0,1</span>.</li><li>总角动量 <span class="math" data-tex="J=L\oplus S">J=L\oplus S</span>.</li><li><span class="math" data-tex="jj">jj</span> 耦合</li><li>单电子 <span class="math" data-tex="j_i=l_i\oplus s_i">j_i=l_i\oplus s_i</span>.</li><li>总角动量 <span class="math" data-tex="J=j_1\oplus j_2">J=j_1\oplus j_2</span>.</li><li>对 <span class="math" data-tex="2p3p">2p3p</span>, 依次记 <span class="math" data-tex="2p,3p">2p,3p</span> 电子的总角动量量子数为 <span class="math" data-tex="j_1,j_2">j_1,j_2</span>. <span class="math" data-tex="(j_1,j_2)">(j_1,j_2)</span> 可取 <span class="math" data-tex="(\tfrac12,\tfrac12)">(\tfrac12,\tfrac12)</span>, <span class="math" data-tex="(\tfrac12,\tfrac32)">(\tfrac12,\tfrac32)</span>, <span class="math" data-tex="(\tfrac32,\tfrac12)">(\tfrac32,\tfrac12)</span>, <span class="math" data-tex="(\tfrac32,\tfrac32)">(\tfrac32,\tfrac32)</span>. 能级次序不能仅由 <span class="math" data-tex="(j_1,j_2)">(j_1,j_2)</span> 和 <span class="math" data-tex="J">J</span> 的大小确定.</li><li>两个等效电子 (如 <span class="math" data-tex="2p^2">2p^2</span>) 要求 <span class="math" data-tex="L+S">L+S</span> 为偶数.<sup class="footnote" id="fnref-17"><a href="#fn-17">17</a></sup></li></ol>
+<h3 id="54-间隔定则与-hund-定则">5.4 间隔定则与 Hund 定则<a class="anchor" href="#54-间隔定则与-hund-定则" aria-label="Link to section">#</a></h3>
+<ol><li>Lande 间隔定则. 同一谱项内 <span class="math" data-tex="|E_J-E_{J-1}|\propto J">|E_J-E_{J-1}|\propto J</span>.</li><li>Hund 定则 (基态, 依次选取)</li><li><span class="math" data-tex="S">S</span> 最大.</li><li>固定 <span class="math" data-tex="S">S</span>, 取最大 <span class="math" data-tex="L">L</span>.</li><li>未半满取最小 <span class="math" data-tex="J">J</span>, 过半满取最大 <span class="math" data-tex="J">J</span>.</li><li>空穴原理. <span class="math" data-tex="p^4">p^4</span> 与 <span class="math" data-tex="p^2">p^2</span> 的谱项相同.</li><li><span class="math" data-tex="3p4d">3p4d</span> 组态的能级分裂 (<span class="math" data-tex="S\to L\to J">S\to L\to J</span>).</li></ol>
+<p><img src="/Notes/atomic-physics/组态与谱项.svg" alt="3p4d 组态的谱项与能级" loading="lazy"></p>
+<h3 id="55-电偶极跃迁选择定则">5.5 电偶极跃迁选择定则<a class="anchor" href="#55-电偶极跃迁选择定则" aria-label="Link to section">#</a></h3>
+<ol><li>总角动量 <span class="math" data-tex="\Delta J=0,\pm 1">\Delta J=0,\pm 1</span>, 但 <span class="math" data-tex="J=0\longleftrightarrow J'=0">J=0\longleftrightarrow J'=0</span> 禁戒.</li><li>Laporte 定则 <span class="math" data-tex="\sum_i l_i">\sum_i l_i</span> 的奇偶性改变.</li><li><span class="math" data-tex="\Delta M_J=0,\pm 1">\Delta M_J=0,\pm 1</span>. 当 <span class="math" data-tex="\Delta J=0">\Delta J=0</span> 时, <span class="math" data-tex="M_J=0\longleftrightarrow M'_J=0">M_J=0\longleftrightarrow M'_J=0</span> 禁戒.</li><li><span class="math" data-tex="LS">LS</span> 耦合 <span class="math" data-tex="\Delta S=0">\Delta S=0</span> (单重态间、三重态间跃迁). <span class="math" data-tex="jj">jj</span> 耦合无此限制.</li></ol>
+<hr>
+<h2 id="6-x-射线">6 X 射线<a class="anchor" href="#6-x-射线" aria-label="Link to section">#</a></h2>
+<h3 id="61-轫致辐射">6.1 轫致辐射<a class="anchor" href="#61-轫致辐射" aria-label="Link to section">#</a></h3>
+<ol><li>截止波长 <span class="math" data-tex="\lambda_{\min}=\dfrac{hc}{eU}">\lambda_{\min}=\dfrac{hc}{eU}</span>, 即 <span class="math" data-tex="\lambda_{\min}(\mathrm{nm})=\dfrac{1.24}{U(\mathrm{kV})}">\lambda_{\min}(\mathrm{nm})=\dfrac{1.24}{U(\mathrm{kV})}</span>.</li><li>连续谱</li><li>管电压增大, 强度增大, <span class="math" data-tex="\lambda_{\min}">\lambda_{\min}</span> 减小.</li><li>管电流或靶原子序数增大, 强度增大, <span class="math" data-tex="\lambda_{\min}">\lambda_{\min}</span> 不变.</li></ol>
+<p><img src="/Notes/atomic-physics/轫致辐射.svg" alt="管电压、管电流和靶材料对连续谱的影响" loading="lazy"></p>
+<h3 id="62-靶材料的特征谱">6.2 靶材料的特征谱<a class="anchor" href="#62-靶材料的特征谱" aria-label="Link to section">#</a></h3>
+<ol><li>Moseley 定律</li></ol>
+<div class="math-block" data-tex="\widetilde\nu=R(Z-b)^2\left(\dfrac1{n_1^2}-\dfrac1{n_2^2}\right)" data-display="1">\widetilde\nu=R(Z-b)^2\left(\dfrac1{n_1^2}-\dfrac1{n_2^2}\right)</div>
+<ol start="2"><li>屏蔽常数 <span class="math" data-tex="b(K_\alpha)\simeq1">b(K_\alpha)\simeq1</span>, <span class="math" data-tex="b(L_\alpha)\simeq7.4">b(L_\alpha)\simeq7.4</span>.<sup class="footnote" id="fnref-18"><a href="#fn-18">18</a></sup></li></ol>
+<hr>
+<h2 id="7-双原子分子与-raman-散射">7 双原子分子与 Raman 散射<a class="anchor" href="#7-双原子分子与-raman-散射" aria-label="Link to section">#</a></h2>
+<h3 id="71-分子的转动">7.1 分子的转动<a class="anchor" href="#71-分子的转动" aria-label="Link to section">#</a></h3>
+<ol><li>原子质量 <span class="math" data-tex="m_1,m_2">m_1,m_2</span>, 平衡核间距 <span class="math" data-tex="r_0">r_0</span>.</li><li>约化质量 <span class="math" data-tex="\mu=\dfrac{m_1m_2}{m_1+m_2}">\mu=\dfrac{m_1m_2}{m_1+m_2}</span>, 转动惯量 <span class="math" data-tex="I=\mu r_0^2">I=\mu r_0^2</span>.</li><li>转动常数</li><li>用波数表示 <span class="math" data-tex="B=\dfrac{h}{8\pi^2Ic}">B=\dfrac{h}{8\pi^2Ic}</span>.</li><li>用能量表示 <span class="math" data-tex="B_E=hcB">B_E=hcB</span>.</li><li>刚性转子能级 <span class="math" data-tex="E_J=hcBJ(J+1)">E_J=hcBJ(J+1)</span>, <span class="math" data-tex="J=0,1,2,\ldots">J=0,1,2,\ldots</span></li><li>纯转动吸收谱</li><li>谱线波数 <span class="math" data-tex="\widetilde\nu_{J\to J+1}=\dfrac{E_{J+1}-E_J}{hc}=2B(J+1)">\widetilde\nu_{J\to J+1}=\dfrac{E_{J+1}-E_J}{hc}=2B(J+1)</span>.</li><li>首线波数 <span class="math" data-tex="\widetilde\nu_{0\to1}=2B">\widetilde\nu_{0\to1}=2B</span>, 相邻线间隔 <span class="math" data-tex="\Delta\widetilde\nu=2B">\Delta\widetilde\nu=2B</span>.</li><li>核间距的测定 <span class="math" data-tex="\Delta\widetilde\nu\to B\to I\to r_0">\Delta\widetilde\nu\to B\to I\to r_0</span>.</li><li>转动能级布居数</li></ol>
+<div class="math-block" data-tex="N_J\propto\underbrace{(2J+1)}_{\text{简并度}}
+\underbrace{\exp\left[-\dfrac{hcBJ(J+1)}{k_BT}\right]}_{\text{Boltzmann 因子}}" data-display="1">N_J\propto\underbrace{(2J+1)}_{\text{简并度}}
+\underbrace{\exp\left[-\dfrac{hcBJ(J+1)}{k_BT}\right]}_{\text{Boltzmann 因子}}</div>
+<p>随 <span class="math" data-tex="J">J</span> 增大, 简并度增大, Boltzmann 因子减小. 布居最多的能级未必是 <span class="math" data-tex="J=0">J=0</span>.</p>
+<h3 id="72-分子的振动">7.2 分子的振动<a class="anchor" href="#72-分子的振动" aria-label="Link to section">#</a></h3>
+<ol><li>振动频率 <span class="math" data-tex="\nu_0=\dfrac1{2\pi}\sqrt{\dfrac{k}{\mu}}">\nu_0=\dfrac1{2\pi}\sqrt{\dfrac{k}{\mu}}</span>, 波数 <span class="math" data-tex="\widetilde\nu_0=\dfrac{\nu_0}{c}">\widetilde\nu_0=\dfrac{\nu_0}{c}</span>.</li><li>力常数</li><li>用频率表示 <span class="math" data-tex="k=4\pi^2\mu\nu_0^2">k=4\pi^2\mu\nu_0^2</span>.</li><li>用波数表示 <span class="math" data-tex="k=4\pi^2\mu c^2\widetilde\nu_0^2">k=4\pi^2\mu c^2\widetilde\nu_0^2</span>.</li><li>谐振子能级 <span class="math" data-tex="E_v=\left(v+\dfrac12\right)h\nu_0">E_v=\left(v+\dfrac12\right)h\nu_0</span>, 振动量子数 <span class="math" data-tex="v=0,1,2,\ldots">v=0,1,2,\ldots</span></li><li>结合能为分子解离成两个原子所需的能量. 电子亲和能为原子结合一个电子释放的能量.</li></ol>
+<h3 id="73-raman-散射">7.3 Raman 散射<a class="anchor" href="#73-raman-散射" aria-label="Link to section">#</a></h3>
+<p>入射光频率 <span class="math" data-tex="\nu_i">\nu_i</span>, 分子能级差 <span class="math" data-tex="\Delta E=h\nu_m&gt;0">\Delta E=h\nu_m&gt;0</span>.<sup class="footnote" id="fnref-19"><a href="#fn-19">19</a></sup></p>
+<ol><li>Stokes 线 <span class="math" data-tex="\nu_{\mathrm S}=\nu_i-\nu_m">\nu_{\mathrm S}=\nu_i-\nu_m</span> (分子吸能, 波长变长).</li><li>反 Stokes 线 <span class="math" data-tex="\nu_{\mathrm{AS}}=\nu_i+\nu_m">\nu_{\mathrm{AS}}=\nu_i+\nu_m</span> (分子放能, 波长变短).</li><li>振动 Raman 线强度比 (热平衡)</li></ol>
+<div class="math-block" data-tex="\dfrac{I_{\mathrm{AS}}}{I_{\mathrm S}}\simeq
+\left(\dfrac{\nu_i+\nu_m}{\nu_i-\nu_m}\right)^4
+\exp\left(-\dfrac{\Delta E}{k_BT}\right)" data-display="1">\dfrac{I_{\mathrm{AS}}}{I_{\mathrm S}}\simeq
+\left(\dfrac{\nu_i+\nu_m}{\nu_i-\nu_m}\right)^4
+\exp\left(-\dfrac{\Delta E}{k_BT}\right)</div>
+<ol start="4"><li>温度越高, 激发态布居越多, 反 Stokes 线相对越强.</li></ol>
+<hr>
+<h2 id="8-g-因子与能级修正">8 <span class="math" data-tex="g">g</span> 因子与能级修正<a class="anchor" href="#8-g-因子与能级修正" aria-label="Link to section">#</a></h2>
+<h3 id="81-单个价电子的-g-因子">8.1 单个价电子的 <span class="math" data-tex="g">g</span> 因子<a class="anchor" href="#81-单个价电子的-g-因子" aria-label="Link to section">#</a></h3>
+<ol><li>取 <span class="math" data-tex="s=\dfrac12">s=\dfrac12</span>, <span class="math" data-tex="g_s=2">g_s=2</span>. <span class="math" data-tex="S">S</span> 态 <span class="math" data-tex="j=\dfrac12">j=\dfrac12</span>, <span class="math" data-tex="g_j=2">g_j=2</span>.</li><li><span class="math" data-tex="P,D,F">P,D,F</span> 态 (同一 <span class="math" data-tex="l">l</span> 下, 大 <span class="math" data-tex="j">j</span> 取正号, 小 <span class="math" data-tex="j">j</span> 取负号)<span class="math math-block" data-tex="g_j=\begin{cases}1+\dfrac{1}{2l+1},&amp;j=l+\dfrac12\\[4pt]1-\dfrac{1}{2l+1},&amp;j=l-\dfrac12\end{cases}" data-display="1">g_j=\begin{cases}1+\dfrac{1}{2l+1},&amp;j=l+\dfrac12\\[4pt]1-\dfrac{1}{2l+1},&amp;j=l-\dfrac12\end{cases}</span></li><li>举例</li><li><span class="math" data-tex="F_{7/2}=F_{3+1/2}">F_{7/2}=F_{3+1/2}</span> 取正号, <span class="math" data-tex="g_{7/2}=\frac87">g_{7/2}=\frac87</span>.</li><li><span class="math" data-tex="F_{5/2}=F_{3-1/2}">F_{5/2}=F_{3-1/2}</span> 取负号, <span class="math" data-tex="g_{5/2}=\frac67">g_{5/2}=\frac67</span>.</li></ol>
+<h3 id="82-氢原子的精细结构与超精细结构">8.2 氢原子的精细结构与超精细结构<a class="anchor" href="#82-氢原子的精细结构与超精细结构" aria-label="Link to section">#</a></h3>
+<table><thead><tr><th>修正</th><th>主要原因</th><th>量级</th><th>能级分裂</th></tr></thead><tbody><tr><td>精细结构</td><td>相对论动能修正、自旋轨道耦合与 Darwin 项</td><td><span class="math" data-tex="\alpha^2 E">\alpha^2 E</span></td><td><span class="math" data-tex="2P_{3/2}">2P_{3/2}</span> 与 <span class="math" data-tex="2P_{1/2}">2P_{1/2}</span> 分, <span class="math" data-tex="2S_{1/2}">2S_{1/2}</span> 与 <span class="math" data-tex="2P_{1/2}">2P_{1/2}</span> 简并</td></tr><tr><td>Lamb 移位</td><td>电子自能与真空极化</td><td><span class="math" data-tex="\alpha^3 E">\alpha^3 E</span></td><td><span class="math" data-tex="2S_{1/2}">2S_{1/2}</span> 高于 <span class="math" data-tex="2P_{1/2}">2P_{1/2}</span>, 对应频率约 <span class="math" data-tex="1057\,\mathrm{MHz}">1057\,\mathrm{MHz}</span></td></tr><tr><td>超精细结构</td><td>核磁矩与电子在核处产生的磁场相互作用</td><td><span class="math" data-tex="\dfrac{m_e}{m_p}\alpha^2 E">\dfrac{m_e}{m_p}\alpha^2 E</span></td><td>基态 <span class="math" data-tex="1S_{1/2}">1S_{1/2}</span> 分成 <span class="math" data-tex="F=1">F=1</span> 和 <span class="math" data-tex="F=0">F=0</span> 两级</td></tr></tbody></table>
+<ol><li>超精细结构 <span class="math" data-tex="\boldsymbol F=\boldsymbol J+\boldsymbol I">\boldsymbol F=\boldsymbol J+\boldsymbol I</span>.</li><li>氢原子基态 <span class="math" data-tex="I=J=\dfrac12">I=J=\dfrac12</span>, 其中 <span class="math" data-tex="F=1\to0">F=1\to0</span> 对应著名的 <span class="math" data-tex="21\,\mathrm{cm}">21\,\mathrm{cm}</span> 谱线.<sup class="footnote" id="fnref-20"><a href="#fn-20">20</a></sup></li></ol>
+<h3 id="83-碱金属">8.3 碱金属<a class="anchor" href="#83-碱金属" aria-label="Link to section">#</a></h3>
+<ol><li>量子数亏损 <span class="math" data-tex="\delta_l=n-n^\ast">\delta_l=n-n^\ast</span>. 价电子贯穿越深, 屏蔽越弱, 束缚越强.</li><li>同一 <span class="math" data-tex="n">n</span> 下通常有 <span class="math" data-tex="\delta_s&gt;\delta_p&gt;\delta_d&gt;\delta_f\simeq0">\delta_s&gt;\delta_p&gt;\delta_d&gt;\delta_f\simeq0</span>. 亏损越大, 能级越低.</li></ol>
+<h3 id="84-多电子原子">8.4 多电子原子<a class="anchor" href="#84-多电子原子" aria-label="Link to section">#</a></h3>
+<ol><li>电子组态. <span class="math" data-tex="2p3p">2p3p</span> 为非等效电子, <span class="math" data-tex="2p^2">2p^2</span> 为等效电子, 均有 <span class="math" data-tex="l_1=l_2=1">l_1=l_2=1</span>.</li><li><span class="math" data-tex="LS">LS</span> 耦合. 谱项 <span class="math" data-tex="\;{}^{2S+1}L">\;{}^{2S+1}L</span>, 能级 <span class="math" data-tex="\;{}^{2S+1}L_J">\;{}^{2S+1}L_J</span>.</li><li><span class="math" data-tex="p^2">p^2</span> 与 <span class="math" data-tex="p^4">p^4</span> 的谱项相同 (<span class="math" data-tex="L+S">L+S</span> 为偶数), 对应能级 <span class="math" data-tex="\;{}^1S_0">\;{}^1S_0</span>, <span class="math" data-tex="\;{}^1D_2">\;{}^1D_2</span>, <span class="math" data-tex="\;{}^3P_{0,1,2}">\;{}^3P_{0,1,2}</span>.</li><li>基态 (<span class="math" data-tex="S=L=1">S=L=1</span>)</li><li><span class="math" data-tex="p^2">p^2</span> 未半满, 取 <span class="math" data-tex="J=0">J=0</span>, 基态 <span class="math" data-tex="\;{}^3P_0">\;{}^3P_0</span>.</li><li><span class="math" data-tex="p^4">p^4</span> 过半满, 取 <span class="math" data-tex="J=2">J=2</span>, 基态 <span class="math" data-tex="\;{}^3P_2">\;{}^3P_2</span>.</li></ol>
+<hr>
+<p><img src="/Notes/atomic-physics/9d5f59d5f0d84dfa9d2b66f1e259a2e9_720.png" alt="附图" loading="lazy"> 脚注大部分都是 GPT 生成的补充内容, 可以在被背公式折磨的间隙看一看.</p>
+<hr>
+<p>（完）</p>
+<hr><section class="footnotes"><ol><li id="fn-1"><a href="#fnref-1" class="footnote-backref">↩</a> 把电子质量换成质子质量, 就得到了核磁子 <span class="math" data-tex="\mu_N=\dfrac{e\hbar}{2m_p}\simeq\dfrac{\mu_B}{1836}">\mu_N=\dfrac{e\hbar}{2m_p}\simeq\dfrac{\mu_B}{1836}</span>. 这也是氢原子超精细分裂远小于精细分裂的原因之一.</li><li id="fn-2"><a href="#fnref-2" class="footnote-backref">↩</a> 有趣的是, 经典电子半径 <span class="math" data-tex="r_e=\dfrac{e^2}{4\pi\varepsilon_0m_ec^2}">r_e=\dfrac{e^2}{4\pi\varepsilon_0m_ec^2}</span>, 约化 Compton 波长 <span class="math" data-tex="\bar\lambda_c=\dfrac{\lambda_c}{2\pi}">\bar\lambda_c=\dfrac{\lambda_c}{2\pi}</span> 和 Bohr 半径 <span class="math" data-tex="a_0">a_0</span> 恰好成等比数列, 公比为 <span class="math" data-tex="1/\alpha">1/\alpha</span>.</li><li id="fn-3"><a href="#fnref-3" class="footnote-backref">↩</a> 这个简化因子的记号不存在于任何教科书中, 仅仅是我为了方便而记的.</li><li id="fn-4"><a href="#fnref-4" class="footnote-backref">↩</a> 理论力学里有 <span class="math" data-tex="\dfrac{\mathrm d\sigma}{\mathrm d\Omega}=\dfrac{b}{\sin\theta}\left|\dfrac{\mathrm db}{\mathrm d\theta}\right|">\dfrac{\mathrm d\sigma}{\mathrm d\Omega}=\dfrac{b}{\sin\theta}\left|\dfrac{\mathrm db}{\mathrm d\theta}\right|</span>. 把上面的 <span class="math" data-tex="b(\theta)">b(\theta)</span> 代进去, 微分截面就不用再记一次了.</li><li id="fn-5"><a href="#fnref-5" class="footnote-backref">↩</a> <span class="math" data-tex="h\nu\ll k_BT">h\nu\ll k_BT</span> 时得到 Rayleigh - Jeans 公式 <span class="math" data-tex="u_\nu\simeq\dfrac{8\pi\nu^2}{c^3}k_BT">u_\nu\simeq\dfrac{8\pi\nu^2}{c^3}k_BT</span>, <span class="math" data-tex="h\nu\gg k_BT">h\nu\gg k_BT</span> 时得到 Wien 公式 <span class="math" data-tex="u_\nu\simeq\dfrac{8\pi h\nu^3}{c^3}e^{-\beta h\nu}">u_\nu\simeq\dfrac{8\pi h\nu^3}{c^3}e^{-\beta h\nu}</span>.</li><li id="fn-6"><a href="#fnref-6" class="footnote-backref">↩</a> 把 <span class="math" data-tex="\nu">\nu</span> 换成 <span class="math" data-tex="c/\lambda">c/\lambda</span> 时别忘了 Jacobian, <span class="math" data-tex="u_\lambda=u_\nu\left|\dfrac{\mathrm d\nu}{\mathrm d\lambda}\right|">u_\lambda=u_\nu\left|\dfrac{\mathrm d\nu}{\mathrm d\lambda}\right|</span>. 特别地, 分别对 <span class="math" data-tex="u_\nu">u_\nu</span> 和 <span class="math" data-tex="u_\lambda">u_\lambda</span> 求极大值得到的 <span class="math" data-tex="\nu_m">\nu_m</span> 和 <span class="math" data-tex="\lambda_m">\lambda_m</span> 满足 <span class="math" data-tex="\lambda_m\nu_m\ne c">\lambda_m\nu_m\ne c</span>.</li><li id="fn-7"><a href="#fnref-7" class="footnote-backref">↩</a> 其中 <span class="math" data-tex="\sigma=\dfrac{2\pi^5 k_B^4}{15c^2h^3}=5.670\times 10^{-8}\,\mathrm{W\cdot m^{-2}\cdot K^{-4}}">\sigma=\dfrac{2\pi^5 k_B^4}{15c^2h^3}=5.670\times 10^{-8}\,\mathrm{W\cdot m^{-2}\cdot K^{-4}}</span>.</li><li id="fn-8"><a href="#fnref-8" class="footnote-backref">↩</a> 把氢原子中的质子换成正电子, 就得到了电子偶素 (Positronium). 此时 <span class="math" data-tex="\mu=m_e/2">\mu=m_e/2</span>, 基态能量约为 <span class="math" data-tex="-6.8\,\mathrm{eV}">-6.8\,\mathrm{eV}</span>, 相对运动的 Bohr 半径为 <span class="math" data-tex="2a_0">2a_0</span>.</li><li id="fn-9"><a href="#fnref-9" class="footnote-backref">↩</a> <span class="math" data-tex="l=0,1,2,3">l=0,1,2,3</span> 对应的 <span class="math" data-tex="s,p,d,f">s,p,d,f</span> 分别取自 sharp (锐线系), principal (主线系), diffuse (漫线系), fundamental (基线系). 再往后就开始按字母表排了, <span class="math" data-tex="g,h,i,\ldots">g,h,i,\ldots</span></li><li id="fn-10"><a href="#fnref-10" class="footnote-backref">↩</a> 可以和光学里的 Fresnel 公式对比一下. 对于两种透明、非磁性介质, 正入射时 <span class="math" data-tex="R=\left(\dfrac{n_1-n_2}{n_1+n_2}\right)^2">R=\left(\dfrac{n_1-n_2}{n_1+n_2}\right)^2</span>, 形式完全一样.</li><li id="fn-11"><a href="#fnref-11" class="footnote-backref">↩</a> 为什么图中恰好分成两束? Stern - Gerlach 实验用的是银原子, 基态的满壳层不贡献总角动量, 只剩一个 <span class="math" data-tex="5s">5s</span> 电子, <span class="math" data-tex="J=\dfrac12">J=\dfrac12</span>, <span class="math" data-tex="M_J=\pm\dfrac12">M_J=\pm\dfrac12</span> (忽略核自旋).</li><li id="fn-12"><a href="#fnref-12" class="footnote-backref">↩</a> 这里用 Maxwell 速率分布的最概然速率 <span class="math" data-tex="v_p=\sqrt{2k_BT/m}">v_p=\sqrt{2k_BT/m}</span> 估算束速, 因而 <span class="math" data-tex="\dfrac12mv_p^2=k_BT">\dfrac12mv_p^2=k_BT</span>. 注意和气体分子的平均平动动能 <span class="math" data-tex="\dfrac32k_BT">\dfrac32k_BT</span> 区分.</li><li id="fn-13"><a href="#fnref-13" class="footnote-backref">↩</a> 有趣的是, 三项修正分别都与 <span class="math" data-tex="l">l</span> 有关, 加起来之后 <span class="math" data-tex="l">l</span> 却恰好消失了. 把 Coulomb 势下 Dirac 方程的能级展开到 <span class="math" data-tex="(Z\alpha)^4">(Z\alpha)^4</span> 阶也能得到这个结果.</li><li id="fn-14"><a href="#fnref-14" class="footnote-backref">↩</a> Dirac 方程给出 <span class="math" data-tex="g_s=2">g_s=2</span>. 在 QED 里算一圈顶角修正, 就得到著名的 Schwinger 项 <span class="math" data-tex="a_e=\dfrac{\alpha}{2\pi}+\mathcal O(\alpha^2)">a_e=\dfrac{\alpha}{2\pi}+\mathcal O(\alpha^2)</span>.</li><li id="fn-15"><a href="#fnref-15" class="footnote-backref">↩</a> 三重态的两个电子沿同一方向测得的自旋投影也可以相反. 例如 <span class="math" data-tex="\dfrac{1}{\sqrt2}(\lvert\uparrow\downarrow\rangle+\lvert\downarrow\uparrow\rangle)">\dfrac{1}{\sqrt2}(\lvert\uparrow\downarrow\rangle+\lvert\downarrow\uparrow\rangle)</span> 就是 <span class="math" data-tex="S=1,M_S=0">S=1,M_S=0</span> 的态.</li><li id="fn-16"><a href="#fnref-16" class="footnote-backref">↩</a> 这里的交换能仍然来自 Coulomb 相互作用. 由于总波函数必须反对称, 单重态和三重态的空间波函数分别对称和反对称, 同一个 Coulomb 势取平均就差了 <span class="math" data-tex="2J">2J</span>.</li><li id="fn-17"><a href="#fnref-17" class="footnote-backref">↩</a> 检查谱项有没有漏写的一个好办法是数维数. <span class="math" data-tex="p^2">p^2</span> 组态有 <span class="math" data-tex="\binom{6}{2}=15">\binom{6}{2}=15</span> 个微观状态, 而 <span class="math" data-tex="{}^1S">{}^1S</span>, <span class="math" data-tex="{}^1D">{}^1D</span>, <span class="math" data-tex="{}^3P">{}^3P</span> 的简并度之和恰好是 <span class="math" data-tex="1+5+9=15">1+5+9=15</span>.</li><li id="fn-18"><a href="#fnref-18" class="footnote-backref">↩</a> <span class="math" data-tex="K,L,M,\ldots">K,L,M,\ldots</span> 指被填补的空穴所在的壳层. 例如 <span class="math" data-tex="K_\alpha">K_\alpha</span> 对应 <span class="math" data-tex="L\to K">L\to K</span>, <span class="math" data-tex="K_\beta">K_\beta</span> 的主线对应 <span class="math" data-tex="M\to K">M\to K</span>, <span class="math" data-tex="L_\alpha">L_\alpha</span> 对应 <span class="math" data-tex="M\to L">M\to L</span>.</li><li id="fn-19"><a href="#fnref-19" class="footnote-backref">↩</a> 红外吸收看分子电偶极矩的变化, Raman 散射看极化率的变化. 例如 <span class="math" data-tex="\mathrm H_2">\mathrm H_2</span>, <span class="math" data-tex="\mathrm N_2">\mathrm N_2</span> 等同核双原子分子没有永久电偶极矩, 看不到电偶极纯转动吸收谱, 却可以看到转动 Raman 谱.</li><li id="fn-20"><a href="#fnref-20" class="footnote-backref">↩</a> 这是一条磁偶极跃迁谱线, 跃迁前后电子都在 <span class="math" data-tex="1s">1s</span> 轨道上. 天文学上可以用它来研究星际中性氢的分布.</li></ol></section></div>
+        <div class="pager">
+          <span></span>
+          <a class="pg next" href="/Notes/n/linear-algebra-1/">
+              <small>下一篇 →</small>
+              <b>理论控也能看懂的线代笔记（上）</b>
+            </a>
+        </div>
+      </article>
+    </div>
+  </div>
+
+        </div>
+      </main>
+      <aside class="side side-r" aria-label="笔记详情">
+        <div class="pane-tabs">
+          <button id="tocTab">大纲</button>
+          <button id="inTab">入链</button>
+          <button id="outTab">出链</button>
+          <button id="closeOutline" class="rib" type="button" title="收起右侧栏" aria-label="收起右侧栏">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 6 12 12M6 18 18 6"></path>
+            </svg>
+          </button>
+        </div>
+        <div class="side-body scroll" id="rightBody"></div>
+        <div class="side-body scroll" id="relations" hidden></div>
+      </aside>
+    </div>
+    <div class="scrim-side" id="sideScrim"></div>
+
+    <!-- Theme picker -->
+<div class="scrim" id="themeScrim" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div class="theme-pop">
+    <div class="theme-pop-head">
+      <span id="settingsTitle"></span> 
+      <button id="closeSettings" aria-label="关闭外观设置">
+        ×
+      </button>
+    </div>
+    <div id="typeSettings">
+      <div class="settings-row">
+        正文字号<div id="sizeOptions"></div>
+      </div>
+      <div class="settings-row">
+        正文字间距<div id="spacingOptions" role="group" aria-label="正文字间距"></div>
+      </div>
+      <div class="settings-row">
+        正文行距<div id="leadingOptions" role="group" aria-label="正文行距"></div>
+      </div>
+      <div class="settings-row">
+        阅读宽度<div id="widthOptions" role="group" aria-label="阅读宽度"></div>
+      </div>
+    </div>
+    <div id="toneSettings">
+      <div class="mode-options" role="group" aria-label="明暗模式">
+        <button data-mode="light">日间</button>
+        <button data-mode="dark">夜间</button>
+        <button data-mode="system" title="跟随浏览器的明暗偏好">
+          跟随系统
+        </button>
+      </div>
+      <h3 id="toneLabel">颜色主题</h3>
+      <div class="theme-grid" role="group" aria-labelledby="toneLabel"></div>
+    </div>
+  </div>
+</div>
+<div class="peek" id="peek" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

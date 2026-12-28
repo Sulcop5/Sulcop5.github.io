@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-palette="topaz" data-tone="jade">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-BFw4HC/K3dAAvi2wAjasWU86bFukHYEH1hAUo9OH6oI='">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+    <title>拉普拉斯变换速查表 · 因果交流电灯</title>
+    <meta name="description" content="按求导、积分和乘除运算整理变换规则，附常用函数与拉普拉斯变换的对照表。">
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-6ZPNG4BVK1"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-6ZPNG4BVK1");
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/logo.svg?v=6">
+
+    <script type="module" src="/_astro/NotesLayout.astro_astro_type_script_index_0_lang.BU96-iER.js"></script>
+  <link rel="stylesheet" href="/_astro/NotesLayout.CetMRR11.css"></head>
+  <body class="reading" data-left="off" data-right="off" data-width="normal" data-active="laplace-transform" data-notes="[{&quot;slug&quot;:&quot;atomic-physics&quot;,&quot;title&quot;:&quot;理论控也能记住的量子物理公式&quot;,&quot;folder&quot;:&quot;原子物理&quot;,&quot;order&quot;:9,&quot;tags&quot;:[&quot;原子物理&quot;,&quot;公式集&quot;],&quot;created&quot;:&quot;2026-03-23&quot;,&quot;updated&quot;:&quot;2026-12-25&quot;,&quot;pdf&quot;:&quot;/Notes/files/理论控也能记住的原子物理公式.pdf&quot;,&quot;summary&quot;:&quot;从 Rutherford 散射、黑体辐射和 Bohr 模型讲起，整理原子能级、外磁场效应、X 射线与分子光谱公式。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:1108,&quot;chars&quot;:10261,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;linear-algebra-1&quot;,&quot;title&quot;:&quot;理论控也能看懂的线代笔记（上）&quot;,&quot;folder&quot;:&quot;线性代数&quot;,&quot;order&quot;:6,&quot;tags&quot;:[&quot;线性代数&quot;,&quot;课程笔记&quot;],&quot;created&quot;:&quot;2025-06-19&quot;,&quot;updated&quot;:&quot;2026-10-15&quot;,&quot;pdf&quot;:&quot;/Notes/files/理论控也能看懂的线代笔记 Ver 1.2.pdf&quot;,&quot;summary&quot;:&quot;从解线性方程组出发，依次引入向量组和线性空间，再回过头看矩阵怎样描述线性变换。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:1527,&quot;chars&quot;:12021,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;linear-algebra-2&quot;,&quot;title&quot;:&quot;理论控也能看懂的线代笔记（下）&quot;,&quot;folder&quot;:&quot;线性代数&quot;,&quot;order&quot;:7,&quot;tags&quot;:[&quot;线性代数&quot;,&quot;课程笔记&quot;],&quot;created&quot;:&quot;2025-06-19&quot;,&quot;updated&quot;:&quot;2026-10-15&quot;,&quot;pdf&quot;:&quot;/Notes/files/理论控也能看懂的线代笔记 Ver 1.2.pdf&quot;,&quot;summary&quot;:&quot;从迹、行列式与秩入手，讨论矩阵相似和 Jordan 标准形，再用内积空间理解实对称矩阵与二次型。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:3709,&quot;chars&quot;:32563,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;probability-distributions&quot;,&quot;title&quot;:&quot;概率论分布速查表&quot;,&quot;folder&quot;:&quot;概率统计&quot;,&quot;order&quot;:5,&quot;tags&quot;:[&quot;概率统计&quot;,&quot;速查表&quot;],&quot;created&quot;:&quot;2026-01-09&quot;,&quot;updated&quot;:&quot;2026-07-26&quot;,&quot;pdf&quot;:&quot;/Notes/files/概率论分布速查表.png&quot;,&quot;summary&quot;:&quot;对照常见离散分布和连续分布的参数、概率公式、期望与方差，附正态分布的线性变换性质。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:55,&quot;chars&quot;:397,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;probability-theory&quot;,&quot;title&quot;:&quot;Q 酱的概统笔记（概率论）&quot;,&quot;folder&quot;:&quot;概率统计&quot;,&quot;order&quot;:1,&quot;tags&quot;:[&quot;概率统计&quot;,&quot;课程笔记&quot;],&quot;created&quot;:&quot;2026-01-06&quot;,&quot;updated&quot;:&quot;2026-07-21&quot;,&quot;pdf&quot;:&quot;/Notes/files/Q 酱的概统笔记 v2.3.pdf&quot;,&quot;summary&quot;:&quot;从古典概率和条件概率出发，介绍随机变量、常见分布与数字特征，最后讨论大数定律和中心极限定理。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:2641,&quot;chars&quot;:17371,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;mathematical-statistics&quot;,&quot;title&quot;:&quot;Q 酱的概统笔记（数理统计）&quot;,&quot;folder&quot;:&quot;概率统计&quot;,&quot;order&quot;:2,&quot;tags&quot;:[&quot;概率统计&quot;,&quot;课程笔记&quot;],&quot;created&quot;:&quot;2026-01-06&quot;,&quot;updated&quot;:&quot;2026-07-21&quot;,&quot;pdf&quot;:&quot;/Notes/files/Q 酱的概统笔记 v2.3.pdf&quot;,&quot;summary&quot;:&quot;怎样从样本推断总体？从抽样分布讲到点估计与区间估计，再比较参数检验和非参数检验。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:2814,&quot;chars&quot;:19210,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;optics-formulas&quot;,&quot;title&quot;:&quot;理论控也能记住的光学公式&quot;,&quot;folder&quot;:&quot;光学&quot;,&quot;order&quot;:8,&quot;tags&quot;:[&quot;光学&quot;,&quot;公式集&quot;],&quot;created&quot;:&quot;2025-11-22&quot;,&quot;updated&quot;:&quot;2026-07-21&quot;,&quot;pdf&quot;:&quot;/Notes/files/理论控也能记住的光学公式 v1.3.pdf&quot;,&quot;summary&quot;:&quot;从光线成像到干涉、衍射和偏振，按几何光学与波动光学的脉络整理常用公式。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:1198,&quot;chars&quot;:11889,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;lagrangian-mechanics&quot;,&quot;title&quot;:&quot;拝啓、送るよリリィ&quot;,&quot;folder&quot;:&quot;理论力学&quot;,&quot;order&quot;:4,&quot;tags&quot;:[&quot;理论力学&quot;,&quot;课程笔记&quot;],&quot;created&quot;:&quot;2025-09-22&quot;,&quot;updated&quot;:&quot;2026-07-15&quot;,&quot;pdf&quot;:&quot;&quot;,&quot;summary&quot;:&quot;一份从变分法讲起的经典力学笔记。沿着最小作用量原理，讨论位形空间、对称性与守恒律。&quot;,&quot;unfinished&quot;:&quot;9 General Relativity&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:1553,&quot;chars&quot;:20243,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;thermodynamics-formulas&quot;,&quot;title&quot;:&quot;理论控也能记住的热学公式&quot;,&quot;folder&quot;:&quot;热学&quot;,&quot;order&quot;:10,&quot;tags&quot;:[&quot;热学&quot;,&quot;公式集&quot;],&quot;created&quot;:&quot;2025-06-14&quot;,&quot;updated&quot;:&quot;2026-03-17&quot;,&quot;pdf&quot;:&quot;/Notes/files/理论控也能记住的热学公式 v1.0.pdf&quot;,&quot;summary&quot;:&quot;用热力学第一、第二定律描述宏观过程，再从分子速率分布出发，整理气体输运和相变的常用公式。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:485,&quot;chars&quot;:5119,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;laplace-transform&quot;,&quot;title&quot;:&quot;拉普拉斯变换速查表&quot;,&quot;folder&quot;:&quot;复变函数&quot;,&quot;order&quot;:3,&quot;tags&quot;:[&quot;复变函数&quot;,&quot;速查表&quot;],&quot;created&quot;:&quot;2025-12-24&quot;,&quot;updated&quot;:&quot;2025-12-31&quot;,&quot;pdf&quot;:&quot;/Notes/files/拉普拉斯.png&quot;,&quot;summary&quot;:&quot;按求导、积分和乘除运算整理变换规则，附常用函数与拉普拉斯变换的对照表。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:3,&quot;chars&quot;:24,&quot;mentions&quot;:[],&quot;snippets&quot;:{}}]">
+    <div class="app">
+      <nav class="ribbon scroll" aria-label="笔记工具">
+  <div class="ribbon-head">
+    <button type="button" class="mark" title="打开笔记目录" aria-label="打开笔记目录" aria-controls="fileTree">
+      <img src="/Notes/avatar.jpg" alt="" class="mark-img">
+    </button>
+    <button id="closeTree" type="button" aria-controls="fileTree" title="收起左侧栏" aria-label="收起左侧栏" inert>
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 12H4m7-7-7 7 7 7"></path>
+      </svg>
+    </button>
+  </div>
+  <button id="btnLeft" aria-controls="fileTree" class="rib" type="button" title="笔记目录" aria-label="笔记目录">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"></path>
+    </svg>
+  </button>
+  <button id="btnSearch" aria-controls="fileTree" class="rib" type="button" title="搜索笔记" aria-label="搜索笔记">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6"></path>
+    </svg>
+  </button>
+  <button id="btnOutline" class="rib" type="button" title="文章大纲" aria-label="文章大纲">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M8 6h13M8 12h13M8 18h13M3 6h.2M3 12h.2M3 18h.2"></path>
+    </svg>
+  </button>
+  <button id="btnLinks" class="rib" type="button" title="入链与出链" aria-label="入链与出链">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07L12 5M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07L12 19"></path>
+    </svg>
+  </button>
+  <button id="btnFriends" class="rib" type="button" title="友链" aria-label="友链">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M14 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM3 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1M17 5a3.5 3.5 0 0 1 0 7M20 15q2 1 2 5"></path>
+    </svg>
+  </button>
+  <div class="rib-sp"></div>
+  <button id="btnType" class="rib" type="button" title="正文字号与阅读宽度" aria-label="正文字号与阅读宽度" aria-haspopup="dialog">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M2 19 7.5 5 13 19M4 14h7M16 11q5-2 5 2v6m0-5c-8-1-6 8 0 4"></path>
+    </svg>
+  </button>
+  <button id="btnAppear" class="rib" type="button" title="切换主题" aria-label="切换主题" aria-haspopup="dialog">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 2a10 10 0 1 0 0 20c2 0 2.6-1.5 1.7-3-1.6-2.7.2-4 2.3-4h2a4 4 0 0 0 4-4c0-5-5-9-10-9Z"></path>
+      <path stroke-width="3" d="M6.5 12h.01M9 7.5h.01M14 6.5h.01M18 10h.01"></path>
+    </svg>
+  </button>
+  <a class="rib home-link" href="/" title="返回个人主页" aria-label="返回个人主页">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 10 12 3l9 7v10H15v-7H9v7H3Z"></path>
+    </svg>
+  </a>
+</nav>
+<aside class="side side-l" id="fileTree" aria-label="笔记导航">
+  <div id="navigator">
+    <div class="scroll" id="folders"></div>
+    <div class="list-head">
+      <strong id="folderName"></strong>
+      <select id="kind" aria-label="资料类型">
+        <option value="">全部类型</option>
+      </select>
+    </div>
+    <div class="scroll" id="files"></div>
+  </div>
+  <div id="searchPane" inert>
+    <input type="search" id="palInput" autocomplete="off" placeholder="搜索笔记、章节或正文" aria-label="搜索笔记、章节或正文">
+    <div id="resultCount" role="status"></div>
+    <div id="results" class="scroll"></div>
+  </div>
+</aside>
+      <main class="main">
+        <div id="view" class="view scroll">
+          
+  <div class="pad">
+    <div class="wrap">
+      <article class="rise">
+        <header class="note-head">
+          <div class="note-kicker">
+            <a href="/Notes/">全部笔记</a>　/　复变函数
+          </div>
+          <h1 class="note-title">拉普拉斯变换速查表</h1>
+          
+          
+          <div class="note-meta">
+            <span title="按原稿创建日期估算">发布于 2025.12.24</span>
+            <span class="sep"></span>
+            <span>更新于 2025.12.31</span>
+            <span class="sep"></span>
+            <span>24 字符</span>
+            <a class="note-category" href="/Notes/#/tag/%E9%80%9F%E6%9F%A5%E8%A1%A8">
+              速查表
+            </a>
+          </div>
+        </header>
+        
+            <div class="pdf-panel">
+              <div class="pdf-ico">PNG</div>
+              <div class="pdf-txt">
+                <b>拉普拉斯.png</b>
+              </div>
+              <button class="btn btn-ghost" id="pdfToggle" type="button">
+                预览
+              </button>
+              <a class="btn btn-primary" href="/Notes/files/拉普拉斯.png" download data-pdf-download>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"></path>
+                </svg>
+                下载
+              </a>
+            </div>
+            <div class="pdf-frame" id="pdfFrame" hidden></div>
+          
+        <div class="md" id="mdBody" data-headings="[{&quot;id&quot;:&quot;附表1基本法则表&quot;,&quot;level&quot;:1,&quot;text&quot;:&quot;附表1：基本法则表&quot;},{&quot;id&quot;:&quot;表2拉普拉斯变换表&quot;,&quot;level&quot;:1,&quot;text&quot;:&quot;表2：拉普拉斯变换表&quot;}]"><h1 id="附表1基本法则表">附表1：基本法则表<a class="anchor" href="#附表1基本法则表" aria-label="Link to section">#</a></h1>
+<table><thead><tr><th><strong><span class="math" data-tex="f(t)">f(t)</span></strong></th><th><strong><span class="math" data-tex="F(p)">F(p)</span></strong></th></tr></thead><tbody><tr><td><span class="math" data-tex="f(t)">f(t)</span></td><td><span class="math" data-tex="F(p) = \int_{0}^{\infty} e^{-pt} f(t) dt">F(p) = \int_{0}^{\infty} e^{-pt} f(t) dt</span></td></tr><tr><td><span class="math" data-tex="\alpha f(t) + \beta g(t)">\alpha f(t) + \beta g(t)</span></td><td><span class="math" data-tex="\alpha F(p) + \beta G(p)">\alpha F(p) + \beta G(p)</span></td></tr><tr><td><strong>求导</strong></td><td><strong>乘 <span class="math" data-tex="p^n">p^n</span></strong></td></tr><tr><td><span class="math" data-tex="f'(t)">f'(t)</span></td><td><span class="math" data-tex="pF(p) - f(0^+)">pF(p) - f(0^+)</span></td></tr><tr><td><span class="math" data-tex="f''(t)">f''(t)</span></td><td><span class="math" data-tex="p^2F (p)-p f(0^+)-f'(0^+)">p^2F (p)-p f(0^+)-f'(0^+)</span></td></tr><tr><td><span class="math" data-tex="f^{(n)}(t)">f^{(n)}(t)</span></td><td><span class="math" data-tex="p^n F(p) - \sum_{i+j=n-1}p^{i} f^{(j)}(0^+)">p^n F(p) - \sum_{i+j=n-1}p^{i} f^{(j)}(0^+)</span></td></tr><tr><td><strong>积分</strong></td><td><strong>除 <span class="math" data-tex="p^n">p^n</span></strong></td></tr><tr><td><span class="math" data-tex="\int_{0}^{t} f(\tau) d\tau">\int_{0}^{t} f(\tau) d\tau</span></td><td><span class="math" data-tex="\dfrac{F(p)}{p}">\dfrac{F(p)}{p}</span></td></tr><tr><td><span class="math" data-tex="\int_{0}^{t} d\tau \int_{0}^{\tau} f(\lambda) d\lambda">\int_{0}^{t} d\tau \int_{0}^{\tau} f(\lambda) d\lambda</span></td><td><span class="math" data-tex="\dfrac{F(p)}{p^2}">\dfrac{F(p)}{p^2}</span></td></tr><tr><td><span class="math" data-tex="\int_{0}^{t} f(\tau) g(t - \tau) d\tau \equiv f * g">\int_{0}^{t} f(\tau) g(t - \tau) d\tau \equiv f * g</span></td><td><span class="math" data-tex="F(p)G(p)">F(p)G(p)</span></td></tr><tr><td><span class="math" data-tex="tf(t)">tf(t)</span></td><td><span class="math" data-tex="-F'(p)">-F'(p)</span></td></tr><tr><td><strong>乘除 <span class="math" data-tex="t^n">t^n</span></strong></td><td><strong>求导积分</strong></td></tr><tr><td><span class="math" data-tex="t^n f(t)">t^n f(t)</span></td><td><span class="math" data-tex="(-1)^n F^{(n)}(p)">(-1)^n F^{(n)}(p)</span></td></tr><tr><td><span class="math" data-tex="\dfrac{1}{t} f(t)">\dfrac{1}{t} f(t)</span></td><td><span class="math" data-tex="\int_{p}^{\infty} F(p) dp">\int_{p}^{\infty} F(p) dp</span></td></tr><tr><td><span class="math" data-tex="\dfrac{1}{t^n} f(t)">\dfrac{1}{t^n} f(t)</span></td><td>重复 <span class="math" data-tex="n">n</span> 次</td></tr><tr><td></td><td></td></tr><tr><td><span class="math" data-tex="e^{at} f(t)">e^{at} f(t)</span></td><td><span class="math" data-tex="F(p - a)">F(p - a)</span></td></tr><tr><td><span class="math" data-tex="f(t - \tau), \tau &gt; 0">f(t - \tau), \tau &gt; 0</span></td><td><span class="math" data-tex="e^{-p\tau} F(p)">e^{-p\tau} F(p)</span></td></tr><tr><td><span class="math" data-tex="\dfrac{1}{a} f\left(\dfrac{t}{a}\right), a &gt; 0">\dfrac{1}{a} f\left(\dfrac{t}{a}\right), a &gt; 0</span></td><td><span class="math" data-tex="F(ap)">F(ap)</span></td></tr><tr><td><span class="math" data-tex="f\left(\dfrac{t}{a}\right), a &gt; 0">f\left(\dfrac{t}{a}\right), a &gt; 0</span></td><td><span class="math" data-tex="aF(ap)">aF(ap)</span></td></tr><tr><td><span class="math" data-tex="\dfrac{1}{a} e^{\frac{bt}{a}} f\left(\dfrac{t}{a}\right), a &gt; 0">\dfrac{1}{a} e^{\frac{bt}{a}} f\left(\dfrac{t}{a}\right), a &gt; 0</span></td><td><span class="math" data-tex="F(ap - b)">F(ap - b)</span></td></tr><tr><td><span class="math" data-tex="f(t + T) = f(t)">f(t + T) = f(t)</span></td><td><span class="math" data-tex="\int_{0}^{T} e^{-pt} f(t) dt / (1 - e^{-Tp})">\int_{0}^{T} e^{-pt} f(t) dt / (1 - e^{-Tp})</span></td></tr><tr><td><span class="math" data-tex="f(t + T) = -f(t)">f(t + T) = -f(t)</span></td><td><span class="math" data-tex="\int_{0}^{T} e^{-pt} f(t) dt / (1 + e^{-Tp})">\int_{0}^{T} e^{-pt} f(t) dt / (1 + e^{-Tp})</span></td></tr></tbody></table>
+<hr>
+<h1 id="表2拉普拉斯变换表">表2：拉普拉斯变换表<a class="anchor" href="#表2拉普拉斯变换表" aria-label="Link to section">#</a></h1>
+<table><thead><tr><th><strong><span class="math" data-tex="f(t)">f(t)</span></strong></th><th><strong><span class="math" data-tex="F(p)">F(p)</span></strong></th></tr></thead><tbody><tr><td><span class="math" data-tex="1">1</span></td><td><span class="math" data-tex="\dfrac{1}{p}">\dfrac{1}{p}</span></td></tr><tr><td><span class="math" data-tex="t">t</span></td><td><span class="math" data-tex="\dfrac{1}{p^{2}}">\dfrac{1}{p^{2}}</span></td></tr><tr><td><span class="math" data-tex="t^{2}">t^{2}</span></td><td><span class="math" data-tex="\dfrac{2}{p^{3}}">\dfrac{2}{p^{3}}</span></td></tr><tr><td><span class="math" data-tex="t^{n}, n\geq0">t^{n}, n\geq0</span></td><td><span class="math" data-tex="\dfrac{n!}{p^{n+1}}">\dfrac{n!}{p^{n+1}}</span> (也可伽马函数)</td></tr><tr><td><span class="math" data-tex="e^{\lambda t}">e^{\lambda t}</span></td><td><span class="math" data-tex="\dfrac{1}{p - \lambda}">\dfrac{1}{p - \lambda}</span></td></tr><tr><td><span class="math" data-tex="\sin \omega t">\sin \omega t</span></td><td><span class="math" data-tex="\dfrac{\omega}{p^2 + \omega^2}">\dfrac{\omega}{p^2 + \omega^2}</span></td></tr><tr><td><span class="math" data-tex="\cos \omega t">\cos \omega t</span></td><td><span class="math" data-tex="\dfrac{p}{p^2 + \omega^2}">\dfrac{p}{p^2 + \omega^2}</span></td></tr><tr><td><span class="math" data-tex="\sinh \omega t">\sinh \omega t</span></td><td><span class="math" data-tex="\dfrac{\omega}{p^2 - \omega^2}">\dfrac{\omega}{p^2 - \omega^2}</span></td></tr><tr><td><span class="math" data-tex="\cosh \omega t">\cosh \omega t</span></td><td><span class="math" data-tex="\dfrac{p}{p^2 - \omega^2}">\dfrac{p}{p^2 - \omega^2}</span></td></tr></tbody></table></div>
+        <div class="pager">
+          <a class="pg" href="/Notes/n/thermodynamics-formulas/">
+              <small>← 上一篇</small>
+              <b>理论控也能记住的热学公式</b>
+            </a>
+          
+        </div>
+      </article>
+    </div>
+  </div>
+
+        </div>
+      </main>
+      <aside class="side side-r" aria-label="笔记详情">
+        <div class="pane-tabs">
+          <button id="tocTab">大纲</button>
+          <button id="inTab">入链</button>
+          <button id="outTab">出链</button>
+          <button id="closeOutline" class="rib" type="button" title="收起右侧栏" aria-label="收起右侧栏">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 6 12 12M6 18 18 6"></path>
+            </svg>
+          </button>
+        </div>
+        <div class="side-body scroll" id="rightBody"></div>
+        <div class="side-body scroll" id="relations" hidden></div>
+      </aside>
+    </div>
+    <div class="scrim-side" id="sideScrim"></div>
+
+    <!-- Theme picker -->
+<div class="scrim" id="themeScrim" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div class="theme-pop">
+    <div class="theme-pop-head">
+      <span id="settingsTitle"></span> 
+      <button id="closeSettings" aria-label="关闭外观设置">
+        ×
+      </button>
+    </div>
+    <div id="typeSettings">
+      <div class="settings-row">
+        正文字号<div id="sizeOptions"></div>
+      </div>
+      <div class="settings-row">
+        正文字间距<div id="spacingOptions" role="group" aria-label="正文字间距"></div>
+      </div>
+      <div class="settings-row">
+        正文行距<div id="leadingOptions" role="group" aria-label="正文行距"></div>
+      </div>
+      <div class="settings-row">
+        阅读宽度<div id="widthOptions" role="group" aria-label="阅读宽度"></div>
+      </div>
+    </div>
+    <div id="toneSettings">
+      <div class="mode-options" role="group" aria-label="明暗模式">
+        <button data-mode="light">日间</button>
+        <button data-mode="dark">夜间</button>
+        <button data-mode="system" title="跟随浏览器的明暗偏好">
+          跟随系统
+        </button>
+      </div>
+      <h3 id="toneLabel">颜色主题</h3>
+      <div class="theme-grid" role="group" aria-labelledby="toneLabel"></div>
+    </div>
+  </div>
+</div>
+<div class="peek" id="peek" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

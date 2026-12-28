@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-palette="topaz" data-tone="jade">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-BFw4HC/K3dAAvi2wAjasWU86bFukHYEH1hAUo9OH6oI='">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+    <title>理论控也能看懂的线代笔记（上） · 因果交流电灯</title>
+    <meta name="description" content="从解线性方程组出发，依次引入向量组和线性空间，再回过头看矩阵怎样描述线性变换。">
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-6ZPNG4BVK1"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-6ZPNG4BVK1");
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/logo.svg?v=6">
+
+    <script type="module" src="/_astro/NotesLayout.astro_astro_type_script_index_0_lang.BU96-iER.js"></script>
+  <link rel="stylesheet" href="/_astro/NotesLayout.CetMRR11.css"></head>
+  <body class="reading" data-left="off" data-right="off" data-width="normal" data-active="linear-algebra-1" data-notes="[{&quot;slug&quot;:&quot;atomic-physics&quot;,&quot;title&quot;:&quot;理论控也能记住的量子物理公式&quot;,&quot;folder&quot;:&quot;原子物理&quot;,&quot;order&quot;:9,&quot;tags&quot;:[&quot;原子物理&quot;,&quot;公式集&quot;],&quot;created&quot;:&quot;2026-03-23&quot;,&quot;updated&quot;:&quot;2026-12-25&quot;,&quot;pdf&quot;:&quot;/Notes/files/理论控也能记住的原子物理公式.pdf&quot;,&quot;summary&quot;:&quot;从 Rutherford 散射、黑体辐射和 Bohr 模型讲起，整理原子能级、外磁场效应、X 射线与分子光谱公式。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:1108,&quot;chars&quot;:10261,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;linear-algebra-1&quot;,&quot;title&quot;:&quot;理论控也能看懂的线代笔记（上）&quot;,&quot;folder&quot;:&quot;线性代数&quot;,&quot;order&quot;:6,&quot;tags&quot;:[&quot;线性代数&quot;,&quot;课程笔记&quot;],&quot;created&quot;:&quot;2025-06-19&quot;,&quot;updated&quot;:&quot;2026-10-15&quot;,&quot;pdf&quot;:&quot;/Notes/files/理论控也能看懂的线代笔记 Ver 1.2.pdf&quot;,&quot;summary&quot;:&quot;从解线性方程组出发，依次引入向量组和线性空间，再回过头看矩阵怎样描述线性变换。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:1527,&quot;chars&quot;:12021,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;linear-algebra-2&quot;,&quot;title&quot;:&quot;理论控也能看懂的线代笔记（下）&quot;,&quot;folder&quot;:&quot;线性代数&quot;,&quot;order&quot;:7,&quot;tags&quot;:[&quot;线性代数&quot;,&quot;课程笔记&quot;],&quot;created&quot;:&quot;2025-06-19&quot;,&quot;updated&quot;:&quot;2026-10-15&quot;,&quot;pdf&quot;:&quot;/Notes/files/理论控也能看懂的线代笔记 Ver 1.2.pdf&quot;,&quot;summary&quot;:&quot;从迹、行列式与秩入手，讨论矩阵相似和 Jordan 标准形，再用内积空间理解实对称矩阵与二次型。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:3709,&quot;chars&quot;:32563,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;probability-distributions&quot;,&quot;title&quot;:&quot;概率论分布速查表&quot;,&quot;folder&quot;:&quot;概率统计&quot;,&quot;order&quot;:5,&quot;tags&quot;:[&quot;概率统计&quot;,&quot;速查表&quot;],&quot;created&quot;:&quot;2026-01-09&quot;,&quot;updated&quot;:&quot;2026-07-26&quot;,&quot;pdf&quot;:&quot;/Notes/files/概率论分布速查表.png&quot;,&quot;summary&quot;:&quot;对照常见离散分布和连续分布的参数、概率公式、期望与方差，附正态分布的线性变换性质。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:55,&quot;chars&quot;:397,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;probability-theory&quot;,&quot;title&quot;:&quot;Q 酱的概统笔记（概率论）&quot;,&quot;folder&quot;:&quot;概率统计&quot;,&quot;order&quot;:1,&quot;tags&quot;:[&quot;概率统计&quot;,&quot;课程笔记&quot;],&quot;created&quot;:&quot;2026-01-06&quot;,&quot;updated&quot;:&quot;2026-07-21&quot;,&quot;pdf&quot;:&quot;/Notes/files/Q 酱的概统笔记 v2.3.pdf&quot;,&quot;summary&quot;:&quot;从古典概率和条件概率出发，介绍随机变量、常见分布与数字特征，最后讨论大数定律和中心极限定理。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:2641,&quot;chars&quot;:17371,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;mathematical-statistics&quot;,&quot;title&quot;:&quot;Q 酱的概统笔记（数理统计）&quot;,&quot;folder&quot;:&quot;概率统计&quot;,&quot;order&quot;:2,&quot;tags&quot;:[&quot;概率统计&quot;,&quot;课程笔记&quot;],&quot;created&quot;:&quot;2026-01-06&quot;,&quot;updated&quot;:&quot;2026-07-21&quot;,&quot;pdf&quot;:&quot;/Notes/files/Q 酱的概统笔记 v2.3.pdf&quot;,&quot;summary&quot;:&quot;怎样从样本推断总体？从抽样分布讲到点估计与区间估计，再比较参数检验和非参数检验。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:2814,&quot;chars&quot;:19210,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;optics-formulas&quot;,&quot;title&quot;:&quot;理论控也能记住的光学公式&quot;,&quot;folder&quot;:&quot;光学&quot;,&quot;order&quot;:8,&quot;tags&quot;:[&quot;光学&quot;,&quot;公式集&quot;],&quot;created&quot;:&quot;2025-11-22&quot;,&quot;updated&quot;:&quot;2026-07-21&quot;,&quot;pdf&quot;:&quot;/Notes/files/理论控也能记住的光学公式 v1.3.pdf&quot;,&quot;summary&quot;:&quot;从光线成像到干涉、衍射和偏振，按几何光学与波动光学的脉络整理常用公式。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:1198,&quot;chars&quot;:11889,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;lagrangian-mechanics&quot;,&quot;title&quot;:&quot;拝啓、送るよリリィ&quot;,&quot;folder&quot;:&quot;理论力学&quot;,&quot;order&quot;:4,&quot;tags&quot;:[&quot;理论力学&quot;,&quot;课程笔记&quot;],&quot;created&quot;:&quot;2025-09-22&quot;,&quot;updated&quot;:&quot;2026-07-15&quot;,&quot;pdf&quot;:&quot;&quot;,&quot;summary&quot;:&quot;一份从变分法讲起的经典力学笔记。沿着最小作用量原理，讨论位形空间、对称性与守恒律。&quot;,&quot;unfinished&quot;:&quot;9 General Relativity&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:1553,&quot;chars&quot;:20243,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;thermodynamics-formulas&quot;,&quot;title&quot;:&quot;理论控也能记住的热学公式&quot;,&quot;folder&quot;:&quot;热学&quot;,&quot;order&quot;:10,&quot;tags&quot;:[&quot;热学&quot;,&quot;公式集&quot;],&quot;created&quot;:&quot;2025-06-14&quot;,&quot;updated&quot;:&quot;2026-03-17&quot;,&quot;pdf&quot;:&quot;/Notes/files/理论控也能记住的热学公式 v1.0.pdf&quot;,&quot;summary&quot;:&quot;用热力学第一、第二定律描述宏观过程，再从分子速率分布出发，整理气体输运和相变的常用公式。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:485,&quot;chars&quot;:5119,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;laplace-transform&quot;,&quot;title&quot;:&quot;拉普拉斯变换速查表&quot;,&quot;folder&quot;:&quot;复变函数&quot;,&quot;order&quot;:3,&quot;tags&quot;:[&quot;复变函数&quot;,&quot;速查表&quot;],&quot;created&quot;:&quot;2025-12-24&quot;,&quot;updated&quot;:&quot;2025-12-31&quot;,&quot;pdf&quot;:&quot;/Notes/files/拉普拉斯.png&quot;,&quot;summary&quot;:&quot;按求导、积分和乘除运算整理变换规则，附常用函数与拉普拉斯变换的对照表。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:3,&quot;chars&quot;:24,&quot;mentions&quot;:[],&quot;snippets&quot;:{}}]">
+    <div class="app">
+      <nav class="ribbon scroll" aria-label="笔记工具">
+  <div class="ribbon-head">
+    <button type="button" class="mark" title="打开笔记目录" aria-label="打开笔记目录" aria-controls="fileTree">
+      <img src="/Notes/avatar.jpg" alt="" class="mark-img">
+    </button>
+    <button id="closeTree" type="button" aria-controls="fileTree" title="收起左侧栏" aria-label="收起左侧栏" inert>
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 12H4m7-7-7 7 7 7"></path>
+      </svg>
+    </button>
+  </div>
+  <button id="btnLeft" aria-controls="fileTree" class="rib" type="button" title="笔记目录" aria-label="笔记目录">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"></path>
+    </svg>
+  </button>
+  <button id="btnSearch" aria-controls="fileTree" class="rib" type="button" title="搜索笔记" aria-label="搜索笔记">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6"></path>
+    </svg>
+  </button>
+  <button id="btnOutline" class="rib" type="button" title="文章大纲" aria-label="文章大纲">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M8 6h13M8 12h13M8 18h13M3 6h.2M3 12h.2M3 18h.2"></path>
+    </svg>
+  </button>
+  <button id="btnLinks" class="rib" type="button" title="入链与出链" aria-label="入链与出链">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07L12 5M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07L12 19"></path>
+    </svg>
+  </button>
+  <button id="btnFriends" class="rib" type="button" title="友链" aria-label="友链">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M14 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM3 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1M17 5a3.5 3.5 0 0 1 0 7M20 15q2 1 2 5"></path>
+    </svg>
+  </button>
+  <div class="rib-sp"></div>
+  <button id="btnType" class="rib" type="button" title="正文字号与阅读宽度" aria-label="正文字号与阅读宽度" aria-haspopup="dialog">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M2 19 7.5 5 13 19M4 14h7M16 11q5-2 5 2v6m0-5c-8-1-6 8 0 4"></path>
+    </svg>
+  </button>
+  <button id="btnAppear" class="rib" type="button" title="切换主题" aria-label="切换主题" aria-haspopup="dialog">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 2a10 10 0 1 0 0 20c2 0 2.6-1.5 1.7-3-1.6-2.7.2-4 2.3-4h2a4 4 0 0 0 4-4c0-5-5-9-10-9Z"></path>
+      <path stroke-width="3" d="M6.5 12h.01M9 7.5h.01M14 6.5h.01M18 10h.01"></path>
+    </svg>
+  </button>
+  <a class="rib home-link" href="/" title="返回个人主页" aria-label="返回个人主页">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 10 12 3l9 7v10H15v-7H9v7H3Z"></path>
+    </svg>
+  </a>
+</nav>
+<aside class="side side-l" id="fileTree" aria-label="笔记导航">
+  <div id="navigator">
+    <div class="scroll" id="folders"></div>
+    <div class="list-head">
+      <strong id="folderName"></strong>
+      <select id="kind" aria-label="资料类型">
+        <option value="">全部类型</option>
+      </select>
+    </div>
+    <div class="scroll" id="files"></div>
+  </div>
+  <div id="searchPane" inert>
+    <input type="search" id="palInput" autocomplete="off" placeholder="搜索笔记、章节或正文" aria-label="搜索笔记、章节或正文">
+    <div id="resultCount" role="status"></div>
+    <div id="results" class="scroll"></div>
+  </div>
+</aside>
+      <main class="main">
+        <div id="view" class="view scroll">
+          
+  <div class="pad">
+    <div class="wrap">
+      <article class="rise">
+        <header class="note-head">
+          <div class="note-kicker">
+            <a href="/Notes/">全部笔记</a>　/　线性代数
+          </div>
+          <h1 class="note-title">理论控也能看懂的线代笔记（上）</h1>
+          
+          
+          <div class="note-meta">
+            <span title="按原稿创建日期估算">发布于 2025.06.19</span>
+            <span class="sep"></span>
+            <span>更新于 2026.10.15</span>
+            <span class="sep"></span>
+            <span>12,021 字符</span>
+            <a class="note-category" href="/Notes/#/tag/%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0">
+              课程笔记
+            </a>
+          </div>
+        </header>
+        
+            <div class="pdf-panel">
+              <div class="pdf-ico">PDF</div>
+              <div class="pdf-txt">
+                <b>理论控也能看懂的线代笔记 Ver 1.2.pdf</b>
+              </div>
+              <button class="btn btn-ghost" id="pdfToggle" type="button">
+                预览
+              </button>
+              <a class="btn btn-primary" href="/Notes/files/理论控也能看懂的线代笔记 Ver 1.2.pdf" download data-pdf-download>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"></path>
+                </svg>
+                下载
+              </a>
+            </div>
+            <div class="pdf-frame" id="pdfFrame" hidden></div>
+          
+        <div class="md" id="mdBody" data-headings="[{&quot;id&quot;:&quot;前言&quot;,&quot;level&quot;:1,&quot;text&quot;:&quot;前言&quot;},{&quot;id&quot;:&quot;上半部分&quot;,&quot;level&quot;:1,&quot;text&quot;:&quot;上半部分&quot;},{&quot;id&quot;:&quot;1-方程组&quot;,&quot;level&quot;:2,&quot;text&quot;:&quot;1 方程组&quot;},{&quot;id&quot;:&quot;11-记号-矩阵&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;1.1 记号: 矩阵&quot;},{&quot;id&quot;:&quot;12-初等行变换&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;1.2 初等行变换&quot;},{&quot;id&quot;:&quot;13-gauss-消元法&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;1.3 Gauss 消元法&quot;},{&quot;id&quot;:&quot;14-线性方程组的解&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;1.4 线性方程组的解&quot;},{&quot;id&quot;:&quot;15-解方程组的步骤&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;1.5 解方程组的步骤&quot;},{&quot;id&quot;:&quot;16-平凡解&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;1.6 平凡解&quot;},{&quot;id&quot;:&quot;17-通解&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;1.7 通解&quot;},{&quot;id&quot;:&quot;18-唯一性定理-i&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;1.8 唯一性定理 I&quot;},{&quot;id&quot;:&quot;2-向量组&quot;,&quot;level&quot;:2,&quot;text&quot;:&quot;2 向量组&quot;},{&quot;id&quot;:&quot;21-向量和向量组&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;2.1 向量和向量组&quot;},{&quot;id&quot;:&quot;22-线性组合&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;2.2 线性组合&quot;},{&quot;id&quot;:&quot;23-张成&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;2.3 张成&quot;},{&quot;id&quot;:&quot;24-线性无关&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;2.4 线性无关&quot;},{&quot;id&quot;:&quot;241-线性无关的定义&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;2.4.1 线性无关的定义&quot;},{&quot;id&quot;:&quot;242-唯一性定理-ii&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;2.4.2 唯一性定理 II&quot;},{&quot;id&quot;:&quot;243-线性相关&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;2.4.3 线性相关&quot;},{&quot;id&quot;:&quot;244-线性相关引理&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;2.4.4 线性相关引理&quot;},{&quot;id&quot;:&quot;25-极大无关组&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;2.5 极大无关组&quot;},{&quot;id&quot;:&quot;251-极大无关组的定义&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;2.5.1 极大无关组的定义&quot;},{&quot;id&quot;:&quot;252-极大无关组的性质&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;2.5.2 极大无关组的性质&quot;},{&quot;id&quot;:&quot;3-线性空间&quot;,&quot;level&quot;:2,&quot;text&quot;:&quot;3 线性空间&quot;},{&quot;id&quot;:&quot;31-线性空间&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;3.1 线性空间&quot;},{&quot;id&quot;:&quot;311-加法和数乘&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;3.1.1 加法和数乘&quot;},{&quot;id&quot;:&quot;3111-加法&quot;,&quot;level&quot;:5,&quot;text&quot;:&quot;3.1.1.1 加法&quot;},{&quot;id&quot;:&quot;3112-数乘&quot;,&quot;level&quot;:5,&quot;text&quot;:&quot;3.1.1.2 数乘&quot;},{&quot;id&quot;:&quot;312-线性空间的定义&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;3.1.2 线性空间的定义&quot;},{&quot;id&quot;:&quot;32-基&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;3.2 基&quot;},{&quot;id&quot;:&quot;321-基的定义&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;3.2.1 基的定义&quot;},{&quot;id&quot;:&quot;322-基的性质&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;3.2.2 基的性质&quot;},{&quot;id&quot;:&quot;323-坐标&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;3.2.3 坐标&quot;},{&quot;id&quot;:&quot;324-三种视角&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;3.2.4 三种视角&quot;},{&quot;id&quot;:&quot;33-维数&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;3.3 维数&quot;},{&quot;id&quot;:&quot;331-定义&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;3.3.1 定义&quot;},{&quot;id&quot;:&quot;332-性质&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;3.3.2 性质&quot;},{&quot;id&quot;:&quot;34-子空间&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;3.4 子空间&quot;},{&quot;id&quot;:&quot;341-子空间的定义&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;3.4.1 子空间的定义&quot;},{&quot;id&quot;:&quot;342-子空间的性质&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;3.4.2 子空间的性质&quot;},{&quot;id&quot;:&quot;35-什么是映射&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;3.5 什么是映射?&quot;},{&quot;id&quot;:&quot;36-线性映射的定义&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;3.6 线性映射的定义&quot;},{&quot;id&quot;:&quot;37-唯一性定理-iii&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;3.7 唯一性定理 III&quot;},{&quot;id&quot;:&quot;38-线性映射的运算&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;3.8 线性映射的运算&quot;},{&quot;id&quot;:&quot;381-加法&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;3.8.1 加法&quot;},{&quot;id&quot;:&quot;382-数乘&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;3.8.2 数乘&quot;},{&quot;id&quot;:&quot;383-乘法&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;3.8.3 乘法&quot;},{&quot;id&quot;:&quot;39-核与像&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;3.9 核与像&quot;},{&quot;id&quot;:&quot;391-零空间&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;3.9.1 零空间&quot;},{&quot;id&quot;:&quot;392-像空间&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;3.9.2 像空间&quot;},{&quot;id&quot;:&quot;393-一个数学图像&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;3.9.3 一个数学图像&quot;},{&quot;id&quot;:&quot;4-矩阵&quot;,&quot;level&quot;:2,&quot;text&quot;:&quot;4 矩阵&quot;},{&quot;id&quot;:&quot;41-矩阵的多重视角&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;4.1 矩阵的多重视角&quot;},{&quot;id&quot;:&quot;42-矩阵的加法和数乘&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;4.2 矩阵的加法和数乘&quot;},{&quot;id&quot;:&quot;43-矩阵的乘法&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;4.3 矩阵的乘法&quot;},{&quot;id&quot;:&quot;431-乘法计算&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;4.3.1 乘法计算&quot;},{&quot;id&quot;:&quot;432-线性映射视角&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;4.3.2 线性映射视角&quot;},{&quot;id&quot;:&quot;433-向量视角&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;4.3.3 向量视角&quot;},{&quot;id&quot;:&quot;434-基变换的视角&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;4.3.4 \&quot;基\&quot;变换的视角&quot;},{&quot;id&quot;:&quot;44-矩阵乘法的性质&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;4.4 矩阵乘法的性质&quot;},{&quot;id&quot;:&quot;441-运算性质&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;4.4.1 运算性质&quot;},{&quot;id&quot;:&quot;442-交换性&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;4.4.2 交换性&quot;},{&quot;id&quot;:&quot;45-初等变换阵&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;4.5 初等变换阵&quot;},{&quot;id&quot;:&quot;46-矩阵多项式&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;4.6 矩阵多项式&quot;}]"><div class="math-block" data-tex="\begin{gather}
+\textbf{因 果 交 流 电 灯}\\
+\because \quad \therefore \quad \sim \quad\!\! \otimes
+\end{gather}" data-display="1">\begin{gather}
+\textbf{因 果 交 流 电 灯}\\
+\because \quad \therefore \quad \sim \quad\!\! \otimes
+\end{gather}</div>
+<p><img src="/Notes/assets/理论控也能看懂的线代笔记 Ver 1.2/yaeka.png" alt="yaeka.png" loading="lazy"></p>
+<h1 id="前言">前言<a class="anchor" href="#前言" aria-label="Link to section">#</a></h1>
+<p>本笔记修改了大部分科大教材以及课程的讲解顺序，并且引入了很多作者自己关于线性代数的不同视角。这本笔记目前绝对不适合作为一本复习笔记使用，可能也不适合作为一本学习笔记使用，因为它并没有简洁明了的公式罗列以及对于考点和知识点的分析。整篇笔记中充斥着大量对解题没有实际帮助的文字叙述，并且没有任何详细的推导过程。我想这本笔记适合给那些在课堂以及作业中学习了线性代数相关知识点，但是却希望<span style="color:#ff0000">探索其背后的数学图像以及深层含义的同学</span>。这篇笔记的上半部分侧重于导出看待矩阵的四种视角，下半部分则讲述常规的应用。关于线性代数中的大部分定理以及某些公式的数学意义，我都给出了一个我认为比较能够令人满意的解释。</p>
+<p>本笔记开始编写于 2025 年线代期末考试前后，但由于完成度问题未公开。一年之后，我将其加以修缮，补完了关于秩和奇异值分解的章节，这本笔记也终于成为了一本完整的笔记。不过作为物院的学生，我之后也一定会在某些地方专门补充上线性代数在物理中的运用，且强调其重要性。笔记的标题 <em>理论控也能看懂的线代笔记</em> 和理论物理并没有什么关系，只是单纯的在玩一部作品中的梗。</p>
+<p>这篇笔记是我大一时所写，未经精心修缮，也充斥着大量我的个人风格，请大家正确地看待这本笔记的价值和学术水平，不要因为它看上去有着一定的完成度，就认为你应该使用它。若您对整篇笔记有什么意见或建议，可以联系 2263467979 (QQ)。后续可能的更新会放在我的个人网站 https://sulcop5.github.io/ 上。</p>
+<hr>
+<h1 id="上半部分">上半部分<a class="anchor" href="#上半部分" aria-label="Link to section">#</a></h1>
+<p>上半部分, 侧重四种视角的导出以及其概念阐释. 至于是哪四种视角? 请看下文.</p>
+<div class="math-block" data-tex="\begin{aligned}
+\textbf{线}\\
+\textbf{代}\\
+\textbf{之}\\
+\textbf{理}\\
+\textbf{，}\\
+\textbf{尽}\\
+\textbf{在}\\
+\textbf{其}\\
+\textbf{中}\\
+\textbf{. }\\
+\end{aligned}" data-display="1">\begin{aligned}
+\textbf{线}\\
+\textbf{代}\\
+\textbf{之}\\
+\textbf{理}\\
+\textbf{，}\\
+\textbf{尽}\\
+\textbf{在}\\
+\textbf{其}\\
+\textbf{中}\\
+\textbf{. }\\
+\end{aligned}</div>
+<hr>
+<h2 id="1-方程组">1 方程组<a class="anchor" href="#1-方程组" aria-label="Link to section">#</a></h2>
+<h3 id="11-记号-矩阵">1.1 记号: 矩阵<a class="anchor" href="#11-记号-矩阵" aria-label="Link to section">#</a></h3>
+<p>我们可以把线性方程组 (多元一次方程组) 写成类似于一个<strong>矩阵</strong>的形式, 记这个矩阵为 <span class="math" data-tex="A">A</span>. 不含常数项的矩阵叫做<strong>系数矩阵</strong>, 含常数项的矩阵叫做<strong>增广矩阵</strong>. 注意到, 这里面的未知数有且仅有三个 <span class="math" data-tex="(x,y,z)">(x,y,z)</span>, 我们把这个三元组叫做向量, 记作 <span class="math" data-tex="\boldsymbol{x}">\boldsymbol{x}</span>. 同样, 我们把三个常数 <span class="math" data-tex="(b_{1},b_{2},b_{3})">(b_{1},b_{2},b_{3})</span> 记作 <span class="math" data-tex="\boldsymbol{b}">\boldsymbol{b}</span>. 由此, 我们可以把这样一个方程组简记作 <span class="math" data-tex="A\boldsymbol{x}=\boldsymbol{b}">A\boldsymbol{x}=\boldsymbol{b}</span>.</p>
+<div class="math-block" data-tex="A\boldsymbol{x}=\boldsymbol{b}:
+\begin{cases}
+a_{11}x + a_{12}y + a_{13}z = b_1 \\\\
+a_{21}x + a_{22}y + a_{23}z = b_2 \\\\
+a_{31}x + a_{32}y + a_{33}z = b_3
+\end{cases}
+\ \ \ \to\ \ \ 
+\begin{bmatrix}
+a_{11} &amp; a_{12} &amp; a_{13} &amp; | &amp; b_1 \\\\
+a_{21} &amp; a_{22} &amp; a_{23} &amp; | &amp; b_2 \\\\
+a_{31} &amp; a_{32} &amp; a_{33} &amp; | &amp; b_3
+\end{bmatrix}" data-display="1">A\boldsymbol{x}=\boldsymbol{b}:
+\begin{cases}
+a_{11}x + a_{12}y + a_{13}z = b_1 \\\\
+a_{21}x + a_{22}y + a_{23}z = b_2 \\\\
+a_{31}x + a_{32}y + a_{33}z = b_3
+\end{cases}
+\ \ \ \to\ \ \ 
+\begin{bmatrix}
+a_{11} &amp; a_{12} &amp; a_{13} &amp; | &amp; b_1 \\\\
+a_{21} &amp; a_{22} &amp; a_{23} &amp; | &amp; b_2 \\\\
+a_{31} &amp; a_{32} &amp; a_{33} &amp; | &amp; b_3
+\end{bmatrix}</div>
+<ul><li><strong>注意</strong>: 这里引入矩阵和向量只是单纯为了使得信息表达更加紧凑, 不涉及后续的矩阵运算性质. 可以发现, 我们少写了很多个 "<span class="math" data-tex="x+">x+</span>", "<span class="math" data-tex="y+">y+</span>", "<span class="math" data-tex="=">=</span>" 等等符号.</li></ul>
+<h3 id="12-初等行变换">1.2 初等行变换<a class="anchor" href="#12-初等行变换" aria-label="Link to section">#</a></h3>
+<p>在本笔记的语系中, 三种初等行变换分别称为:</p>
+<ul><li>行交换 (swap)</li><li>行倍乘 (mult)</li><li>行倍加 (plus)</li></ul>
+<p>注意这好像并不是官方的称呼. 后续内容也涉及初等列变换. 但在解方程组中, 我们只关心行变换.</p>
+<h3 id="13-gauss-消元法">1.3 Gauss 消元法<a class="anchor" href="#13-gauss-消元法" aria-label="Link to section">#</a></h3>
+<p><strong>Gauss 消元法</strong>用于将一个矩阵化简为<strong>行阶梯形矩阵（REF, row echelon form）</strong> 或者<strong>简化行阶梯形矩阵（RREF, reduced row echelon form）</strong> REF, RREF, 主元列的概念自行了解. 步骤如下:</p>
+<ol><li>从最左侧的主元列开始, 通过 swap, 使得该列最上方的元素变成非零元素. 这个最上方的元素称为<strong>主元</strong>.</li><li>使用 plus, 使得主元列内, 主元下面的元素全部变为零, 而主元非零.</li><li>暂时忽略主元列以及主元位置所在的行, 剩下一个子矩阵. 对剩下的子矩阵重复步骤 1, 直到没有非零行需要处理. 到此为止我们已经成功将矩阵化简为 REF.</li><li>要继续化简为 RREF, 只需从最<strong>右</strong>边的主元开始, 把每个主元上方的所有元素全部化为 <span class="math" data-tex="0">0</span>. 若主元不是 <span class="math" data-tex="1">1</span>, 利用 mult 将其化为 <span class="math" data-tex="1">1</span>.</li></ol>
+<div class="math-block" data-tex="\begin{bmatrix}
+a_{11} &amp; a_{12} &amp; a_{13} &amp; | &amp; b_1 \\\\
+a_{21} &amp; a_{22} &amp; a_{23} &amp; | &amp; b_2 \\\\
+a_{31} &amp; a_{32} &amp; a_{33} &amp; | &amp; b_3
+\end{bmatrix}
+\longrightarrow
+\begin{bmatrix}
+1 &amp; * &amp; * &amp; | &amp; * \\\\
+0 &amp; 1 &amp; * &amp; | &amp; * \\\\
+0 &amp; 0 &amp; 1 &amp; | &amp; *
+\end{bmatrix}
+\mathrm{(REF)}
+\longrightarrow
+\begin{bmatrix}
+1 &amp; 0 &amp; 0 &amp; | &amp; x \\\\
+0 &amp; 1 &amp; 0 &amp; | &amp; y \\\\
+0 &amp; 0 &amp; 1 &amp; | &amp; z
+\end{bmatrix}\mathrm{(RREF)}" data-display="1">\begin{bmatrix}
+a_{11} &amp; a_{12} &amp; a_{13} &amp; | &amp; b_1 \\\\
+a_{21} &amp; a_{22} &amp; a_{23} &amp; | &amp; b_2 \\\\
+a_{31} &amp; a_{32} &amp; a_{33} &amp; | &amp; b_3
+\end{bmatrix}
+\longrightarrow
+\begin{bmatrix}
+1 &amp; * &amp; * &amp; | &amp; * \\\\
+0 &amp; 1 &amp; * &amp; | &amp; * \\\\
+0 &amp; 0 &amp; 1 &amp; | &amp; *
+\end{bmatrix}
+\mathrm{(REF)}
+\longrightarrow
+\begin{bmatrix}
+1 &amp; 0 &amp; 0 &amp; | &amp; x \\\\
+0 &amp; 1 &amp; 0 &amp; | &amp; y \\\\
+0 &amp; 0 &amp; 1 &amp; | &amp; z
+\end{bmatrix}\mathrm{(RREF)}</div>
+<h3 id="14-线性方程组的解">1.4 线性方程组的解<a class="anchor" href="#14-线性方程组的解" aria-label="Link to section">#</a></h3>
+<p>若一个线性方程组有解, 则我们称其为相容的. 反之, 无解称为不相容. <strong>线性方程组相容</strong> 等价于 <strong>增广矩阵的 REF / RREF 最右侧不是主元列</strong>.</p>
+<p>其中, 主元列所对应的变量叫做基本变量, 其他变量称作自由变量. 若线性方程组相容, 则可能存在以下两种情况:</p>
+<ol><li>无自由变量, 有<strong>唯一</strong>解;</li><li>有自由变量, 有无数解.</li></ol>
+<h3 id="15-解方程组的步骤">1.5 解方程组的步骤<a class="anchor" href="#15-解方程组的步骤" aria-label="Link to section">#</a></h3>
+<ol><li>写出方程组的增广矩阵.</li><li>把增广矩阵化简为 RREF. 过程中若发现不相容则可直接停止.</li><li>写出 RREF 所对应的方程组.</li><li>把非零方程改写为由自由变量表示的形式</li></ol>
+<p>特别地, 取常数项均为 <span class="math" data-tex="0">0</span>, 此方法仍然成立. 但是为什么我要专门说解 <span class="math" data-tex="A\boldsymbol{k}=\boldsymbol{0}">A\boldsymbol{k}=\boldsymbol{0}</span> 的解法呢?</p>
+<h3 id="16-平凡解">1.6 平凡解<a class="anchor" href="#16-平凡解" aria-label="Link to section">#</a></h3>
+<p>易知, <span class="math" data-tex="A\boldsymbol{k}=\boldsymbol{0}">A\boldsymbol{k}=\boldsymbol{0}</span> 的一个解是 <span class="math" data-tex="\boldsymbol{k}=\boldsymbol{0}">\boldsymbol{k}=\boldsymbol{0}</span>. 其对于所有 <span class="math" data-tex="A">A</span> 全部成立, 所以其是平凡的. 相对的, 那些 <span class="math" data-tex="\boldsymbol{k}\neq \boldsymbol{0}">\boldsymbol{k}\neq \boldsymbol{0}</span> 的解称为是非平凡的.</p>
+<h3 id="17-通解">1.7 通解<a class="anchor" href="#17-通解" aria-label="Link to section">#</a></h3>
+<p>不难发现:</p>
+<div class="math-block" data-tex="\begin{cases}
+A\boldsymbol{x}=\boldsymbol{b} \\
+A\boldsymbol{k}=\boldsymbol{0}
+\end{cases}
+\ \ \to \ \ A(\boldsymbol{x}+\boldsymbol{k})=\boldsymbol{b}" data-display="1">\begin{cases}
+A\boldsymbol{x}=\boldsymbol{b} \\
+A\boldsymbol{k}=\boldsymbol{0}
+\end{cases}
+\ \ \to \ \ A(\boldsymbol{x}+\boldsymbol{k})=\boldsymbol{b}</div>
+<p>由此我们不难得出以下结论: 若我们知道了方程 <span class="math" data-tex="A\boldsymbol{k}=\boldsymbol{0}">A\boldsymbol{k}=\boldsymbol{0}</span> 的所有解, 那么, 只要给出 <span class="math" data-tex="A\boldsymbol{x}=\boldsymbol{b}">A\boldsymbol{x}=\boldsymbol{b}</span> 的任意一个解 <span class="math" data-tex="\boldsymbol{x_{0}}">\boldsymbol{x_{0}}</span>, 就知道了这个方程的所有解 <strong>(通解)</strong>. 证明方法是相减.</p>
+<h3 id="18-唯一性定理-i">1.8 唯一性定理 I<a class="anchor" href="#18-唯一性定理-i" aria-label="Link to section">#</a></h3>
+<p><em>(所有名字中含有"唯一性定理"的内容均为个人添加, 不是官方命名)</em> 故, 所谓唯一性定理指的是: 若 <span class="math" data-tex="A\boldsymbol{k}=\boldsymbol{0}">A\boldsymbol{k}=\boldsymbol{0}</span> 的解仅有平凡解, 那么对于所有的 <span class="math" data-tex="\boldsymbol{b}">\boldsymbol{b}</span>, 要么方程组 <span class="math" data-tex="A\boldsymbol{x}=\boldsymbol{b}">A\boldsymbol{x}=\boldsymbol{b}</span> 无解, 要么有唯一的解. 因此下列命题互相等价:</p>
+<ul><li><span class="math" data-tex="A\boldsymbol{x}=\boldsymbol{b}">A\boldsymbol{x}=\boldsymbol{b}</span> 要么无解, 要么仅有<strong>唯一</strong>解.</li><li><span class="math" data-tex="A\boldsymbol{k}=\boldsymbol{0}">A\boldsymbol{k}=\boldsymbol{0}</span> 仅有<strong>唯一</strong>解, 即平凡解.</li><li>方程组无自由变量.</li><li>方程组的主元列数等于变量个数 (列数).</li></ul>
+<hr>
+<h2 id="2-向量组">2 向量组<a class="anchor" href="#2-向量组" aria-label="Link to section">#</a></h2>
+<p>本笔记中的"向量", 大部分情况下只有以下两类:</p>
+<ul><li>有限维实向量, 对应的数乘为实数数乘;</li><li>有限维复向量, 对应的数乘为复数数乘.</li></ul>
+<p>与线性空间区分, 下用 <span class="math" data-tex="\mathcal{V}">\mathcal{V}</span> (<code>\mathcal{V}</code>) 而不是 <span class="math" data-tex="V">V</span> 来表示向量组.</p>
+<h3 id="21-向量和向量组">2.1 向量和向量组<a class="anchor" href="#21-向量和向量组" aria-label="Link to section">#</a></h3>
+<p>数域上 <span class="math" data-tex="n">n</span> 个有次序的数组成的数组 (有序组) 可以称为一个<strong>向量</strong>. 这些数被称为分量, 数的个数被称为向量的维数. 若干个相同维度的向量可以构成<strong>向量组</strong>. 于是, 矩阵的各行和各列也能看作向量组.</p>
+<h3 id="22-线性组合">2.2 线性组合<a class="anchor" href="#22-线性组合" aria-label="Link to section">#</a></h3>
+<p><span class="math" data-tex="\mathcal{V}">\mathcal{V}</span> 中的 <span class="math" data-tex="n">n</span> 个向量 <span class="math" data-tex="v_{1},v_{2}\dots v_{n}">v_{1},v_{2}\dots v_{n}</span> 的<strong>线性组合</strong>是形如 <span class="math math-block" data-tex="a_{1}\boldsymbol{v_{1}}+a_{2}\boldsymbol{v_{2}}\dots a_{n}\boldsymbol{v_{n}}" data-display="1">a_{1}\boldsymbol{v_{1}}+a_{2}\boldsymbol{v_{2}}\dots a_{n}\boldsymbol{v_{n}}</span> 的向量, 其中 <span class="math" data-tex="a_{1},a_{2}\dots a_{n}\in F">a_{1},a_{2}\dots a_{n}\in F</span>. 在本笔记中, 将这些数称为<strong>权</strong>.</p>
+<p>事实上, 我们会发现: 在上一节中提到的 <span class="math" data-tex="A\boldsymbol{k}=\boldsymbol{0}">A\boldsymbol{k}=\boldsymbol{0}</span> 的解, 其实就是某些特定解的线性组合. 因为, 它们总是能写成类似 <span class="math" data-tex="x_{r_{1}}\boldsymbol{v_{r_{1}}}+x_{r_{2}}\boldsymbol{v_{r_{2}}}\dots x_{r_{n}}\boldsymbol{v_{r_{n}}}">x_{r_{1}}\boldsymbol{v_{r_{1}}}+x_{r_{2}}\boldsymbol{v_{r_{2}}}\dots x_{r_{n}}\boldsymbol{v_{r_{n}}}</span> 的形式. 其中, <span class="math" data-tex="x_{r_{1}}\dots x_{r_{n}}">x_{r_{1}}\dots x_{r_{n}}</span> 是方程组的自由变量.</p>
+<h3 id="23-张成">2.3 张成<a class="anchor" href="#23-张成" aria-label="Link to section">#</a></h3>
+<p><span class="math" data-tex="V">V</span> 中的向量组 <span class="math" data-tex="v_{1},v_{2}\dots v_{n}">v_{1},v_{2}\dots v_{n}</span> 的所有线性组合构成的集合成为向量组的<strong>张成空间</strong>, 记作: <span class="math math-block" data-tex="\mathrm{Span}(v_{1},v_{2}\dots v_{n})" data-display="1">\mathrm{Span}(v_{1},v_{2}\dots v_{n})</span> 这里的 <span class="math" data-tex="\mathrm{Span}">\mathrm{Span}</span> 就是<strong>张成</strong>.</p>
+<p>我们可以直观的做如下理解: 首先固定一个向量 <span class="math" data-tex="v_{1}">v_{1}</span>, 使其滑动, 得出一条直线. 这个滑动的过程实际就是向量前的"权"取遍 <span class="math" data-tex="R">R</span> 的过程. 然后拿出向量 <span class="math" data-tex="v_{2}">v_{2}</span>, 将刚才所得的一条直线在 <span class="math" data-tex="v_{2}">v_{2}</span> 的方向上滑动, 由此将直线扩充至一个平面 (当然此操作需要 <span class="math" data-tex="v_{2}\notin \mathrm{Span}(v_{1})">v_{2}\notin \mathrm{Span}(v_{1})</span>, 否则将会导致仍然得到一条直线). 循环往复, 我们可以得到一个三维空间, 一个四维空间...</p>
+<p><img src="/Notes/excalidraw-svg/Span.svg" alt="Span" loading="lazy"></p>
+<p>如果这个新的向量处在原本的张成空间之内会怎么样呢? 想象平面直角坐标系沿着一三象限的对角线方向滑动, 平面仍然是平面, 没有任何变化. 这种情况下, 操作不会产生新的维度, 原来的空间只是在自己的地盘内滑动罢了. 因此我们要求 <span class="math" data-tex="v_{i}\notin \mathrm{Span}(v_{1},v_{2}\dots v_{i-1})">v_{i}\notin \mathrm{Span}(v_{1},v_{2}\dots v_{i-1})</span>.</p>
+<h3 id="24-线性无关">2.4 线性无关<a class="anchor" href="#24-线性无关" aria-label="Link to section">#</a></h3>
+<p>线性无关是向量组中<strong>极其重要</strong>的概念.</p>
+<h4 id="241-线性无关的定义">2.4.1 线性无关的定义<a class="anchor" href="#241-线性无关的定义" aria-label="Link to section">#</a></h4>
+<p>若对于 <span class="math" data-tex="\mathcal{V}">\mathcal{V}</span> 中的向量组 <span class="math" data-tex="v_{1}, v_{2}\dots v_{n}">v_{1}, v_{2}\dots v_{n}</span>, 如果使得</p>
+<div class="math-block" data-tex="a_{1}v_{1}+a_{2}v_{2}\dots +a_{n}v_{n}=0" data-display="1">a_{1}v_{1}+a_{2}v_{2}\dots +a_{n}v_{n}=0</div>
+<p>成立的 <span class="math" data-tex="a_{1},a_{2}\dots a_{n}">a_{1},a_{2}\dots a_{n}</span> 的<strong>唯一</strong>选取方式是全部取为 <span class="math" data-tex="0">0</span>, 那么称该向量组<strong>线性无关</strong>.</p>
+<h4 id="242-唯一性定理-ii">2.4.2 唯一性定理 II<a class="anchor" href="#242-唯一性定理-ii" aria-label="Link to section">#</a></h4>
+<p>若取:</p>
+<div class="math-block" data-tex="\begin{aligned}
+\boldsymbol{x}&amp;=(a_{1}, a_{2}\dots ,a_{n}) \\
+A&amp;=[v_{1}, v_{2}\dots ,v_{n}]
+\end{aligned}" data-display="1">\begin{aligned}
+\boldsymbol{x}&amp;=(a_{1}, a_{2}\dots ,a_{n}) \\
+A&amp;=[v_{1}, v_{2}\dots ,v_{n}]
+\end{aligned}</div>
+<p>我们对比方程 <span class="math" data-tex="A\boldsymbol{x}=\boldsymbol{0}">A\boldsymbol{x}=\boldsymbol{0}</span> 以及上面的公式</p>
+<div class="math-block" data-tex="a_{1}v_{1}+a_{2}v_{2}\dots +a_{n}v_{n}=0" data-display="1">a_{1}v_{1}+a_{2}v_{2}\dots +a_{n}v_{n}=0</div>
+<p>会发现这两种表述其实是等价的. 则线性无关的定义变成:</p>
+<div class="math-block" data-tex="\textbf{方程组 } A\boldsymbol{x}=\boldsymbol{0} \textbf{ 仅有平凡解.}" data-display="1">\textbf{方程组 } A\boldsymbol{x}=\boldsymbol{0} \textbf{ 仅有平凡解.}</div>
+<p>也就是说, 线性无关和唯一性定理 I 的表述实际上相同.</p>
+<h4 id="243-线性相关">2.4.3 线性相关<a class="anchor" href="#243-线性相关" aria-label="Link to section">#</a></h4>
+<p>若向量组不线性无关, 则称其<strong>线性相关</strong>. 可知, 线性相关组增加别的向量, 必定仍然线性相关.</p>
+<h4 id="244-线性相关引理">2.4.4 线性相关引理<a class="anchor" href="#244-线性相关引理" aria-label="Link to section">#</a></h4>
+<p>对于 <span class="math" data-tex="\mathcal{V}">\mathcal{V}</span> 中的向量组 <span class="math" data-tex="v_{1}, v_{2}\dots v_{n}">v_{1}, v_{2}\dots v_{n}</span>, 若其线性相关, 必定存在 <span class="math" data-tex="k\in \{1,2\dots m\}">k\in \{1,2\dots m\}</span> 使得:</p>
+<div class="math-block" data-tex="v_{k}=\mathrm{Span}(v_{1},v_{2}\dots, v_{k-1})" data-display="1">v_{k}=\mathrm{Span}(v_{1},v_{2}\dots, v_{k-1})</div>
+<p>进而得出, 移除上述过程中的 <span class="math" data-tex="v_{k}">v_{k}</span>, 剩下的向量组的张成空间保持不变. 进而得出, 在保持向量组的张成空间不变的情况下, 我们可以不断地进行移除向量的操作, 直到剩下的向量组线性无关. 这引出了接下来的定义:</p>
+<h3 id="25-极大无关组">2.5 极大无关组<a class="anchor" href="#25-极大无关组" aria-label="Link to section">#</a></h3>
+<h4 id="251-极大无关组的定义">2.5.1 极大无关组的定义<a class="anchor" href="#251-极大无关组的定义" aria-label="Link to section">#</a></h4>
+<p><strong>极大无关组</strong>指的是从向量组 <span class="math" data-tex="\mathcal{V}">\mathcal{V}</span> 中选取的一个子集：</p>
+<div class="math-block" data-tex="\{ v_{i_1}, v_{i_2} \dots, v_{i_r} \} \subseteq \mathcal{V}" data-display="1">\{ v_{i_1}, v_{i_2} \dots, v_{i_r} \} \subseteq \mathcal{V}</div>
+<p>且:</p>
+<ul><li>向量组线性无关</li><li>若再加入 <span class="math" data-tex="\mathcal{V}">\mathcal{V}</span> 中的其他向量, 向量组不再线性无关.</li></ul>
+<h4 id="252-极大无关组的性质">2.5.2 极大无关组的性质<a class="anchor" href="#252-极大无关组的性质" aria-label="Link to section">#</a></h4>
+<ul><li>极大无关组的元素个数唯一确定, 称为原向量组的<strong>秩</strong>.</li></ul>
+<p><em>秩这个概念后面才会有广泛应用, 现在可以不作过多理解.</em></p>
+<ul><li>一个向量组的极大无关组可能不唯一.</li></ul>
+<hr>
+<h2 id="3-线性空间">3 线性空间<a class="anchor" href="#3-线性空间" aria-label="Link to section">#</a></h2>
+<p>线性空间是线性代数中极其重要的概念. 不同于 LADR 强调向量空间和线性算子, 我们在本篇笔记中暂且先不注重线性空间. 当然, 这就使得这本笔记并不能帮助我们深入线性代数的本质.</p>
+<p><strong>线性空间的概念及其重要, 在之后的很多学科中都有直接体现和推广. 本笔记只是受篇幅所限不展开而已.</strong></p>
+<h3 id="31-线性空间">3.1 线性空间<a class="anchor" href="#31-线性空间" aria-label="Link to section">#</a></h3>
+<p>参考 LADR 的中的规定, 下面我们规定 <span class="math" data-tex="V">V</span>, <span class="math" data-tex="U">U</span>, <span class="math" data-tex="W">W</span> 都是线性空间. 在这本笔记中考虑的线性空间一般是 <span class="math" data-tex="\mathbb{R}^n">\mathbb{R}^n</span> 或 <span class="math" data-tex="\mathbb{C}^n">\mathbb{C}^n</span> , 其对应的数域 <span class="math" data-tex="F">F</span> 分别是 <span class="math" data-tex="\mathbb{R}">\mathbb{R}</span> 或 <span class="math" data-tex="\mathbb{C}">\mathbb{C}</span>. <em>域的概念自行了解.</em></p>
+<h4 id="311-加法和数乘">3.1.1 加法和数乘<a class="anchor" href="#311-加法和数乘" aria-label="Link to section">#</a></h4>
+<p>一个集合 <span class="math" data-tex="V">V</span> 要称为定义在 <span class="math" data-tex="F">F</span> 上的线性空间, 我们需要先定义加法以及数乘. 下文中的符号 <span class="math" data-tex="\times">\times</span> 指的是直积, 所谓的"吃掉"和"吐出"代表映射.</p>
+<h5 id="3111-加法">3.1.1.1 加法<a class="anchor" href="#3111-加法" aria-label="Link to section">#</a></h5>
+<p>加法是一个运算, 它吃掉两个 <span class="math" data-tex="V">V</span> 中的向量, 吐出一个 <span class="math" data-tex="V">V</span> 中的向量:</p>
+<div class="math-block" data-tex="+:V\times V\to V,\quad(u,v)\mapsto u+v" data-display="1">+:V\times V\to V,\quad(u,v)\mapsto u+v</div>
+<p>并且要满足以下几条性质:</p>
+<ol><li>加法可交换.</li></ol>
+<p>对于所有 <span class="math" data-tex="u,v\in V">u,v\in V</span>, 都有 <span class="math" data-tex="u+v=v+u">u+v=v+u</span>.</p>
+<ol start="2"><li>加法可结合.</li></ol>
+<p>对于所有 <span class="math" data-tex="u,v,w\in V">u,v,w\in V</span>, 都有 <span class="math" data-tex="u+(v+w)=u+(v+w)">u+(v+w)=u+(v+w)</span>.</p>
+<ol start="3"><li>存在 <span class="math" data-tex="0_V">0_V</span>.</li></ol>
+<p>存在 <span class="math" data-tex="0_V\in V">0_V\in V</span>, 对于所有 <span class="math" data-tex="v\in V">v\in V</span>, 都有 <span class="math" data-tex="v+0_V=v">v+0_V=v</span>.</p>
+<ol start="4"><li>存在加法逆元.</li></ol>
+<p>对于所有 <span class="math" data-tex="v\in V">v\in V</span>, 都存在 <span class="math" data-tex="w\in V">w\in V</span>, 使得 <span class="math" data-tex="v+w=0">v+w=0</span>.</p>
+<h5 id="3112-数乘">3.1.1.2 数乘<a class="anchor" href="#3112-数乘" aria-label="Link to section">#</a></h5>
+<p>数乘是一个运算, 它吃掉一个 <span class="math" data-tex="F">F</span> 中的数和一个 <span class="math" data-tex="V">V</span> 中的向量, 吐出一个 <span class="math" data-tex="V">V</span> 中的向量:</p>
+<div class="math-block" data-tex="\cdot:F\times V\to V,\quad (a,v)\mapsto av" data-display="1">\cdot:F\times V\to V,\quad (a,v)\mapsto av</div>
+<p>并且满足以下性质:</p>
+<ol><li>数乘可结合.</li></ol>
+<p>对于所有 <span class="math" data-tex="a,b\in F">a,b\in F</span>, <span class="math" data-tex="v\in V">v\in V</span>, 都有 <span class="math" data-tex="(ab)v=a(bv)">(ab)v=a(bv)</span>.</p>
+<ol start="2"><li>存在 <span class="math" data-tex="1_F">1_F</span>.</li></ol>
+<p>存在 <span class="math" data-tex="1_{F}\in F">1_{F}\in F</span>, 对于所有 <span class="math" data-tex="v\in V">v\in V</span>, 都有 <span class="math" data-tex="1_{F}v=v">1_{F}v=v</span>.</p>
+<ol start="3"><li>满足数乘对<strong>向量加法</strong>的分配律.</li></ol>
+<p>对于所有 <span class="math" data-tex="u,v\in V">u,v\in V</span>, <span class="math" data-tex="a\in F">a\in F</span>, 都有 <span class="math" data-tex="a(u+v)=au+av">a(u+v)=au+av</span>.</p>
+<ol start="4"><li>满足数乘对<strong>域内加法</strong>的分配.</li></ol>
+<p>对于所有 <span class="math" data-tex="v\in V">v\in V</span>, <span class="math" data-tex="a,b\in F">a,b\in F</span>, 都有 <span class="math" data-tex="(a+b)v=av+bv">(a+b)v=av+bv</span>.</p>
+<h4 id="312-线性空间的定义">3.1.2 线性空间的定义<a class="anchor" href="#312-线性空间的定义" aria-label="Link to section">#</a></h4>
+<p>给定集合 <span class="math" data-tex="V">V</span> 和域 <span class="math" data-tex="F">F</span>, 给定集合上的加法和数乘的法则, 若它们满足如下定义, 就说这个集合是一个<strong>线性空间</strong>:</p>
+<ul><li><strong>加法</strong>: 可交换, 可结合, 有零元, 有逆元.</li><li><strong>数乘</strong>: 可结合, 有单位元, 有两种分配性质</li></ul>
+<p>容易证明, <span class="math" data-tex="V">V</span> 和 <span class="math" data-tex="F">F</span> 分别取 <span class="math" data-tex="\mathbb{R}^n">\mathbb{R}^n</span>, <span class="math" data-tex="R">R</span> 以及 <span class="math" data-tex="\mathbb{C}^n">\mathbb{C}^n</span>, <span class="math" data-tex="C">C</span> 时, 上述性质成立. 需特别注意, 其中 <span class="math" data-tex="0_{V}">0_{V}</span> 的是全部分量均为 <span class="math" data-tex="0">0</span> 的向量, 而非一个 <span class="math" data-tex="R">R</span> 或 <span class="math" data-tex="C">C</span> 中的数.</p>
+<h3 id="32-基">3.2 基<a class="anchor" href="#32-基" aria-label="Link to section">#</a></h3>
+<p><em>理解这部分内容时, 可以去思考三维空间中的笛卡尔坐标系. 但, 之后我们的思维必须跳脱三维空间的局限, 而是上升到高维世界乃至一般的线性空间中.</em></p>
+<h4 id="321-基的定义">3.2.1 基的定义<a class="anchor" href="#321-基的定义" aria-label="Link to section">#</a></h4>
+<p><span class="math" data-tex="V">V</span> 中线性无关且张成 <span class="math" data-tex="V">V</span> 的向量组称为 <span class="math" data-tex="V">V</span> 的一组基. 符号表达为 <span class="math" data-tex="\mathfrak{B}">\mathfrak{B}</span> (<code>\mathfrak{B}</code>). 或说基具有以下性质:</p>
+<ul><li>线性无关.</li><li>生成律 (张成 <span class="math" data-tex="V">V</span>).</li></ul>
+<h4 id="322-基的性质">3.2.2 基的性质<a class="anchor" href="#322-基的性质" aria-label="Link to section">#</a></h4>
+<p>基具有如下的一些性质:</p>
+<ul><li>若向量组张成一个线性空间, 则这个向量组一定能被削减为此线性空间的一组基.</li></ul>
+<p><em>只需要反复运用线性相关相关引理的删除步骤, 直到剩下的向量组线性无关.</em></p>
+<ul><li>每个线性无关组都能被扩充为该线性空间的基.</li><li>同一个线性空间中, 基的长度是固定的.</li></ul>
+<p>这个固定的长度是什么呢? 下面会阐明.</p>
+<h4 id="323-坐标">3.2.3 坐标<a class="anchor" href="#323-坐标" aria-label="Link to section">#</a></h4>
+<p>根据定义, 若向量组 <span class="math" data-tex="\mathfrak{B}">\mathfrak{B}</span> 为一组基, 任意一个 <span class="math" data-tex="V">V</span> 中的向量 <span class="math" data-tex="\boldsymbol{x}">\boldsymbol{x}</span>, 都等于向量组的一个<strong>唯一</strong>线性组合. 这个线性组合的系数 (权), 就被称为向量 <span class="math" data-tex="\boldsymbol{x}">\boldsymbol{x}</span> 相对于 <span class="math" data-tex="\mathfrak{B}">\mathfrak{B}</span> 的坐标向量. 参考笛卡尔坐标系和笛卡尔坐标, 其中坐标轴单位向量就是欧几里得空间 <span class="math" data-tex="\mathbb{R}^3">\mathbb{R}^3</span> 的一组基.</p>
+<h4 id="324-三种视角">3.2.4 三种视角<a class="anchor" href="#324-三种视角" aria-label="Link to section">#</a></h4>
+<p>由此我们可以发现, 线性方程组的解, 权与线性组合, 坐标与基, 内部有着深刻的关联. 我们令 <span class="math" data-tex="\boldsymbol{x}">\boldsymbol{x}</span> 是 <span class="math" data-tex="V">V</span> 中的向量, 以下三个名词实际上互相等价:</p>
+<ul><li>线性方程组的解.</li><li>用向量组中的各向量的线性组合表示 <span class="math" data-tex="\boldsymbol{x}">\boldsymbol{x}</span> 的方式.</li><li><span class="math" data-tex="\boldsymbol{x}">\boldsymbol{x}</span> 在 <span class="math" data-tex="\mathfrak{B}">\mathfrak{B}</span> 下的坐标.</li></ul>
+<h3 id="33-维数">3.3 维数<a class="anchor" href="#33-维数" aria-label="Link to section">#</a></h3>
+<h4 id="331-定义">3.3.1 定义<a class="anchor" href="#331-定义" aria-label="Link to section">#</a></h4>
+<p>有限维线性空间的维数, 是这个线性空间任意一个基的长度 (向量组中向量的个数). 记作 <span class="math" data-tex="\operatorname{dim}V">\operatorname{dim}V</span>.</p>
+<h4 id="332-性质">3.3.2 性质<a class="anchor" href="#332-性质" aria-label="Link to section">#</a></h4>
+<ul><li>线性空间的维数大于等于子空间的维数.</li><li>当且仅当线性空间和子空间相等时, 他们的维数相同.</li><li>每个长度为 <span class="math" data-tex="\operatorname{dim}V">\operatorname{dim}V</span> 的张成组都是 <span class="math" data-tex="V">V</span> 的基.</li></ul>
+<h3 id="34-子空间">3.4 子空间<a class="anchor" href="#34-子空间" aria-label="Link to section">#</a></h3>
+<h4 id="341-子空间的定义">3.4.1 子空间的定义<a class="anchor" href="#341-子空间的定义" aria-label="Link to section">#</a></h4>
+<p>当线性空间的子集 <span class="math" data-tex="U">U</span> 满足以下条件时, <span class="math" data-tex="U">U</span> 是 <span class="math" data-tex="V">V</span> 的<strong>子空间</strong>:</p>
+<ol><li><span class="math" data-tex="0_{V}\in U">0_{V}\in U</span>.</li><li><strong>对加法封闭</strong>: 对任意&nbsp;<span class="math" data-tex="u,v\in U">u,v\in U</span>, 都有 <span class="math" data-tex="u+v\in U">u+v\in U</span>.</li><li><strong>对数乘封闭</strong>: 对任意&nbsp;<span class="math" data-tex="v\in U">v\in U</span>, <span class="math" data-tex="\lambda \in F">\lambda \in F</span>, 都有 <span class="math" data-tex="\lambda v\in U">\lambda v\in U</span>.</li></ol>
+<h4 id="342-子空间的性质">3.4.2 子空间的性质<a class="anchor" href="#342-子空间的性质" aria-label="Link to section">#</a></h4>
+<p>由上述性质我们可以推断, 子空间仍然是一个向量空间. 子空间的交集是子空间, 但是并集不一定是子空间.</p>
+<h3 id="35-什么是映射">3.5 什么是映射?<a class="anchor" href="#35-什么是映射" aria-label="Link to section">#</a></h3>
+<p><em>在接下来的内容中, 映射这个概念将反复的出现. 我们应立足于映射的定义, 从集合的角度去理解这个概念.</em></p>
+<p>设有两个集合 <span class="math" data-tex="A">A</span> 和 <span class="math" data-tex="B">B</span>, <strong>映射</strong>就是一种对应法则, 使得集合 <span class="math" data-tex="A">A</span> 中的每一个元素都<strong>唯一对应</strong>着 <span class="math" data-tex="B">B</span> 中的一个元素:</p>
+<div class="math-block" data-tex="f:A \to B" data-display="1">f:A \to B</div>
+<p><em>重申: 在理解时, 我们可以类比高中所学的函数中的概念. 但一定要超越高中对函数的狭隘理解. 虽然我们确实不是数学系的, 但也不要只停留于高中的理解水平 (</em></p>
+<h3 id="36-线性映射的定义">3.6 线性映射的定义<a class="anchor" href="#36-线性映射的定义" aria-label="Link to section">#</a></h3>
+<p>从 <span class="math" data-tex="V">V</span> 到 <span class="math" data-tex="W">W</span> 的线性映射是满足下列性质的映射 <span class="math" data-tex="T: V\to W">T: V\to W</span>.</p>
+<ul><li><strong>可加性</strong>: <span class="math" data-tex="T(u+v)=T(u)+T(v)">T(u+v)=T(u)+T(v)</span>.</li><li><strong>齐次性</strong>: <span class="math" data-tex="T(\lambda v)=\lambda T(v)">T(\lambda v)=\lambda T(v)</span>.</li></ul>
+<p>记全体从 <span class="math" data-tex="V">V</span> 到 <span class="math" data-tex="W">W</span> 的线性映射集合为 <span class="math" data-tex="\mathcal{L}(V, W)">\mathcal{L}(V, W)</span>.</p>
+<h3 id="37-唯一性定理-iii">3.7 唯一性定理 III<a class="anchor" href="#37-唯一性定理-iii" aria-label="Link to section">#</a></h3>
+<p><strong>线性映射引理</strong>讲述的是以下一个事实: 若基确定, 且基在线性映射下的像确定, 那么线性映射必然唯一确定. 为和前两章的概念相吻合, 我仍将其称为唯一性定理.</p>
+<p>用数学语言表述如下: <span class="math" data-tex="\{ v_{1}, v_{2}\dots v_{n}\}">\{ v_{1}, v_{2}\dots v_{n}\}</span> 是 <span class="math" data-tex="V">V</span> 的一组基, 如果任意给定一组向量 <span class="math" data-tex="\{ w_{1}, w_{2}\dots w_{n}\}\subseteq W">\{ w_{1}, w_{2}\dots w_{n}\}\subseteq W</span>, 那么:</p>
+<ul><li><strong>存在</strong>线性映射 <span class="math" data-tex="T:V\to W">T:V\to W</span>, 使得每个 <span class="math" data-tex="T(v_{k})=w_{k}">T(v_{k})=w_{k}</span>.</li><li>这个线性映射<strong>唯一</strong>.</li></ul>
+<p>证明方法: 相减后利用线性无关的定义. 回看线性无关概念 (唯一性定理 II) 中, 用加粗字体标注的"唯一"二字. 可以说, 正是这两个字, 奠定了线性映射的基础.</p>
+<h3 id="38-线性映射的运算">3.8 线性映射的运算<a class="anchor" href="#38-线性映射的运算" aria-label="Link to section">#</a></h3>
+<h4 id="381-加法">3.8.1 加法<a class="anchor" href="#381-加法" aria-label="Link to section">#</a></h4>
+<div class="math-block" data-tex="(S+T)v=Sv+Tv" data-display="1">(S+T)v=Sv+Tv</div>
+<h4 id="382-数乘">3.8.2 数乘<a class="anchor" href="#382-数乘" aria-label="Link to section">#</a></h4>
+<div class="math-block" data-tex="S(\lambda v)=\lambda S(v)" data-display="1">S(\lambda v)=\lambda S(v)</div>
+<h4 id="383-乘法">3.8.3 乘法<a class="anchor" href="#383-乘法" aria-label="Link to section">#</a></h4>
+<div class="math-block" data-tex="(ST)v=S(Tv)" data-display="1">(ST)v=S(Tv)</div>
+<p>乘法的性质:</p>
+<ul><li>具有可结合性.</li><li>存在乘法单位元 <span class="math" data-tex="I">I</span>.</li><li>具有分配性</li></ul>
+<h3 id="39-核与像">3.9 核与像<a class="anchor" href="#39-核与像" aria-label="Link to section">#</a></h3>
+<h4 id="391-零空间">3.9.1 零空间<a class="anchor" href="#391-零空间" aria-label="Link to section">#</a></h4>
+<p><strong>零空间 (null space)</strong>, 又称为<strong>核空间 (kernal space)</strong> 的定义如下:</p>
+<div class="math-block" data-tex="\operatorname{Nul}T=\{v\in V | Tv=0 \}" data-display="1">\operatorname{Nul}T=\{v\in V | Tv=0 \}</div>
+<p>可以记作 <span class="math" data-tex="\operatorname{null}T">\operatorname{null}T</span> 或 <span class="math" data-tex="\operatorname{Nul}T">\operatorname{Nul}T</span> 或 <span class="math" data-tex="\operatorname{Ker}T">\operatorname{Ker}T</span>. <em>可以类比函数的"零点". 只不过这里的零点可以是一个高维子空间.</em></p>
+<h4 id="392-像空间">3.9.2 像空间<a class="anchor" href="#392-像空间" aria-label="Link to section">#</a></h4>
+<p><strong>像空间 (image space)</strong>, 又称为<strong>值域 (range)</strong> 的定义如下 (其中 <span class="math" data-tex="v\in V">v\in V</span>):</p>
+<div class="math-block" data-tex="\operatorname{Img}T=\{w\in W|Tv=w\}" data-display="1">\operatorname{Img}T=\{w\in W|Tv=w\}</div>
+<p>可以记作 <span class="math" data-tex="\operatorname{range}T">\operatorname{range}T</span> 或 <span class="math" data-tex="\operatorname{R}(T)">\operatorname{R}(T)</span>. 上述定义不一定严谨, 写成这种形式是为了类比零空间. <em>可以类比函数的值域.</em></p>
+<h4 id="393-一个数学图像">3.9.3 一个数学图像<a class="anchor" href="#393-一个数学图像" aria-label="Link to section">#</a></h4>
+<p>我们知道, 线性映射是从 <span class="math" data-tex="V">V</span> 到 <span class="math" data-tex="W">W</span> 的一个映射. 比如, 其可以分别为 <span class="math" data-tex="\mathbb{R}^n">\mathbb{R}^n</span> 和 <span class="math" data-tex="\mathbb{R}^m">\mathbb{R}^m</span> 的子空间.</p>
+<div class="math-block" data-tex="\mathbb{R}^n\supset V=
+\left \{
+\begin{align}
+&amp; \operatorname{Nul}T\ \ &amp;\stackrel{T}{\longrightarrow}&amp;\ \ 0\\
+&amp; \mathrm{others}\ \ &amp;\stackrel{T}{\longrightarrow}&amp;\ \ \operatorname{Img}V-0
+\end{align}
+\right.
+\left \}
+\begin{aligned}
+\\
+\\
+\end{aligned}
+\right.
+\mathrm{\operatorname{Img}V}
+\subset W
+\subset \mathbb{R}^n" data-display="1">\mathbb{R}^n\supset V=
+\left \{
+\begin{align}
+&amp; \operatorname{Nul}T\ \ &amp;\stackrel{T}{\longrightarrow}&amp;\ \ 0\\
+&amp; \mathrm{others}\ \ &amp;\stackrel{T}{\longrightarrow}&amp;\ \ \operatorname{Img}V-0
+\end{align}
+\right.
+\left \}
+\begin{aligned}
+\\
+\\
+\end{aligned}
+\right.
+\mathrm{\operatorname{Img}V}
+\subset W
+\subset \mathbb{R}^n</div>
+<p>此图对应着两个关系 (下面的斜体字体是经典类比):</p>
+<ul><li>线性映射把 <span class="math" data-tex="V">V</span> 投射到 <span class="math" data-tex="\operatorname{Img}V">\operatorname{Img}V</span>.</li></ul>
+<p><em>函数把定义域投射到值域.</em></p>
+<ul><li>线性映射把 <span class="math" data-tex="\operatorname{Nul}V">\operatorname{Nul}V</span> 投射到 <span class="math" data-tex="0">0</span>.</li></ul>
+<p><em>函数把零点投射到 <span class="math" data-tex="0">0</span>.</em></p>
+<ul><li>定义域包含于 <span class="math" data-tex="\mathbb{R}^n">\mathbb{R}^n</span>.</li></ul>
+<p><em>定义域属于 R.</em></p>
+<ul><li>值域包含于 <span class="math" data-tex="W">W</span>.</li></ul>
+<hr>
+<h2 id="4-矩阵">4 矩阵<a class="anchor" href="#4-矩阵" aria-label="Link to section">#</a></h2>
+<p>常见到类似这样的术语: <span class="math" data-tex="m\times n">m\times n</span> 的矩阵. 其中:</p>
+<ul><li><span class="math" data-tex="m">m</span> 是<strong>行 (row)</strong>, 如果要数第几行的话, 从左上角的元素开始, 沿竖直方向数.</li><li><span class="math" data-tex="n">n</span> 是<strong>列 (column, 简称 col)</strong>, 如果要数第几列的话, 从左上角的元素开始, 沿水平方向数.</li></ul>
+<h3 id="41-矩阵的多重视角">4.1 矩阵的多重视角<a class="anchor" href="#41-矩阵的多重视角" aria-label="Link to section">#</a></h3>
+<p>前面的叙述为这一小节铺垫, 后面的叙述展示这一小节的意义.</p>
+<ol><li><strong>矩阵</strong>: 矩阵是可以进行某些运算 (如加法 数乘 乘法) 的二维数组.</li><li><strong>方程</strong>: 矩阵代表了一组方程组.</li><li><strong>向量</strong>: 矩阵是一组行向量或者一组列向量.</li><li><strong>几何</strong>: 矩阵代表了一个线性映射.</li></ol>
+<p>线代之理, 尽在其中.</p>
+<h3 id="42-矩阵的加法和数乘">4.2 矩阵的加法和数乘<a class="anchor" href="#42-矩阵的加法和数乘" aria-label="Link to section">#</a></h3>
+<p>简单.</p>
+<p>不过细心的同学们可能已经发现, 既然矩阵有定义的加法和数乘, 那么某个特定维数 (如 <span class="math" data-tex="3\times 3">3\times 3</span>) 矩阵的总体, 自然地就可以被视为一个线性空间. 对于学习物理的同学们而言, 这个性质将在之后的张量学习中起到极大的作用, 然而我们现在不展开讲述.</p>
+<h3 id="43-矩阵的乘法">4.3 矩阵的乘法<a class="anchor" href="#43-矩阵的乘法" aria-label="Link to section">#</a></h3>
+<h4 id="431-乘法计算">4.3.1 乘法计算<a class="anchor" href="#431-乘法计算" aria-label="Link to section">#</a></h4>
+<p><span class="math" data-tex="m\times n">m\times n</span> 矩阵 和 <span class="math" data-tex="n\times q">n\times q</span> 矩阵相乘得到 <span class="math" data-tex="m\times q">m\times q</span> 矩阵, 由此我们可以如下记忆: <em>一个矩阵中第 i 行, 第 j 列的元素, 是第一个矩阵的第 i 行和第二个矩阵的第 j 列的向量点乘. 直观上看, 就是第一个矩阵横着画荧光笔, 第二个矩阵竖着画. 这两个线束上, 对应位置的元素乘积之和, 就是矩阵的 (i, j) 号元素.</em></p>
+<p><img src="/Notes/excalidraw-svg/矩阵乘法.svg" alt="矩阵乘法" loading="lazy"></p>
+<h4 id="432-线性映射视角">4.3.2 线性映射视角<a class="anchor" href="#432-线性映射视角" aria-label="Link to section">#</a></h4>
+<p><strong>矩阵和线性映射存在一一对应的关系.</strong> 因此矩阵乘法可以从线性映射的复合的角度考虑.</p>
+<h4 id="433-向量视角">4.3.3 向量视角<a class="anchor" href="#433-向量视角" aria-label="Link to section">#</a></h4>
+<p>可以将矩阵和向量的乘法理解为:</p>
+<ul><li><span class="math" data-tex="A\boldsymbol{x}">A\boldsymbol{x}</span>: 矩阵左乘列向量, 是 <span class="math" data-tex="m\times n">m\times n</span> 矩阵乘 <span class="math" data-tex="n\times 1">n\times 1</span> 矩阵, 得到 <span class="math" data-tex="m\times 1">m\times 1</span> 矩阵(即列向量). 即: 用 <span class="math" data-tex="\boldsymbol{x}">\boldsymbol{x}</span> 的元素为矩阵的列向量加权求和. 并得到一个维数相同的列向量.</li><li><span class="math" data-tex="\boldsymbol{x}A">\boldsymbol{x}A</span>: 矩阵右乘列向量, 是 <span class="math" data-tex="n\times 1">n\times 1</span> 矩阵乘 <span class="math" data-tex="m\times n">m\times n</span> 矩阵, 得到 <span class="math" data-tex="m\times 1">m\times 1</span> 矩阵(即列向量). 即: 用 <span class="math" data-tex="\boldsymbol{x}">\boldsymbol{x}</span> 的元素为矩阵的列向量加权求和. 并得到一个维数相同的列向量.</li></ul>
+<p>那么, 矩阵和矩阵的乘法 <span class="math" data-tex="AB">AB</span> 可以理解为:</p>
+<ul><li>矩阵之积的各列, 等于矩阵 <span class="math" data-tex="A">A</span> 左乘 <span class="math" data-tex="B">B</span> 的列向量们, 等于 <span class="math" data-tex="A">A</span> 的各列以 <span class="math" data-tex="B">B</span> 的对应列的元素为权作线性组合.</li><li>矩阵之积的各行, 等于矩阵 <span class="math" data-tex="B">B</span> 右乘 <span class="math" data-tex="A">A</span> 的行向量们, 等于 <span class="math" data-tex="B">B</span> 的各行以 <span class="math" data-tex="A">A</span> 的对应行的元素为权作线性组合.</li></ul>
+<h4 id="434-基变换的视角">4.3.4 "基"变换的视角<a class="anchor" href="#434-基变换的视角" aria-label="Link to section">#</a></h4>
+<p>"向量视角"中有"加权求和"这样的名词. 很容易联想到, 这实际上对应了某些类型的"基变换". 不过注意, 基这个概念只有在各个列向量线性无关的情况下才会有, 而矩阵乘法是全情况通用的.</p>
+<p>我们假定矩阵 <span class="math" data-tex="B">B</span> 的各列分别是 <span class="math" data-tex="\beta_{1}, \beta_{2}\dots ,\beta_{n}">\beta_{1}, \beta_{2}\dots ,\beta_{n}</span>. 一个向量 <span class="math" data-tex="\boldsymbol{x}">\boldsymbol{x}</span> 可以看作其本身在 <span class="math" data-tex="I">I</span> 的各列, 也即标准基 <span class="math" data-tex="e_{1}=(1,0\dots,0)">e_{1}=(1,0\dots,0)</span>, <span class="math" data-tex="e_{2}=(0,1\dots 0)">e_{2}=(0,1\dots 0)</span>..., <span class="math" data-tex="e_{n}=(0,0\dots 1)">e_{n}=(0,0\dots 1)</span> 下的坐标. 同样的, <span class="math" data-tex="B\boldsymbol{x}">B\boldsymbol{x}</span> 在基 <span class="math" data-tex="\mathfrak{B}">\mathfrak{B}</span> 下的坐标便是 <span class="math" data-tex="\boldsymbol{x}">\boldsymbol{x}</span>, <span class="math" data-tex="B">B</span> 在基 <span class="math" data-tex="\mathfrak{B}">\mathfrak{B}</span> 的视角下就是 <span class="math" data-tex="I">I</span>.</p>
+<h3 id="44-矩阵乘法的性质">4.4 矩阵乘法的性质<a class="anchor" href="#44-矩阵乘法的性质" aria-label="Link to section">#</a></h3>
+<h4 id="441-运算性质">4.4.1 运算性质<a class="anchor" href="#441-运算性质" aria-label="Link to section">#</a></h4>
+<ol><li>乘法结合律 .</li><li>乘法单位元.</li><li>左右分配律.</li><li>数乘结合律.</li></ol>
+<h4 id="442-交换性">4.4.2 交换性<a class="anchor" href="#442-交换性" aria-label="Link to section">#</a></h4>
+<p>注意, 矩阵乘法一般不满足可交换性 ! 满足交换性的矩阵称为<strong>可交换矩阵</strong>.</p>
+<h3 id="45-初等变换阵">4.5 初等变换阵<a class="anchor" href="#45-初等变换阵" aria-label="Link to section">#</a></h3>
+<p><strong>初等行变换对应着初等矩阵.</strong> 每种初等变换都唯一对应着一个矩阵. 如何判断一个矩阵的作用是什么呢? 根据下面口诀: <strong>行左乘, 列右乘</strong>. 确定是行变换还是列变换了之后, 假设你的操作对象是单位矩阵, 以此判断是什么操作.</p>
+<ol><li><strong>swap 阵</strong>. 例如:</li></ol>
+<div class="math-block" data-tex="E_\text{swap} = 
+\begin{bmatrix}
+0 &amp; 1 &amp; 0 \\
+1 &amp; 0 &amp; 0 \\
+0 &amp; 0 &amp; 1
+\end{bmatrix}" data-display="1">E_\text{swap} = 
+\begin{bmatrix}
+0 &amp; 1 &amp; 0 \\
+1 &amp; 0 &amp; 0 \\
+0 &amp; 0 &amp; 1
+\end{bmatrix}</div>
+<ol start="2"><li><strong>mult 阵</strong>. 例如:</li></ol>
+<div class="math-block" data-tex="E_\text{mult} = 
+\begin{bmatrix}
+1 &amp; 0 &amp; 0 \\
+0 &amp; 3 &amp; 0 \\
+0 &amp; 0 &amp; 1
+\end{bmatrix}" data-display="1">E_\text{mult} = 
+\begin{bmatrix}
+1 &amp; 0 &amp; 0 \\
+0 &amp; 3 &amp; 0 \\
+0 &amp; 0 &amp; 1
+\end{bmatrix}</div>
+<ol start="3"><li><strong>plus 阵</strong>. 例如:</li></ol>
+<div class="math-block" data-tex="E_\text{plus} = 
+\begin{bmatrix}
+1 &amp; 5 &amp; 0 \\
+0 &amp; 1 &amp; 0 \\
+0 &amp; 0 &amp; 1
+\end{bmatrix}" data-display="1">E_\text{plus} = 
+\begin{bmatrix}
+1 &amp; 5 &amp; 0 \\
+0 &amp; 1 &amp; 0 \\
+0 &amp; 0 &amp; 1
+\end{bmatrix}</div>
+<h3 id="46-矩阵多项式">4.6 矩阵多项式<a class="anchor" href="#46-矩阵多项式" aria-label="Link to section">#</a></h3>
+<div class="math-block" data-tex="f(A)=c_0I+c_1A+\cdots+c_kA^k" data-display="1">f(A)=c_0I+c_1A+\cdots+c_kA^k</div>
+<p>若有多项, 在可交换前提下, 可以写出类似二项展开的式子.</p>
+<hr></div>
+        <div class="pager">
+          <a class="pg" href="/Notes/n/atomic-physics/">
+              <small>← 上一篇</small>
+              <b>理论控也能记住的量子物理公式</b>
+            </a>
+          <a class="pg next" href="/Notes/n/linear-algebra-2/">
+              <small>下一篇 →</small>
+              <b>理论控也能看懂的线代笔记（下）</b>
+            </a>
+        </div>
+      </article>
+    </div>
+  </div>
+
+        </div>
+      </main>
+      <aside class="side side-r" aria-label="笔记详情">
+        <div class="pane-tabs">
+          <button id="tocTab">大纲</button>
+          <button id="inTab">入链</button>
+          <button id="outTab">出链</button>
+          <button id="closeOutline" class="rib" type="button" title="收起右侧栏" aria-label="收起右侧栏">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 6 12 12M6 18 18 6"></path>
+            </svg>
+          </button>
+        </div>
+        <div class="side-body scroll" id="rightBody"></div>
+        <div class="side-body scroll" id="relations" hidden></div>
+      </aside>
+    </div>
+    <div class="scrim-side" id="sideScrim"></div>
+
+    <!-- Theme picker -->
+<div class="scrim" id="themeScrim" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div class="theme-pop">
+    <div class="theme-pop-head">
+      <span id="settingsTitle"></span> 
+      <button id="closeSettings" aria-label="关闭外观设置">
+        ×
+      </button>
+    </div>
+    <div id="typeSettings">
+      <div class="settings-row">
+        正文字号<div id="sizeOptions"></div>
+      </div>
+      <div class="settings-row">
+        正文字间距<div id="spacingOptions" role="group" aria-label="正文字间距"></div>
+      </div>
+      <div class="settings-row">
+        正文行距<div id="leadingOptions" role="group" aria-label="正文行距"></div>
+      </div>
+      <div class="settings-row">
+        阅读宽度<div id="widthOptions" role="group" aria-label="阅读宽度"></div>
+      </div>
+    </div>
+    <div id="toneSettings">
+      <div class="mode-options" role="group" aria-label="明暗模式">
+        <button data-mode="light">日间</button>
+        <button data-mode="dark">夜间</button>
+        <button data-mode="system" title="跟随浏览器的明暗偏好">
+          跟随系统
+        </button>
+      </div>
+      <h3 id="toneLabel">颜色主题</h3>
+      <div class="theme-grid" role="group" aria-labelledby="toneLabel"></div>
+    </div>
+  </div>
+</div>
+<div class="peek" id="peek" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

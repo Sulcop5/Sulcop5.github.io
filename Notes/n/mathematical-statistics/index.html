@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-palette="topaz" data-tone="jade">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-BFw4HC/K3dAAvi2wAjasWU86bFukHYEH1hAUo9OH6oI='">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+    <title>Q 酱的概统笔记（数理统计） · 因果交流电灯</title>
+    <meta name="description" content="怎样从样本推断总体？从抽样分布讲到点估计与区间估计，再比较参数检验和非参数检验。">
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-6ZPNG4BVK1"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-6ZPNG4BVK1");
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/logo.svg?v=6">
+
+    <script type="module" src="/_astro/NotesLayout.astro_astro_type_script_index_0_lang.BU96-iER.js"></script>
+  <link rel="stylesheet" href="/_astro/NotesLayout.CetMRR11.css"></head>
+  <body class="reading" data-left="off" data-right="off" data-width="normal" data-active="mathematical-statistics" data-notes="[{&quot;slug&quot;:&quot;atomic-physics&quot;,&quot;title&quot;:&quot;理论控也能记住的量子物理公式&quot;,&quot;folder&quot;:&quot;原子物理&quot;,&quot;order&quot;:9,&quot;tags&quot;:[&quot;原子物理&quot;,&quot;公式集&quot;],&quot;created&quot;:&quot;2026-03-23&quot;,&quot;updated&quot;:&quot;2026-12-25&quot;,&quot;pdf&quot;:&quot;/Notes/files/理论控也能记住的原子物理公式.pdf&quot;,&quot;summary&quot;:&quot;从 Rutherford 散射、黑体辐射和 Bohr 模型讲起，整理原子能级、外磁场效应、X 射线与分子光谱公式。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:1108,&quot;chars&quot;:10261,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;linear-algebra-1&quot;,&quot;title&quot;:&quot;理论控也能看懂的线代笔记（上）&quot;,&quot;folder&quot;:&quot;线性代数&quot;,&quot;order&quot;:6,&quot;tags&quot;:[&quot;线性代数&quot;,&quot;课程笔记&quot;],&quot;created&quot;:&quot;2025-06-19&quot;,&quot;updated&quot;:&quot;2026-10-15&quot;,&quot;pdf&quot;:&quot;/Notes/files/理论控也能看懂的线代笔记 Ver 1.2.pdf&quot;,&quot;summary&quot;:&quot;从解线性方程组出发，依次引入向量组和线性空间，再回过头看矩阵怎样描述线性变换。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:1527,&quot;chars&quot;:12021,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;linear-algebra-2&quot;,&quot;title&quot;:&quot;理论控也能看懂的线代笔记（下）&quot;,&quot;folder&quot;:&quot;线性代数&quot;,&quot;order&quot;:7,&quot;tags&quot;:[&quot;线性代数&quot;,&quot;课程笔记&quot;],&quot;created&quot;:&quot;2025-06-19&quot;,&quot;updated&quot;:&quot;2026-10-15&quot;,&quot;pdf&quot;:&quot;/Notes/files/理论控也能看懂的线代笔记 Ver 1.2.pdf&quot;,&quot;summary&quot;:&quot;从迹、行列式与秩入手，讨论矩阵相似和 Jordan 标准形，再用内积空间理解实对称矩阵与二次型。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:3709,&quot;chars&quot;:32563,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;probability-distributions&quot;,&quot;title&quot;:&quot;概率论分布速查表&quot;,&quot;folder&quot;:&quot;概率统计&quot;,&quot;order&quot;:5,&quot;tags&quot;:[&quot;概率统计&quot;,&quot;速查表&quot;],&quot;created&quot;:&quot;2026-01-09&quot;,&quot;updated&quot;:&quot;2026-07-26&quot;,&quot;pdf&quot;:&quot;/Notes/files/概率论分布速查表.png&quot;,&quot;summary&quot;:&quot;对照常见离散分布和连续分布的参数、概率公式、期望与方差，附正态分布的线性变换性质。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:55,&quot;chars&quot;:397,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;probability-theory&quot;,&quot;title&quot;:&quot;Q 酱的概统笔记（概率论）&quot;,&quot;folder&quot;:&quot;概率统计&quot;,&quot;order&quot;:1,&quot;tags&quot;:[&quot;概率统计&quot;,&quot;课程笔记&quot;],&quot;created&quot;:&quot;2026-01-06&quot;,&quot;updated&quot;:&quot;2026-07-21&quot;,&quot;pdf&quot;:&quot;/Notes/files/Q 酱的概统笔记 v2.3.pdf&quot;,&quot;summary&quot;:&quot;从古典概率和条件概率出发，介绍随机变量、常见分布与数字特征，最后讨论大数定律和中心极限定理。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:2641,&quot;chars&quot;:17371,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;mathematical-statistics&quot;,&quot;title&quot;:&quot;Q 酱的概统笔记（数理统计）&quot;,&quot;folder&quot;:&quot;概率统计&quot;,&quot;order&quot;:2,&quot;tags&quot;:[&quot;概率统计&quot;,&quot;课程笔记&quot;],&quot;created&quot;:&quot;2026-01-06&quot;,&quot;updated&quot;:&quot;2026-07-21&quot;,&quot;pdf&quot;:&quot;/Notes/files/Q 酱的概统笔记 v2.3.pdf&quot;,&quot;summary&quot;:&quot;怎样从样本推断总体？从抽样分布讲到点估计与区间估计，再比较参数检验和非参数检验。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:2814,&quot;chars&quot;:19210,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;optics-formulas&quot;,&quot;title&quot;:&quot;理论控也能记住的光学公式&quot;,&quot;folder&quot;:&quot;光学&quot;,&quot;order&quot;:8,&quot;tags&quot;:[&quot;光学&quot;,&quot;公式集&quot;],&quot;created&quot;:&quot;2025-11-22&quot;,&quot;updated&quot;:&quot;2026-07-21&quot;,&quot;pdf&quot;:&quot;/Notes/files/理论控也能记住的光学公式 v1.3.pdf&quot;,&quot;summary&quot;:&quot;从光线成像到干涉、衍射和偏振，按几何光学与波动光学的脉络整理常用公式。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:1198,&quot;chars&quot;:11889,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;lagrangian-mechanics&quot;,&quot;title&quot;:&quot;拝啓、送るよリリィ&quot;,&quot;folder&quot;:&quot;理论力学&quot;,&quot;order&quot;:4,&quot;tags&quot;:[&quot;理论力学&quot;,&quot;课程笔记&quot;],&quot;created&quot;:&quot;2025-09-22&quot;,&quot;updated&quot;:&quot;2026-07-15&quot;,&quot;pdf&quot;:&quot;&quot;,&quot;summary&quot;:&quot;一份从变分法讲起的经典力学笔记。沿着最小作用量原理，讨论位形空间、对称性与守恒律。&quot;,&quot;unfinished&quot;:&quot;9 General Relativity&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:1553,&quot;chars&quot;:20243,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;thermodynamics-formulas&quot;,&quot;title&quot;:&quot;理论控也能记住的热学公式&quot;,&quot;folder&quot;:&quot;热学&quot;,&quot;order&quot;:10,&quot;tags&quot;:[&quot;热学&quot;,&quot;公式集&quot;],&quot;created&quot;:&quot;2025-06-14&quot;,&quot;updated&quot;:&quot;2026-03-17&quot;,&quot;pdf&quot;:&quot;/Notes/files/理论控也能记住的热学公式 v1.0.pdf&quot;,&quot;summary&quot;:&quot;用热力学第一、第二定律描述宏观过程，再从分子速率分布出发，整理气体输运和相变的常用公式。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:485,&quot;chars&quot;:5119,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;laplace-transform&quot;,&quot;title&quot;:&quot;拉普拉斯变换速查表&quot;,&quot;folder&quot;:&quot;复变函数&quot;,&quot;order&quot;:3,&quot;tags&quot;:[&quot;复变函数&quot;,&quot;速查表&quot;],&quot;created&quot;:&quot;2025-12-24&quot;,&quot;updated&quot;:&quot;2025-12-31&quot;,&quot;pdf&quot;:&quot;/Notes/files/拉普拉斯.png&quot;,&quot;summary&quot;:&quot;按求导、积分和乘除运算整理变换规则，附常用函数与拉普拉斯变换的对照表。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:3,&quot;chars&quot;:24,&quot;mentions&quot;:[],&quot;snippets&quot;:{}}]">
+    <div class="app">
+      <nav class="ribbon scroll" aria-label="笔记工具">
+  <div class="ribbon-head">
+    <button type="button" class="mark" title="打开笔记目录" aria-label="打开笔记目录" aria-controls="fileTree">
+      <img src="/Notes/avatar.jpg" alt="" class="mark-img">
+    </button>
+    <button id="closeTree" type="button" aria-controls="fileTree" title="收起左侧栏" aria-label="收起左侧栏" inert>
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 12H4m7-7-7 7 7 7"></path>
+      </svg>
+    </button>
+  </div>
+  <button id="btnLeft" aria-controls="fileTree" class="rib" type="button" title="笔记目录" aria-label="笔记目录">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"></path>
+    </svg>
+  </button>
+  <button id="btnSearch" aria-controls="fileTree" class="rib" type="button" title="搜索笔记" aria-label="搜索笔记">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6"></path>
+    </svg>
+  </button>
+  <button id="btnOutline" class="rib" type="button" title="文章大纲" aria-label="文章大纲">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M8 6h13M8 12h13M8 18h13M3 6h.2M3 12h.2M3 18h.2"></path>
+    </svg>
+  </button>
+  <button id="btnLinks" class="rib" type="button" title="入链与出链" aria-label="入链与出链">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07L12 5M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07L12 19"></path>
+    </svg>
+  </button>
+  <button id="btnFriends" class="rib" type="button" title="友链" aria-label="友链">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M14 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM3 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1M17 5a3.5 3.5 0 0 1 0 7M20 15q2 1 2 5"></path>
+    </svg>
+  </button>
+  <div class="rib-sp"></div>
+  <button id="btnType" class="rib" type="button" title="正文字号与阅读宽度" aria-label="正文字号与阅读宽度" aria-haspopup="dialog">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M2 19 7.5 5 13 19M4 14h7M16 11q5-2 5 2v6m0-5c-8-1-6 8 0 4"></path>
+    </svg>
+  </button>
+  <button id="btnAppear" class="rib" type="button" title="切换主题" aria-label="切换主题" aria-haspopup="dialog">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 2a10 10 0 1 0 0 20c2 0 2.6-1.5 1.7-3-1.6-2.7.2-4 2.3-4h2a4 4 0 0 0 4-4c0-5-5-9-10-9Z"></path>
+      <path stroke-width="3" d="M6.5 12h.01M9 7.5h.01M14 6.5h.01M18 10h.01"></path>
+    </svg>
+  </button>
+  <a class="rib home-link" href="/" title="返回个人主页" aria-label="返回个人主页">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 10 12 3l9 7v10H15v-7H9v7H3Z"></path>
+    </svg>
+  </a>
+</nav>
+<aside class="side side-l" id="fileTree" aria-label="笔记导航">
+  <div id="navigator">
+    <div class="scroll" id="folders"></div>
+    <div class="list-head">
+      <strong id="folderName"></strong>
+      <select id="kind" aria-label="资料类型">
+        <option value="">全部类型</option>
+      </select>
+    </div>
+    <div class="scroll" id="files"></div>
+  </div>
+  <div id="searchPane" inert>
+    <input type="search" id="palInput" autocomplete="off" placeholder="搜索笔记、章节或正文" aria-label="搜索笔记、章节或正文">
+    <div id="resultCount" role="status"></div>
+    <div id="results" class="scroll"></div>
+  </div>
+</aside>
+      <main class="main">
+        <div id="view" class="view scroll">
+          
+  <div class="pad">
+    <div class="wrap">
+      <article class="rise">
+        <header class="note-head">
+          <div class="note-kicker">
+            <a href="/Notes/">全部笔记</a>　/　概率统计
+          </div>
+          <h1 class="note-title">Q 酱的概统笔记（数理统计）</h1>
+          
+          
+          <div class="note-meta">
+            <span title="按原稿创建日期估算">发布于 2026.01.06</span>
+            <span class="sep"></span>
+            <span>更新于 2026.07.21</span>
+            <span class="sep"></span>
+            <span>19,210 字符</span>
+            <a class="note-category" href="/Notes/#/tag/%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0">
+              课程笔记
+            </a>
+          </div>
+        </header>
+        
+            <div class="pdf-panel">
+              <div class="pdf-ico">PDF</div>
+              <div class="pdf-txt">
+                <b>Q 酱的概统笔记 v2.3.pdf</b>
+              </div>
+              <button class="btn btn-ghost" id="pdfToggle" type="button">
+                预览
+              </button>
+              <a class="btn btn-primary" href="/Notes/files/Q 酱的概统笔记 v2.3.pdf" download data-pdf-download>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"></path>
+                </svg>
+                下载
+              </a>
+            </div>
+            <div class="pdf-frame" id="pdfFrame" hidden></div>
+          
+        <div class="md" id="mdBody" data-headings="[{&quot;id&quot;:&quot;数理统计&quot;,&quot;level&quot;:1,&quot;text&quot;:&quot;数理统计&quot;},{&quot;id&quot;:&quot;1-基本概念&quot;,&quot;level&quot;:2,&quot;text&quot;:&quot;1 基本概念&quot;},{&quot;id&quot;:&quot;11-样本&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;1.1 样本&quot;},{&quot;id&quot;:&quot;12-常见统计量&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;1.2 常见统计量&quot;},{&quot;id&quot;:&quot;2-常见分布&quot;,&quot;level&quot;:2,&quot;text&quot;:&quot;2 常见分布&quot;},{&quot;id&quot;:&quot;21-chi2-分布&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;2.1 $\\chi^2$ 分布&quot;},{&quot;id&quot;:&quot;211-定义&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;2.1.1 定义&quot;},{&quot;id&quot;:&quot;212-chi2-分布的性质&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;2.1.2 $\\chi^2$ 分布的性质&quot;},{&quot;id&quot;:&quot;22-t-分布&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;2.2 $t$ 分布&quot;},{&quot;id&quot;:&quot;221-性质&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;2.2.1 性质&quot;},{&quot;id&quot;:&quot;222-t-分布的性质&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;2.2.2 $t$ 分布的性质&quot;},{&quot;id&quot;:&quot;23-f-分布&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;2.3 $F$ 分布&quot;},{&quot;id&quot;:&quot;231-定义&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;2.3.1 定义&quot;},{&quot;id&quot;:&quot;232-f-分布的性质&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;2.3.2 $F$ 分布的性质&quot;},{&quot;id&quot;:&quot;3-样本分布&quot;,&quot;level&quot;:2,&quot;text&quot;:&quot;3 样本分布&quot;},{&quot;id&quot;:&quot;31-正态分布&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;3.1 正态分布&quot;},{&quot;id&quot;:&quot;311-基本性质&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;3.1.1 基本性质&quot;},{&quot;id&quot;:&quot;312-推论&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;3.1.2 推论&quot;},{&quot;id&quot;:&quot;32-指数分布&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;3.2 指数分布&quot;},{&quot;id&quot;:&quot;4-参数点估计&quot;,&quot;level&quot;:2,&quot;text&quot;:&quot;4 参数点估计&quot;},{&quot;id&quot;:&quot;41-参数点估计-point-estimation&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;4.1 参数点估计 (Point Estimation)&quot;},{&quot;id&quot;:&quot;42-估计量的评价标准&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;4.2 估计量的评价标准&quot;},{&quot;id&quot;:&quot;43-矩估计法-method-of-moments-mom&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;4.3 矩估计法 (Method of Moments, MoM)&quot;},{&quot;id&quot;:&quot;431-原点矩-raw-moment&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;4.3.1 原点矩 (Raw Moment)&quot;},{&quot;id&quot;:&quot;432-中心矩-central-moment&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;4.3.2 中心矩 (Central Moment)&quot;},{&quot;id&quot;:&quot;433-核心思想&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;4.3.3 核心思想&quot;},{&quot;id&quot;:&quot;434-矩估计的局限&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;4.3.4 矩估计的局限&quot;},{&quot;id&quot;:&quot;44-最大似然估计-maximum-likelihood-estimation-mle&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;4.4 最大似然估计 (Maximum Likelihood Estimation, MLE)&quot;},{&quot;id&quot;:&quot;441-似然函数&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;4.4.1 似然函数&quot;},{&quot;id&quot;:&quot;442-最大似然估计&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;4.4.2 最大似然估计&quot;},{&quot;id&quot;:&quot;443-求解&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;4.4.3 求解&quot;},{&quot;id&quot;:&quot;444-渐近性质&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;4.4.4 渐近性质&quot;},{&quot;id&quot;:&quot;45-cramérrao-不等式&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;4.5 Cramér–Rao 不等式&quot;},{&quot;id&quot;:&quot;451-crlb&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;4.5.1 CRLB&quot;},{&quot;id&quot;:&quot;452-有效性&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;4.5.2 有效性&quot;},{&quot;id&quot;:&quot;5-估计的评价&quot;,&quot;level&quot;:2,&quot;text&quot;:&quot;5 估计的评价&quot;},{&quot;id&quot;:&quot;51-偏差&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;5.1 偏差&quot;},{&quot;id&quot;:&quot;52-最小方差无偏估计-mvue&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;5.2 最小方差无偏估计 (MVUE)&quot;},{&quot;id&quot;:&quot;521-误差&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;5.2.1 误差&quot;},{&quot;id&quot;:&quot;522-最有效估计&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;5.2.2 最有效估计&quot;},{&quot;id&quot;:&quot;53-相合性&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;5.3 相合性&quot;},{&quot;id&quot;:&quot;54-渐近正态性&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;5.4 渐近正态性&quot;},{&quot;id&quot;:&quot;6-区间估计&quot;,&quot;level&quot;:2,&quot;text&quot;:&quot;6 区间估计&quot;},{&quot;id&quot;:&quot;61-置信区间&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;6.1 置信区间&quot;},{&quot;id&quot;:&quot;62-枢轴变量法&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;6.2 枢轴变量法&quot;},{&quot;id&quot;:&quot;63-枢轴变量法的应用&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;6.3 枢轴变量法的应用&quot;},{&quot;id&quot;:&quot;631-正态总体均值-mu-的置信区间&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;6.3.1 正态总体均值 $\\mu$ 的置信区间&quot;},{&quot;id&quot;:&quot;632-正态总体方差-sigma2-的置信区间&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;6.3.2 正态总体方差 $\\sigma^2$ 的置信区间&quot;},{&quot;id&quot;:&quot;633-均值差的置信区间&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;6.3.3 均值差的置信区间&quot;},{&quot;id&quot;:&quot;634-方差比的置信区间&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;6.3.4 方差比的置信区间&quot;},{&quot;id&quot;:&quot;635-比例-p-的区间估计&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;6.3.5 比例 $p$ 的区间估计&quot;},{&quot;id&quot;:&quot;64-自助法&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;6.4 自助法&quot;},{&quot;id&quot;:&quot;641-基本自助置信区间&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;6.4.1 基本自助置信区间&quot;},{&quot;id&quot;:&quot;642-自助-t-置信区间&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;6.4.2 自助 t 置信区间&quot;},{&quot;id&quot;:&quot;65-置信限&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;6.5 置信限&quot;},{&quot;id&quot;:&quot;7-假设检验&quot;,&quot;level&quot;:2,&quot;text&quot;:&quot;7 假设检验&quot;},{&quot;id&quot;:&quot;71-假设&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;7.1 假设&quot;},{&quot;id&quot;:&quot;711-基本概念&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;7.1.1 基本概念&quot;},{&quot;id&quot;:&quot;712-设立假设的原则&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;7.1.2 设立假设的原则&quot;},{&quot;id&quot;:&quot;72-两类错误&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;7.2 两类错误&quot;},{&quot;id&quot;:&quot;0721-第一类错误&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;07.2.1 第一类错误&quot;},{&quot;id&quot;:&quot;722-第二类错误&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;7.2.2 第二类错误&quot;},{&quot;id&quot;:&quot;73-显著性检验&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;7.3 显著性检验&quot;},{&quot;id&quot;:&quot;74-单个正态总体均值的检验&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;7.4 单个正态总体均值的检验&quot;},{&quot;id&quot;:&quot;741-当-sigma2-已知&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;7.4.1 当 $\\sigma^2$ 已知&quot;},{&quot;id&quot;:&quot;742-当-sigma2-未知&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;7.4.2 当 $\\sigma^2$ 未知&quot;},{&quot;id&quot;:&quot;75-成组比较两个正态总体均值差&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;7.5 成组比较两个正态总体均值差&quot;},{&quot;id&quot;:&quot;751-当-sigma2-已知&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;7.5.1 当 $\\sigma^2$ 已知&quot;},{&quot;id&quot;:&quot;752-当-sigma2-未知&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;7.5.2 当 $\\sigma^2$ 未知&quot;},{&quot;id&quot;:&quot;76-成对比较两个正态总体均值差&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;7.6 成对比较两个正态总体均值差&quot;},{&quot;id&quot;:&quot;77-正态总体方差的检验&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;7.7 正态总体方差的检验&quot;},{&quot;id&quot;:&quot;78-两个正态分布总体方差比的检验&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;7.8 两个正态分布总体方差比的检验&quot;},{&quot;id&quot;:&quot;79-比例-p-的检验&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;7.9 比例 $p$ 的检验&quot;},{&quot;id&quot;:&quot;710-似然比的检验&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;7.10 似然比的检验&quot;},{&quot;id&quot;:&quot;711-似然比的极限分布&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;7.11 似然比的极限分布&quot;},{&quot;id&quot;:&quot;712-p-值&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;7.12 p 值&quot;},{&quot;id&quot;:&quot;8-非参数假设检验&quot;,&quot;level&quot;:2,&quot;text&quot;:&quot;8 非参数假设检验&quot;},{&quot;id&quot;:&quot;81-基础概念&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;8.1 基础概念&quot;},{&quot;id&quot;:&quot;811-自由度&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;8.1.1 自由度&quot;},{&quot;id&quot;:&quot;812-卡方统计量&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;8.1.2 卡方统计量&quot;},{&quot;id&quot;:&quot;82-理论分布完全已知-且-有限个取值&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;8.2 理论分布完全已知 且 有限个取值&quot;},{&quot;id&quot;:&quot;83-理论分布有类型已知-但-含有有限个未知参数&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;8.3 理论分布有类型已知 但 含有有限个未知参数&quot;},{&quot;id&quot;:&quot;84-列联表的卡方独立性检验&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;8.4 列联表的卡方独立性检验&quot;},{&quot;id&quot;:&quot;841-pearson-卡方统计量&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;8.4.1 Pearson 卡方统计量&quot;},{&quot;id&quot;:&quot;842-自由度&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;8.4.2 自由度&quot;},{&quot;id&quot;:&quot;843-检验&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;8.4.3 检验&quot;}]"><h1 id="数理统计">数理统计<a class="anchor" href="#数理统计" aria-label="Link to section">#</a></h1>
+<h2 id="1-基本概念">1 基本概念<a class="anchor" href="#1-基本概念" aria-label="Link to section">#</a></h2>
+<h3 id="11-样本">1.1 样本<a class="anchor" href="#11-样本" aria-label="Link to section">#</a></h3>
+<p>总体中按一定方式抽取的 <span class="math" data-tex="n">n</span> 个个体被称为是样本量为 <span class="math" data-tex="n">n</span> 的一个样本, 记为 <span class="math" data-tex="X = (X_1, X_2, \ldots, X_n)">X = (X_1, X_2, \ldots, X_n)</span>.</p>
+<p>放回抽样得到的样本是简单随机样本, 简单随机样本中 <span class="math" data-tex="X_1, X_2, \ldots, X_n">X_1, X_2, \ldots, X_n</span> 满足 i.i.d., 简单样本的联合分布函数为 <span class="math" data-tex="\prod_{i=1}^{n} F(x_i)">\prod_{i=1}^{n} F(x_i)</span>, 联合概率密度函数 (若存在) 为 <span class="math" data-tex="\prod_{i=1}^{n} f(x_i)">\prod_{i=1}^{n} f(x_i)</span>.</p>
+<h3 id="12-常见统计量">1.2 常见统计量<a class="anchor" href="#12-常见统计量" aria-label="Link to section">#</a></h3>
+<p>完全由样本 <span class="math" data-tex="X">X</span> 决定 (不含有参数) 的量被称为统计量, 常见统计量有:</p>
+<ul><li>样本均值: <span class="math" data-tex="\bar{X} = \dfrac{1}{n} \sum_{i=1}^{n} X_i">\bar{X} = \dfrac{1}{n} \sum_{i=1}^{n} X_i</span>;</li><li>样本方差: <span class="math" data-tex="S^2 = \dfrac{1}{n - 1} \sum_{i=1}^{n} (X_i - \bar{X})^2">S^2 = \dfrac{1}{n - 1} \sum_{i=1}^{n} (X_i - \bar{X})^2</span>, 其中 <span class="math" data-tex="S = \sqrt{S^2}">S = \sqrt{S^2}</span> 被称为样本标准差;</li><li>样本 <span class="math" data-tex="k">k</span> 阶原点矩: <span class="math" data-tex="a_k = \dfrac{1}{n} \sum_{i=1}^{n} X_i^k">a_k = \dfrac{1}{n} \sum_{i=1}^{n} X_i^k</span>;</li><li>样本 <span class="math" data-tex="k">k</span> 阶中心矩: <span class="math" data-tex="m_k = \dfrac{1}{n} \sum_{i=1}^{n} (X_i - \bar{X})^k">m_k = \dfrac{1}{n} \sum_{i=1}^{n} (X_i - \bar{X})^k</span>;</li><li>样本偏度系数 (Skewness): <span class="math" data-tex="S\equiv\hat{\beta}_1 = \dfrac{m_3}{m_2^{3/2}}">S\equiv\hat{\beta}_1 = \dfrac{m_3}{m_2^{3/2}}</span>;</li><li>样本超额 (Excess) 峰度系数: <span class="math" data-tex="K_{e}=K-3">K_{e}=K-3</span>, 用于使得正态分布的峰度系数为 <span class="math" data-tex="0">0</span>.</li><li>样本峰度系数 (Skewness): <span class="math" data-tex="K\equiv\hat{\beta}_2 = \dfrac{m_4}{m_2^2}">K\equiv\hat{\beta}_2 = \dfrac{m_4}{m_2^2}</span>;</li><li>样本相关系数:</li></ul>
+<div class="math-block" data-tex="\rho_n = \dfrac{\sum_{i=1}^{n} (X_i - \bar{X})(Y_i - \bar{Y})}{\sqrt{\left( \sum_{i=1}^{n} (X_i - \bar{X})^2 \right) \left( \sum_{i=1}^{n} (Y_i - \bar{Y})^2 \right)}}" data-display="1">\rho_n = \dfrac{\sum_{i=1}^{n} (X_i - \bar{X})(Y_i - \bar{Y})}{\sqrt{\left( \sum_{i=1}^{n} (X_i - \bar{X})^2 \right) \left( \sum_{i=1}^{n} (Y_i - \bar{Y})^2 \right)}}</div>
+<ul><li>次序统计量: 把样本 <span class="math" data-tex="X">X</span> 从小到大排列为</li></ul>
+<div class="math-block" data-tex="X_{(1)} \leqslant X_{(2)} \leqslant \cdots \leqslant X_{(n)}" data-display="1">X_{(1)} \leqslant X_{(2)} \leqslant \cdots \leqslant X_{(n)}</div>
+<ul><li>样本中位数:</li></ul>
+<div class="math-block" data-tex="m_n =
+\begin{cases}
+X_{(\frac{n+1}{2})}, &amp; \text{when } n \text{ is odd}; \\
+\dfrac{1}{2}(X_{(\frac{n}{2})} + X_{(\frac{n}{2}+1)}), &amp; \text{when } n \text{ is even}.
+\end{cases}" data-display="1">m_n =
+\begin{cases}
+X_{(\frac{n+1}{2})}, &amp; \text{when } n \text{ is odd}; \\
+\dfrac{1}{2}(X_{(\frac{n}{2})} + X_{(\frac{n}{2}+1)}), &amp; \text{when } n \text{ is even}.
+\end{cases}</div>
+<ul><li>经验分布函数 <span class="math" data-tex="F_n(x) = \dfrac{N(x)}{n}">F_n(x) = \dfrac{N(x)}{n}</span>, 其中 <span class="math" data-tex="N(x)">N(x)</span> 是 <span class="math" data-tex="X">X</span> 中的样本数据小于等于 <span class="math" data-tex="x">x</span> 的个数.</li></ul>
+<hr>
+<h2 id="2-常见分布">2 常见分布<a class="anchor" href="#2-常见分布" aria-label="Link to section">#</a></h2>
+<h3 id="21-chi2-分布">2.1 <span class="math" data-tex="\chi^2">\chi^2</span> 分布<a class="anchor" href="#21-chi2-分布" aria-label="Link to section">#</a></h3>
+<h4 id="211-定义">2.1.1 定义<a class="anchor" href="#211-定义" aria-label="Link to section">#</a></h4>
+<p><span class="math" data-tex="X">X</span> 是来自标准正态分布总体的一个简单随机样本, 称</p>
+<div class="math-block" data-tex="X := \sum_{i=1}^{n} X_i^2" data-display="1">X := \sum_{i=1}^{n} X_i^2</div>
+<p>服从自由度为 <span class="math" data-tex="n">n</span> 的 <span class="math" data-tex="\chi^2">\chi^2</span> 分布, 记为 <span class="math" data-tex="X \sim \chi_n^2">X \sim \chi_n^2</span>. 显然有 <span class="math" data-tex="\chi_n^2">\chi_n^2</span> 分布的概率密度函数</p>
+<div class="math-block" data-tex="k_n(x) = \dfrac{1}{\Gamma(\dfrac{n}{2}) 2^{\frac{n}{2}}} e^{-\frac{1}{2}x} x^{\frac{n}{2} - 1} \mathbf{1}_{(0, +\infty)}(x)" data-display="1">k_n(x) = \dfrac{1}{\Gamma(\dfrac{n}{2}) 2^{\frac{n}{2}}} e^{-\frac{1}{2}x} x^{\frac{n}{2} - 1} \mathbf{1}_{(0, +\infty)}(x)</div>
+<p><img src="/Notes/assets/Q 酱的概统笔记 v2.3/卡方分布.svg" alt="卡方分布.svg" loading="lazy" width="400" style="display:block;margin:0 auto"></p>
+<h4 id="212-chi2-分布的性质">2.1.2 <span class="math" data-tex="\chi^2">\chi^2</span> 分布的性质<a class="anchor" href="#212-chi2-分布的性质" aria-label="Link to section">#</a></h4>
+<ul><li>若 <span class="math" data-tex="X \sim \chi_n^2">X \sim \chi_n^2</span>, 则有 <span class="math" data-tex="E(X) = n">E(X) = n</span>, <span class="math" data-tex="\operatorname{Var}(X) = 2n">\operatorname{Var}(X) = 2n</span>;</li><li>若 <span class="math" data-tex="X \sim \chi_m^2">X \sim \chi_m^2</span>, <span class="math" data-tex="Y \sim \chi_n^2">Y \sim \chi_n^2</span> 且 <span class="math" data-tex="X, Y">X, Y</span> 相互独立, 则 <span class="math" data-tex="X + Y \sim \chi_{m + n}^2">X + Y \sim \chi_{m + n}^2</span>;</li><li><span class="math" data-tex="\chi ^{2}_{n}=\operatorname{Gamma}(\dfrac{n}{2}, \dfrac{1}{2})">\chi ^{2}_{n}=\operatorname{Gamma}(\dfrac{n}{2}, \dfrac{1}{2})</span>.</li></ul>
+<h3 id="22-t-分布">2.2 <span class="math" data-tex="t">t</span> 分布<a class="anchor" href="#22-t-分布" aria-label="Link to section">#</a></h3>
+<h4 id="221-性质">2.2.1 性质<a class="anchor" href="#221-性质" aria-label="Link to section">#</a></h4>
+<p>设 <span class="math" data-tex="X \sim N(0, 1)">X \sim N(0, 1)</span>, <span class="math" data-tex="Y \sim \chi_n^2">Y \sim \chi_n^2</span>, 且 <span class="math" data-tex="X, Y">X, Y</span> 相互独立, 称</p>
+<div class="math-block" data-tex="T = \dfrac{X}{\sqrt{Y / n}}" data-display="1">T = \dfrac{X}{\sqrt{Y / n}}</div>
+<p>服从自由度为 <span class="math" data-tex="n">n</span> 的 <span class="math" data-tex="t">t</span> 分布, 记为 <span class="math" data-tex="T \sim t_n">T \sim t_n</span>. 显然有 <span class="math" data-tex="t_n">t_n</span> 分布的概率密度函数</p>
+<div class="math-block" data-tex="f_n(t) = \dfrac{\Gamma(\frac{n+1}{2})}{\sqrt{n\pi} \, \Gamma(\frac{n}{2})} \left(1 + \dfrac{t^2}{n}\right)^{-\frac{n+1}{2}}, \quad t \in \mathbb{R}" data-display="1">f_n(t) = \dfrac{\Gamma(\frac{n+1}{2})}{\sqrt{n\pi} \, \Gamma(\frac{n}{2})} \left(1 + \dfrac{t^2}{n}\right)^{-\frac{n+1}{2}}, \quad t \in \mathbb{R}</div>
+<p><img src="/Notes/assets/Q 酱的概统笔记 v2.3/t 分布.svg" alt="t 分布.svg" loading="lazy" width="500" style="display:block;margin:0 auto"></p>
+<h4 id="222-t-分布的性质">2.2.2 <span class="math" data-tex="t">t</span> 分布的性质<a class="anchor" href="#222-t-分布的性质" aria-label="Link to section">#</a></h4>
+<ul><li>当 <span class="math" data-tex="n = 1">n = 1</span> 时, <span class="math" data-tex="t">t</span> 分布就是 Cauchy 分布. 此时方差不存在;</li><li>若 <span class="math" data-tex="T \sim t_n">T \sim t_n</span>, 当 <span class="math" data-tex="n \geqslant 2">n \geqslant 2</span> 时, <span class="math" data-tex="E(T) = 0">E(T) = 0</span>; 当 <span class="math" data-tex="n \geqslant 3">n \geqslant 3</span> 时 <span class="math" data-tex="\operatorname{Var}(T) = \dfrac{n}{n - 2}">\operatorname{Var}(T) = \dfrac{n}{n - 2}</span>;</li><li><span class="math" data-tex="\lim_{n \to \infty} f_n(t) = \phi(t)">\lim_{n \to \infty} f_n(t) = \phi(t)</span>, 其中 <span class="math" data-tex="\phi(t)">\phi(t)</span> 是标准正态分布的概率密度函数.</li></ul>
+<h3 id="23-f-分布">2.3 <span class="math" data-tex="F">F</span> 分布<a class="anchor" href="#23-f-分布" aria-label="Link to section">#</a></h3>
+<h4 id="231-定义">2.3.1 定义<a class="anchor" href="#231-定义" aria-label="Link to section">#</a></h4>
+<p>设 <span class="math" data-tex="X \sim \chi_m^2">X \sim \chi_m^2</span>, <span class="math" data-tex="Y \sim \chi_n^2">Y \sim \chi_n^2</span>, 且 <span class="math" data-tex="X, Y">X, Y</span> 相互独立, 称</p>
+<div class="math-block" data-tex="F = \dfrac{X / m}{Y / n}" data-display="1">F = \dfrac{X / m}{Y / n}</div>
+<p>服从自由度为 <span class="math" data-tex="m, n">m, n</span> 的 <span class="math" data-tex="F">F</span> 分布, 记为 <span class="math" data-tex="F \sim F_{m,n}">F \sim F_{m,n}</span>. 显然<sup class="footnote" id="fnref-5"><a href="#fn-5">5</a></sup>有 <span class="math" data-tex="F_{m,n}">F_{m,n}</span> 分布的概率密度函数</p>
+<div class="math-block" data-tex="f_{m,n}(x) = m^{\frac{m}{2}} n^{\frac{n}{2}} \frac{\Gamma(\frac{m+n}{2})}{\Gamma(\frac{m}{2}) \Gamma(\frac{n}{2})} x^{\frac{m}{2} - 1} (m x + n)^{-\frac{m+n}{2}} \mathbf{1}_{(0, +\infty)}(x)" data-display="1">f_{m,n}(x) = m^{\frac{m}{2}} n^{\frac{n}{2}} \frac{\Gamma(\frac{m+n}{2})}{\Gamma(\frac{m}{2}) \Gamma(\frac{n}{2})} x^{\frac{m}{2} - 1} (m x + n)^{-\frac{m+n}{2}} \mathbf{1}_{(0, +\infty)}(x)</div>
+<p><img src="/Notes/assets/Q 酱的概统笔记 v2.3/F 分布.svg" alt="F 分布.svg" loading="lazy" width="500" style="display:block;margin:0 auto"></p>
+<h4 id="232-f-分布的性质">2.3.2 <span class="math" data-tex="F">F</span> 分布的性质<a class="anchor" href="#232-f-分布的性质" aria-label="Link to section">#</a></h4>
+<ul><li>若 <span class="math" data-tex="Z \sim F_{m,n}">Z \sim F_{m,n}</span>, 则 <span class="math" data-tex="\dfrac{1}{Z} \sim F_{n,m}">\dfrac{1}{Z} \sim F_{n,m}</span>;</li><li>若 <span class="math" data-tex="T \sim t_n">T \sim t_n</span>, 则 <span class="math" data-tex="T^2 \sim F_{1,n}">T^2 \sim F_{1,n}</span>;</li><li><span class="math" data-tex="F_{m,n}(1 - \alpha) = \dfrac{1}{F_{n,m}(\alpha)}">F_{m,n}(1 - \alpha) = \dfrac{1}{F_{n,m}(\alpha)}</span>.</li></ul>
+<p><img src="/Notes/assets/Q 酱的概统笔记 v2.3/F 分布的性质.svg" alt="F 分布的性质.svg" loading="lazy" width="600" style="display:block;margin:0 auto"></p>
+<hr>
+<h2 id="3-样本分布">3 样本分布<a class="anchor" href="#3-样本分布" aria-label="Link to section">#</a></h2>
+<h3 id="31-正态分布">3.1 正态分布<a class="anchor" href="#31-正态分布" aria-label="Link to section">#</a></h3>
+<h4 id="311-基本性质">3.1.1 基本性质<a class="anchor" href="#311-基本性质" aria-label="Link to section">#</a></h4>
+<p>设简单样本 <span class="math" data-tex="X">X</span> 均来自 <span class="math" data-tex="N(\mu, \sigma^2)">N(\mu, \sigma^2)</span> 的总体, 则有</p>
+<ul><li>再生性:</li></ul>
+<div class="math-block" data-tex="T = \sum_{i=1}^{n} c_i X_i \sim N\left(\mu \sum_{i=1}^{n} c_i,\, \sigma^2 \sum_{i=1}^{n} c_i^2\right)" data-display="1">T = \sum_{i=1}^{n} c_i X_i \sim N\left(\mu \sum_{i=1}^{n} c_i,\, \sigma^2 \sum_{i=1}^{n} c_i^2\right)</div>
+<ul><li>样本均值 <span class="math" data-tex="\bar{X} \sim N(\mu, \dfrac{\sigma^2}{n})">\bar{X} \sim N(\mu, \dfrac{\sigma^2}{n})</span>;</li><li>样本标准误 <span class="math" data-tex="\dfrac{(n - 1) S^2}{\sigma^2} \sim \chi_{n - 1}^2">\dfrac{(n - 1) S^2}{\sigma^2} \sim \chi_{n - 1}^2</span>, 注意这里由于均值未知, 自由度 <span class="math" data-tex="-1">-1</span>;</li><li><span class="math" data-tex="\bar{X}">\bar{X}</span> 与 <span class="math" data-tex="S^2">S^2</span> 相互独立, 故 <span class="math" data-tex="\dfrac{\sqrt{n}(\bar{X} - \mu)}{S} \sim t_{n - 1}">\dfrac{\sqrt{n}(\bar{X} - \mu)}{S} \sim t_{n - 1}</span>.</li></ul>
+<h4 id="312-推论">3.1.2 推论<a class="anchor" href="#312-推论" aria-label="Link to section">#</a></h4>
+<p>若 <span class="math" data-tex="m">m</span> 样本量 <span class="math" data-tex="X">X</span> 和 <span class="math" data-tex="n">n</span> 样本量样本 <span class="math" data-tex="Y">Y</span> 所有变量相互独立, 且分别来自总体 <span class="math" data-tex="N(\mu_1, \sigma_1^2)">N(\mu_1, \sigma_1^2)</span>, <span class="math" data-tex="N(\mu_2, \sigma_2^2)">N(\mu_2, \sigma_2^2)</span>, 则有:</p>
+<ol><li>满足标准差相同<sup class="footnote" id="fnref-6"><a href="#fn-6">6</a></sup>的时候有:</li></ol>
+<div class="math-block" data-tex="T = \dfrac{(\bar{X} - \bar{Y}) - (\mu_1 - \mu_2)}{S_T} \sqrt{\dfrac{m n}{m + n}} \sim t_{m + n - 2}" data-display="1">T = \dfrac{(\bar{X} - \bar{Y}) - (\mu_1 - \mu_2)}{S_T} \sqrt{\dfrac{m n}{m + n}} \sim t_{m + n - 2}</div>
+<ol start="2"><li>方差之比:</li></ol>
+<div class="math-block" data-tex="F = \dfrac{S_X^2}{S_Y^2} \cdot \dfrac{\sigma_2^2}{\sigma_1^2} \sim F_{m - 1, n - 1}" data-display="1">F = \dfrac{S_X^2}{S_Y^2} \cdot \dfrac{\sigma_2^2}{\sigma_1^2} \sim F_{m - 1, n - 1}</div>
+<p>其中 <span class="math" data-tex="S_T">S_T</span> 称为合并标准差, 满足</p>
+<div class="math-block" data-tex="S_T^2 = \dfrac{{(m - 1) S_X^2 + (n - 1) S_Y^2}}{m + n - 2}" data-display="1">S_T^2 = \dfrac{{(m - 1) S_X^2 + (n - 1) S_Y^2}}{m + n - 2}</div>
+<h3 id="32-指数分布">3.2 指数分布<a class="anchor" href="#32-指数分布" aria-label="Link to section">#</a></h3>
+<p>若 <span class="math" data-tex="X">X</span> 来自参数为 <span class="math" data-tex="\lambda">\lambda</span> 的指数分布, 则有</p>
+<div class="math-block" data-tex="2 \lambda n \bar{X} = 2 \lambda \sum_{i=1}^{n} X_i \sim \chi_{2n}^2" data-display="1">2 \lambda n \bar{X} = 2 \lambda \sum_{i=1}^{n} X_i \sim \chi_{2n}^2</div>
+<p>使用 Gamma 分布可以推导. 如何记住前面的系数呢? 考虑 <span class="math" data-tex="E(\bar{X})=\dfrac{1}{\lambda}">E(\bar{X})=\dfrac{1}{\lambda}</span>, 而 <span class="math" data-tex="E(\chi ^{2}_{2n})=2n">E(\chi ^{2}_{2n})=2n</span>, 所以要乘上一个 <span class="math" data-tex="2n\lambda">2n\lambda</span> 的系数.</p>
+<hr>
+<h2 id="4-参数点估计">4 参数点估计<a class="anchor" href="#4-参数点估计" aria-label="Link to section">#</a></h2>
+<h3 id="41-参数点估计-point-estimation">4.1 参数点估计 (Point Estimation)<a class="anchor" href="#41-参数点估计-point-estimation" aria-label="Link to section">#</a></h3>
+<p>给定一个参数化概率模型 <span class="math" data-tex="\{F_{\theta}: \theta \in \Theta\}">\{F_{\theta}: \theta \in \Theta\}</span>, 其中:</p>
+<ul><li><span class="math" data-tex="F_\theta">F_\theta</span> 是总体 X 的分布函数;</li><li><span class="math" data-tex="\theta">\theta</span> 是一个未知参数, 取值是 <span class="math" data-tex="\Theta \subseteq \mathbb{R}^d">\Theta \subseteq \mathbb{R}^d</span>;</li><li>我们观测到一组 i.i.d. 样本 <span class="math" data-tex="X_{1}\dots X_{n}">X_{1}\dots X_{n}</span>, 它们都服从 <span class="math" data-tex="F_{\theta}">F_{\theta}</span>.</li></ul>
+<p>点估计的目标就是在不事先知道 <span class="math" data-tex="\theta">\theta</span> 的前提下，基于样本 <span class="math" data-tex="X_1,\dots,X_n">X_1,\dots,X_n</span> 构造 <span class="math" data-tex="\hat{\theta} = \hat{\theta}(X_1, \dots, X_n)">\hat{\theta} = \hat{\theta}(X_1, \dots, X_n)</span>. 统计量不能依赖任何未知量, 只可依赖观测数据, 并希望 <span class="math" data-tex="\hat{\theta}">\hat{\theta}</span> 在某种意义下<em>接近</em>真值 <span class="math" data-tex="\theta">\theta</span>.</p>
+<h3 id="42-估计量的评价标准">4.2 估计量的评价标准<a class="anchor" href="#42-估计量的评价标准" aria-label="Link to section">#</a></h3>
+<ul><li>无偏性: 若 <span class="math" data-tex="\mathbb{E}_\theta[\hat{\theta}] = \theta">\mathbb{E}_\theta[\hat{\theta}] = \theta</span> 对所有 <span class="math" data-tex="\theta \in \Theta">\theta \in \Theta</span> 成立.</li><li>一致性: 若 <span class="math" data-tex="\hat{\theta}_n \xrightarrow{P} \theta">\hat{\theta}_n \xrightarrow{P} \theta</span> (依概率收敛) 当 <span class="math" data-tex="n \to \infty">n \to \infty</span>.</li><li>有效性: 在无偏估计类中, 若 <span class="math" data-tex="\mathrm{Var}_\theta(\hat{\theta})">\mathrm{Var}_\theta(\hat{\theta})</span> 达到 Cramér–Rao 下界, 则称其为有效估计量.</li></ul>
+<h3 id="43-矩估计法-method-of-moments-mom">4.3 矩估计法 (Method of Moments, MoM)<a class="anchor" href="#43-矩估计法-method-of-moments-mom" aria-label="Link to section">#</a></h3>
+<p>矩估计由 Karl Pearson 于 1894 年提出, 其基本思想是用样本矩匹配总体矩, 从而解出参数.</p>
+<h4 id="431-原点矩-raw-moment">4.3.1 原点矩 (Raw Moment)<a class="anchor" href="#431-原点矩-raw-moment" aria-label="Link to section">#</a></h4>
+<p>总体 <span class="math" data-tex="j">j</span> 阶原点矩通常记为:</p>
+<div class="math-block" data-tex="m_{j}/\mu_j' = \mathbb{E}[X^j]" data-display="1">m_{j}/\mu_j' = \mathbb{E}[X^j]</div>
+<h4 id="432-中心矩-central-moment">4.3.2 中心矩 (Central Moment)<a class="anchor" href="#432-中心矩-central-moment" aria-label="Link to section">#</a></h4>
+<p>总体 <span class="math" data-tex="j">j</span> 阶中心矩记为:</p>
+<div class="math-block" data-tex="\mu_j = \mathbb{E}\big[(X - \mathbb{E}[X])^j\big]" data-display="1">\mu_j = \mathbb{E}\big[(X - \mathbb{E}[X])^j\big]</div>
+<p>特别地:</p>
+<ul><li><span class="math" data-tex="\mu_1 = 0">\mu_1 = 0</span>,</li><li><span class="math" data-tex="\mu_2 = \mathrm{Var}(X) = \sigma^2">\mu_2 = \mathrm{Var}(X) = \sigma^2</span>,</li><li><span class="math" data-tex="\mu_3">\mu_3</span> 用于定义偏度 (skewness),</li><li><span class="math" data-tex="\mu_4">\mu_4</span> 用于定义峰度 (kurtosis).</li></ul>
+<h4 id="433-核心思想">4.3.3 核心思想<a class="anchor" href="#433-核心思想" aria-label="Link to section">#</a></h4>
+<p>矩估计的基本思路是: 用样本矩去匹配总体矩, 从而反解出未知参数. <em>例:</em></p>
+<ul><li>假设总体分布由 <span class="math" data-tex="k">k</span> 个未知参数 <span class="math" data-tex="\theta = (\theta_1, \dots, \theta_k)^\top">\theta = (\theta_1, \dots, \theta_k)^\top</span> 决定.</li><li>用样本计算出对应的前 <span class="math" data-tex="k">k</span> 阶原点矩, 并令它们分别等于理论矩 <span class="math" data-tex="\mu_j">\mu_j</span>;</li><li>得到一个关于 <span class="math" data-tex="\theta">\theta</span> 的方程组;</li><li>解这个方程组;</li><li>所得到的解 <span class="math" data-tex="\hat{\theta}_{\mathrm{MoM}}">\hat{\theta}_{\mathrm{MoM}}</span> 就是参数的矩估计量.</li></ul>
+<h4 id="434-矩估计的局限">4.3.4 矩估计的局限<a class="anchor" href="#434-矩估计的局限" aria-label="Link to section">#</a></h4>
+<p>矩估计要求所用矩存在. 例如, 对 Cauchy 分布:</p>
+<div class="math-block" data-tex="f(x; x_0, \gamma) = \frac{1}{\pi \gamma \left[1 + \left(\dfrac{x - x_0}{\gamma}\right)^2\right]}, \quad x \in \mathbb{R}" data-display="1">f(x; x_0, \gamma) = \frac{1}{\pi \gamma \left[1 + \left(\dfrac{x - x_0}{\gamma}\right)^2\right]}, \quad x \in \mathbb{R}</div>
+<p>其均值与高阶矩均不存在 (积分发散), 故矩估计完全失效. 此时必须使用其他方法 (如最大似然估计, 但是 MLE 也无解析解, 所以只能残念地用中位数估计).</p>
+<h3 id="44-最大似然估计-maximum-likelihood-estimation-mle">4.4 最大似然估计 (Maximum Likelihood Estimation, MLE)<a class="anchor" href="#44-最大似然估计-maximum-likelihood-estimation-mle" aria-label="Link to section">#</a></h3>
+<h4 id="441-似然函数">4.4.1 似然函数<a class="anchor" href="#441-似然函数" aria-label="Link to section">#</a></h4>
+<p>设总体 <span class="math" data-tex="X">X</span> 的分布属于参数化族 <span class="math" data-tex="\{P_\theta : \theta \in \Theta\}">\{P_\theta : \theta \in \Theta\}</span>, 给定 i.i.d. 样本 <span class="math" data-tex="X_1, \dots, X_n \sim P_\theta">X_1, \dots, X_n \sim P_\theta</span>, 似然函数 (likelihood function) 定义为:</p>
+<div class="math-block" data-tex="L(\theta; \mathbf{x}) := \prod_{i=1}^n f(x_i; \theta)" data-display="1">L(\theta; \mathbf{x}) := \prod_{i=1}^n f(x_i; \theta)</div>
+<p>视作 <span class="math" data-tex="\theta">\theta</span> 的函数. 对数似然函数 (log-likelihood function) 为</p>
+<div class="math-block" data-tex="\ell(\theta; \mathbf{x}) := \log L(\theta; \mathbf{x}) = \sum_{i=1}^n \log f(x_i; \theta)" data-display="1">\ell(\theta; \mathbf{x}) := \log L(\theta; \mathbf{x}) = \sum_{i=1}^n \log f(x_i; \theta)</div>
+<p>对数似然函数用的极其之多.</p>
+<h4 id="442-最大似然估计">4.4.2 最大似然估计<a class="anchor" href="#442-最大似然估计" aria-label="Link to section">#</a></h4>
+<p>若统计量 <span class="math" data-tex="\hat{\theta}_{\mathrm{MLE}}">\hat{\theta}_{\mathrm{MLE}}</span> 满足</p>
+<div class="math-block" data-tex="L(\hat{\theta}_{\mathrm{MLE}}; \mathbf{X}) = \sup_{\theta \in \Theta} L(\theta; \mathbf{X}) \quad \text{a.s. }" data-display="1">L(\hat{\theta}_{\mathrm{MLE}}; \mathbf{X}) = \sup_{\theta \in \Theta} L(\theta; \mathbf{X}) \quad \text{a.s. }</div>
+<p>则称其为 <span class="math" data-tex="\theta">\theta</span> 的最大似然估计量 (Maximum Likelihood Estimator). 由于 <span class="math" data-tex="\log">\log</span> 单调, 等价于最大化 <span class="math" data-tex="\ell(\theta; \mathbf{x})">\ell(\theta; \mathbf{x})</span>.</p>
+<h4 id="443-求解">4.4.3 求解<a class="anchor" href="#443-求解" aria-label="Link to section">#</a></h4>
+<p>在内点 <span class="math" data-tex="\theta_0 \in \Theta^\circ">\theta_0 \in \Theta^\circ</span> 且满足正则性条件下, MLE 满足似然方程:</p>
+<div class="math-block" data-tex="\frac{\partial \ell(\theta; \mathbf{x})}{\partial \theta_j} = 0, \quad j = 1, \dots, d" data-display="1">\frac{\partial \ell(\theta; \mathbf{x})}{\partial \theta_j} = 0, \quad j = 1, \dots, d</div>
+<p>若 MLE 位于参数空间边界 (如 <span class="math" data-tex="U(0, \theta)">U(0, \theta)</span> 的 <span class="math" data-tex="\hat{\theta} = X_{(n)}">\hat{\theta} = X_{(n)}</span>), 则似然方程不适用, 必须直接分析似然函数的极值.</p>
+<h4 id="444-渐近性质">4.4.4 渐近性质<a class="anchor" href="#444-渐近性质" aria-label="Link to section">#</a></h4>
+<ol><li>一致性: <span class="math" data-tex="\hat{\theta}_{\mathrm{MLE}} \xrightarrow{P} \theta">\hat{\theta}_{\mathrm{MLE}} \xrightarrow{P} \theta</span>.</li><li>渐近正态性:</li></ol>
+<div class="math-block" data-tex="\sqrt{n} (\hat{\theta}_{\mathrm{MLE}} - \theta) \xrightarrow{d} \mathcal{N}(0, I(\theta)^{-1})" data-display="1">\sqrt{n} (\hat{\theta}_{\mathrm{MLE}} - \theta) \xrightarrow{d} \mathcal{N}(0, I(\theta)^{-1})</div>
+<p>其中 <span class="math" data-tex="I(\theta)">I(\theta)</span> 为 Fisher 信息矩阵.</p>
+<ol start="3"><li>渐近有效性: 渐近方差达到 Cramér–Rao 下界.</li></ol>
+<h3 id="45-cramérrao-不等式">4.5 Cramér–Rao 不等式<a class="anchor" href="#45-cramérrao-不等式" aria-label="Link to section">#</a></h3>
+<h4 id="451-crlb">4.5.1 CRLB<a class="anchor" href="#451-crlb" aria-label="Link to section">#</a></h4>
+<p>设 <span class="math" data-tex="\hat{\theta} = \hat{\theta}(X_1, \dots, X_n)">\hat{\theta} = \hat{\theta}(X_1, \dots, X_n)</span> 是 <span class="math" data-tex="\theta">\theta</span> 的无偏估计量 (unbiased estimator), 即 <span class="math" data-tex="\mathbb{E}_\theta[\hat{\theta}] = \theta">\mathbb{E}_\theta[\hat{\theta}] = \theta</span> 对所有 <span class="math" data-tex="\theta \in \Theta">\theta \in \Theta</span> 成立, 且 <span class="math" data-tex="\mathrm{Var}_\theta(\hat{\theta}) &lt; \infty">\mathrm{Var}_\theta(\hat{\theta}) &lt; \infty</span>. 则在上述正则性条件下,</p>
+<div class="math-block" data-tex="\mathrm{Var}_\theta(\hat{\theta}) \geq \frac{1}{I_n(\theta)} = \frac{1}{n I_1(\theta)}" data-display="1">\mathrm{Var}_\theta(\hat{\theta}) \geq \frac{1}{I_n(\theta)} = \frac{1}{n I_1(\theta)}</div>
+<p>该下界称为 Cramér–Rao 下界 (Cramér–Rao Lower Bound, CRLB).</p>
+<h4 id="452-有效性">4.5.2 有效性<a class="anchor" href="#452-有效性" aria-label="Link to section">#</a></h4>
+<p>若某个无偏估计量 <span class="math" data-tex="\hat{\theta}">\hat{\theta}</span> 满足 <span class="math" data-tex="\mathrm{Var}_\theta(\hat{\theta}) = 1 / I_n(\theta)">\mathrm{Var}_\theta(\hat{\theta}) = 1 / I_n(\theta)</span> 对所有 <span class="math" data-tex="\theta">\theta</span> 成立, 则称其为有效估计量 (efficient estimator).</p>
+<hr>
+<h2 id="5-估计的评价">5 估计的评价<a class="anchor" href="#5-估计的评价" aria-label="Link to section">#</a></h2>
+<h3 id="51-偏差">5.1 偏差<a class="anchor" href="#51-偏差" aria-label="Link to section">#</a></h3>
+<p><span class="math" data-tex="\hat{\theta}(X)">\hat{\theta}(X)</span> 是 <span class="math" data-tex="g(\theta)">g(\theta)</span> 的一个估计量, 则偏差为</p>
+<div class="math-block" data-tex="E_\theta(\hat{\theta}(X)) - g(\theta)" data-display="1">E_\theta(\hat{\theta}(X)) - g(\theta)</div>
+<p>偏差为 <span class="math" data-tex="0">0</span> 的估计为无偏估计. 样本数据的加权和是总体期望的无偏估计; 样本方差是总体方差的无偏估计, 二阶中心矩估计不是.</p>
+<h3 id="52-最小方差无偏估计-mvue">5.2 最小方差无偏估计 (MVUE)<a class="anchor" href="#52-最小方差无偏估计-mvue" aria-label="Link to section">#</a></h3>
+<h4 id="521-误差">5.2.1 误差<a class="anchor" href="#521-误差" aria-label="Link to section">#</a></h4>
+<p>均方误差:</p>
+<div class="math-block" data-tex="\operatorname{MSE}_\theta(\hat{\theta}) = E_\theta((\hat{\theta}(X) - \theta)^2)" data-display="1">\operatorname{MSE}_\theta(\hat{\theta}) = E_\theta((\hat{\theta}(X) - \theta)^2)</div>
+<p>平均绝对误差:</p>
+<div class="math-block" data-tex="\operatorname{MAE}_\theta(\hat{\theta}) = E_\theta(|\hat{\theta}(X) - \theta|)" data-display="1">\operatorname{MAE}_\theta(\hat{\theta}) = E_\theta(|\hat{\theta}(X) - \theta|)</div>
+<p>无偏估计下 <span class="math" data-tex="\operatorname{MSE}_\theta(\hat{\theta}) = \operatorname{Var}_\theta(\hat{\theta})">\operatorname{MSE}_\theta(\hat{\theta}) = \operatorname{Var}_\theta(\hat{\theta})</span>.</p>
+<h4 id="522-最有效估计">5.2.2 最有效估计<a class="anchor" href="#522-最有效估计" aria-label="Link to section">#</a></h4>
+<p>若 <span class="math" data-tex="\operatorname{Var}_\theta(\hat{\theta}_1) \leqslant \operatorname{Var}_\theta(\hat{\theta}_2)">\operatorname{Var}_\theta(\hat{\theta}_1) \leqslant \operatorname{Var}_\theta(\hat{\theta}_2)</span>, 且存在 <span class="math" data-tex="\theta">\theta</span> 使小于号成立, 则称 <span class="math" data-tex="\hat{\theta}_1">\hat{\theta}_1</span> 更有效. 对于任意无偏估计 <span class="math" data-tex="\hat{\theta}">\hat{\theta}</span> 满足 <span class="math" data-tex="\operatorname{Var}_\theta(\hat{\theta}^*) \leqslant \operatorname{Var}_\theta(\hat{\theta})">\operatorname{Var}_\theta(\hat{\theta}^*) \leqslant \operatorname{Var}_\theta(\hat{\theta})</span> 的 <span class="math" data-tex="\hat{\theta}^*">\hat{\theta}^*</span> 被称为最小方差无偏估计, 即在均方误差标准下最有效的估计.</p>
+<ul><li><span class="math" data-tex="\bar{X}">\bar{X}</span> 是 <span class="math" data-tex="\mu">\mu</span> 的 MVUE (其他的权重都没有它有效);</li><li>当 <span class="math" data-tex="\mu">\mu</span> 已知时, <span class="math" data-tex="\dfrac{1}{n} \sum_{i=1}^{n} (X_i - \mu)^2">\dfrac{1}{n} \sum_{i=1}^{n} (X_i - \mu)^2</span> 是 <span class="math" data-tex="\sigma^2">\sigma^2</span> 的一个 MVUE.</li></ul>
+<h3 id="53-相合性">5.3 相合性<a class="anchor" href="#53-相合性" aria-label="Link to section">#</a></h3>
+<p>若点估计 <span class="math" data-tex="\hat{\theta}">\hat{\theta}</span> 在样本量 <span class="math" data-tex="n \to \infty">n \to \infty</span> 时依概率趋近于 <span class="math" data-tex="\theta">\theta</span>, 则称 <span class="math" data-tex="\hat{\theta}">\hat{\theta}</span> 是 <span class="math" data-tex="\theta">\theta</span> 的一个 (弱) 相合估计. 相合性是对一个估计量的最基本要求. 若一个估计量没有相合性, 则无论样本量多大也不能把未知参数估计到任意精度, 这种估计是不可取的.</p>
+<h3 id="54-渐近正态性">5.4 渐近正态性<a class="anchor" href="#54-渐近正态性" aria-label="Link to section">#</a></h3>
+<p>若点估计 <span class="math" data-tex="\hat{\theta}">\hat{\theta}</span> 在样本量 <span class="math" data-tex="n \to \infty">n \to \infty</span> 时</p>
+<div class="math-block" data-tex="\dfrac{\hat{\theta}(X) - \theta}{\sqrt{\operatorname{Var}_\theta(\hat{\theta}(X))}} \xrightarrow{d} N(0, 1)" data-display="1">\dfrac{\hat{\theta}(X) - \theta}{\sqrt{\operatorname{Var}_\theta(\hat{\theta}(X))}} \xrightarrow{d} N(0, 1)</div>
+<p>则称 <span class="math" data-tex="\hat{\theta}">\hat{\theta}</span> 有渐近正态性.</p>
+<hr>
+<h2 id="6-区间估计">6 区间估计<a class="anchor" href="#6-区间估计" aria-label="Link to section">#</a></h2>
+<h3 id="61-置信区间">6.1 置信区间<a class="anchor" href="#61-置信区间" aria-label="Link to section">#</a></h3>
+<p>参数 <span class="math" data-tex="\theta">\theta</span>, 统计量 <span class="math" data-tex="\hat{\theta}_1, \hat{\theta}_2">\hat{\theta}_1, \hat{\theta}_2</span>, 则参数 <span class="math" data-tex="\theta">\theta</span> 的置信系数为 <span class="math" data-tex="1 - \alpha">1 - \alpha</span> 的区间是 <span class="math" data-tex="[\hat{\theta}_1, \hat{\theta}_2]">[\hat{\theta}_1, \hat{\theta}_2]</span> 可表示为</p>
+<div class="math-block" data-tex="P(\hat{\theta}_1 \leqslant \theta \leqslant \hat{\theta}_2) = 1 - \alpha" data-display="1">P(\hat{\theta}_1 \leqslant \theta \leqslant \hat{\theta}_2) = 1 - \alpha</div>
+<p><span class="math" data-tex="\alpha">\alpha</span> 是一个小的正数, 通常取 <span class="math" data-tex="0.01">0.01</span>, <span class="math" data-tex="0.05">0.05</span>, <span class="math" data-tex="0.1">0.1</span>.</p>
+<p>或者我们写成</p>
+<div class="math-block" data-tex="\text{点估计}\pm \text{分位数}\times \text{标准误}(\mathrm{SE})" data-display="1">\text{点估计}\pm \text{分位数}\times \text{标准误}(\mathrm{SE})</div>
+<h3 id="62-枢轴变量法">6.2 枢轴变量法<a class="anchor" href="#62-枢轴变量法" aria-label="Link to section">#</a></h3>
+<p>可以分为以下步骤:</p>
+<ol><li>找一个 <span class="math" data-tex="\theta">\theta</span> 的良好点估计 <span class="math" data-tex="T(X)">T(X)</span>, 一般为最大似然估计 (例如 <span class="math" data-tex="T(X) = \bar{X}">T(X) = \bar{X}</span> 估计 <span class="math" data-tex="\theta = \mu">\theta = \mu</span>);</li><li>构造枢轴 <span class="math" data-tex="S(T, U, \theta)">S(T, U, \theta)</span> 使得 <span class="math" data-tex="S">S</span> 分布已知 (设其概率分布函数为 <span class="math" data-tex="F">F</span>), 其中 <span class="math" data-tex="U">U</span> 为统计量 (例如构造 <span class="math" data-tex="\dfrac{\sqrt{n}(\bar{X} - \mu)}{\sigma} \sim N(0, 1)">\dfrac{\sqrt{n}(\bar{X} - \mu)}{\sigma} \sim N(0, 1)</span>);</li><li>枢轴变量区应满足 <span class="math" data-tex="w_{1 - \alpha} \leqslant S \leqslant w_{\alpha} \Rightarrow \hat{\theta}_1 \leqslant \theta \leqslant \hat{\theta}_2">w_{1 - \alpha} \leqslant S \leqslant w_{\alpha} \Rightarrow \hat{\theta}_1 \leqslant \theta \leqslant \hat{\theta}_2</span>, 其中 <span class="math" data-tex="w_{\alpha}">w_{\alpha}</span> 为 <span class="math" data-tex="F">F</span> 的上 <span class="math" data-tex="\alpha">\alpha</span> 分位数 (满足 <span class="math" data-tex="F(w_{\alpha}) = 1 - \alpha">F(w_{\alpha}) = 1 - \alpha</span>).</li></ol>
+<h3 id="63-枢轴变量法的应用">6.3 枢轴变量法的应用<a class="anchor" href="#63-枢轴变量法的应用" aria-label="Link to section">#</a></h3>
+<h4 id="631-正态总体均值-mu-的置信区间">6.3.1 正态总体均值 <span class="math" data-tex="\mu">\mu</span> 的置信区间<a class="anchor" href="#631-正态总体均值-mu-的置信区间" aria-label="Link to section">#</a></h4>
+<p>设置信区间为 <span class="math" data-tex="\bar{x} \pm d">\bar{x} \pm d</span>, 则误差界限 <span class="math" data-tex="d">d</span> 为 (用 <span class="math" data-tex="\hat{\sigma}">\hat{\sigma}</span> 估计时总体不必为正态分布)</p>
+<div class="math-block" data-tex="d =
+\begin{cases}
+\dfrac{\sigma}{\sqrt{n}} u_{\frac{\alpha}{2}}, &amp; \text{when } \sigma^2 \text{ is known}; \\ \\
+\dfrac{s}{\sqrt{n}} t_{n - 1}\left(\alpha/2\right), &amp; \text{when } \sigma^2 \text{ is unknown}; \\ \\
+\dfrac{\sigma}{\sqrt{n}} u_{\frac{\alpha}{2}}, &amp; \text{when } n &gt; 30 \text{ and } \sigma^2 \text{ is unknown}.
+\end{cases}" data-display="1">d =
+\begin{cases}
+\dfrac{\sigma}{\sqrt{n}} u_{\frac{\alpha}{2}}, &amp; \text{when } \sigma^2 \text{ is known}; \\ \\
+\dfrac{s}{\sqrt{n}} t_{n - 1}\left(\alpha/2\right), &amp; \text{when } \sigma^2 \text{ is unknown}; \\ \\
+\dfrac{\sigma}{\sqrt{n}} u_{\frac{\alpha}{2}}, &amp; \text{when } n &gt; 30 \text{ and } \sigma^2 \text{ is unknown}.
+\end{cases}</div>
+<h4 id="632-正态总体方差-sigma2-的置信区间">6.3.2 正态总体方差 <span class="math" data-tex="\sigma^2">\sigma^2</span> 的置信区间<a class="anchor" href="#632-正态总体方差-sigma2-的置信区间" aria-label="Link to section">#</a></h4>
+<p>若总体均值已知, 自由度为 <span class="math" data-tex="n">n</span>, 即</p>
+<div class="math-block" data-tex="\sigma^2 \in \left[\dfrac{\sum_{i=1}^{n}(x_i - \mu)^2}{\chi_{n}^2\left(\alpha/2\right)}, \dfrac{\sum_{i=1}^{n}(x_i - \mu)^2}{\chi_{n}^2\left(1 - \alpha/2\right)} \right]" data-display="1">\sigma^2 \in \left[\dfrac{\sum_{i=1}^{n}(x_i - \mu)^2}{\chi_{n}^2\left(\alpha/2\right)}, \dfrac{\sum_{i=1}^{n}(x_i - \mu)^2}{\chi_{n}^2\left(1 - \alpha/2\right)} \right]</div>
+<p>若总体均值未知, 可考虑枢轴估计 <span class="math" data-tex="\dfrac{(n - 1) S^2}{\sigma^2} \sim \chi_{n - 1}^2">\dfrac{(n - 1) S^2}{\sigma^2} \sim \chi_{n - 1}^2</span>, 此时</p>
+<div class="math-block" data-tex="\sigma^2 \in \left[\dfrac{(n - 1) S^2}{\chi_{n - 1}^2\left(\alpha/2\right)}, \dfrac{(n - 1) S^2}{\chi_{n - 1}^2\left(1 - \alpha/2\right)} \right]" data-display="1">\sigma^2 \in \left[\dfrac{(n - 1) S^2}{\chi_{n - 1}^2\left(\alpha/2\right)}, \dfrac{(n - 1) S^2}{\chi_{n - 1}^2\left(1 - \alpha/2\right)} \right]</div>
+<h4 id="633-均值差的置信区间">6.3.3 均值差的置信区间<a class="anchor" href="#633-均值差的置信区间" aria-label="Link to section">#</a></h4>
+<p>设置信区间为 <span class="math" data-tex="\bar{y} - \bar{x} \pm d">\bar{y} - \bar{x} \pm d</span>, 则误差界限 <span class="math" data-tex="d">d</span> 为</p>
+<div class="math-block" data-tex="d =
+\begin{cases}
+\sqrt{\dfrac{\sigma_1^2}{m} + \dfrac{\sigma_2^2}{n}}\cdot u_{\alpha/2}, &amp; \text{when } \sigma_1^2, \sigma_2^2 \text{ are known}; \\ \\
+\sqrt{\dfrac{m + n}{m n}} S_T\cdot t_{m + n - 2}\left(\alpha/2\right), &amp; \text{when } \sigma_1^2, \sigma_2^2 \text{ are unknown}.
+\end{cases}" data-display="1">d =
+\begin{cases}
+\sqrt{\dfrac{\sigma_1^2}{m} + \dfrac{\sigma_2^2}{n}}\cdot u_{\alpha/2}, &amp; \text{when } \sigma_1^2, \sigma_2^2 \text{ are known}; \\ \\
+\sqrt{\dfrac{m + n}{m n}} S_T\cdot t_{m + n - 2}\left(\alpha/2\right), &amp; \text{when } \sigma_1^2, \sigma_2^2 \text{ are unknown}.
+\end{cases}</div>
+<h4 id="634-方差比的置信区间">6.3.4 方差比的置信区间<a class="anchor" href="#634-方差比的置信区间" aria-label="Link to section">#</a></h4>
+<p>考虑枢轴估计 <span class="math" data-tex="\dfrac{S_1^2 / \sigma_1^2}{S_2^2 / \sigma_2^2} \sim F_{m - 1, n - 1}">\dfrac{S_1^2 / \sigma_1^2}{S_2^2 / \sigma_2^2} \sim F_{m - 1, n - 1}</span></p>
+<div class="math-block" data-tex="\dfrac{\sigma_1^2}{\sigma_2^2} \in \left[ \dfrac{s_1^2}{s_2^2} F_{m - 1, n - 1}\left(1 - \alpha/2\right), \dfrac{s_1^2}{s_2^2} F_{m - 1, n - 1}\left(\alpha/2\right) \right]" data-display="1">\dfrac{\sigma_1^2}{\sigma_2^2} \in \left[ \dfrac{s_1^2}{s_2^2} F_{m - 1, n - 1}\left(1 - \alpha/2\right), \dfrac{s_1^2}{s_2^2} F_{m - 1, n - 1}\left(\alpha/2\right) \right]</div>
+<p>注意利用性质 <span class="math" data-tex="F_{a,b}(\alpha)=\dfrac{1}{F_{{b,a}}(1-\alpha)}">F_{a,b}(\alpha)=\dfrac{1}{F_{{b,a}}(1-\alpha)}</span>. 有的时候试卷不会给你这些信息.</p>
+<h4 id="635-比例-p-的区间估计">6.3.5 比例 <span class="math" data-tex="p">p</span> 的区间估计<a class="anchor" href="#635-比例-p-的区间估计" aria-label="Link to section">#</a></h4>
+<p>事件 <span class="math" data-tex="A">A</span> 在每次试验中发生概率为 <span class="math" data-tex="p">p</span>, 若在 <span class="math" data-tex="n">n</span> 次试验中发生了 <span class="math" data-tex="y_n">y_n</span> 次, 则 <span class="math" data-tex="p">p</span> 的 <span class="math" data-tex="1 - \alpha">1 - \alpha</span> 置信区间 (Wilson 区间) 为</p>
+<div class="math-block" data-tex="p \in \dfrac{\hat{p} + \delta}{1 + 2\delta} \pm \dfrac{u_{\alpha/2} \sqrt{\hat{p}(1 - \hat{p})} + \delta / 2}{\sqrt{n}(1 + 2\delta)}" data-display="1">p \in \dfrac{\hat{p} + \delta}{1 + 2\delta} \pm \dfrac{u_{\alpha/2} \sqrt{\hat{p}(1 - \hat{p})} + \delta / 2}{\sqrt{n}(1 + 2\delta)}</div>
+<p>其中 <span class="math" data-tex="\hat{p} = \dfrac{y_n}{n}">\hat{p} = \dfrac{y_n}{n}</span>, <span class="math" data-tex="\delta = \dfrac{u_{\alpha/2}^2}{n}">\delta = \dfrac{u_{\alpha/2}^2}{n}</span>. 一般来说估计 <span class="math" data-tex="p">p</span> 置信区间需要 <span class="math" data-tex="np&gt;5">np&gt;5</span>, <span class="math" data-tex="n(1-p)&gt;5">n(1-p)&gt;5</span>. 在实际中我们可以忽略 <span class="math" data-tex="\delta">\delta</span>, 即 Wald 区间</p>
+<div class="math-block" data-tex="p \in \hat{p} \pm \boxed{u_{\alpha/2}\sqrt{\dfrac{\hat{p}(1 - \hat{p})}{n}}}" data-display="1">p \in \hat{p} \pm \boxed{u_{\alpha/2}\sqrt{\dfrac{\hat{p}(1 - \hat{p})}{n}}}</div>
+<p>可以计算:</p>
+<ul><li>置信区间宽度 <span class="math" data-tex="w = 2u_{\alpha/2}\sqrt{\dfrac{\hat{p}(1 - \hat{p})}{n}}">w = 2u_{\alpha/2}\sqrt{\dfrac{\hat{p}(1 - \hat{p})}{n}}</span> .</li><li>要求的样本量</li></ul>
+<div class="math-block" data-tex="n = \dfrac{4 u_{{\alpha}/{2}}^2 \cdot \hat{p}(1 - \hat{p})}{w^2}" data-display="1">n = \dfrac{4 u_{{\alpha}/{2}}^2 \cdot \hat{p}(1 - \hat{p})}{w^2}</div>
+<p><em>例:</em> 正态总体均值 <span class="math" data-tex="\mu">\mu</span> 的置信上限在 <span class="math" data-tex="\sigma^2">\sigma^2</span> 已知时可以写为 <span class="math" data-tex="\bar{x} + \dfrac{\sigma}{\sqrt{n}} u_\alpha">\bar{x} + \dfrac{\sigma}{\sqrt{n}} u_\alpha</span>.</p>
+<h3 id="64-自助法">6.4 自助法<a class="anchor" href="#64-自助法" aria-label="Link to section">#</a></h3>
+<h4 id="641-基本自助置信区间">6.4.1 基本自助置信区间<a class="anchor" href="#641-基本自助置信区间" aria-label="Link to section">#</a></h4>
+<p>在总体中抽取样本 <span class="math" data-tex="\{x_k\}">\{x_k\}</span>, 从样本中有放回地抽取一组样本量同样为 <span class="math" data-tex="n">n</span> 的样本 <span class="math" data-tex="\{x_k^*\}">\{x_k^*\}</span>, 称为一个自助样本. 基于自助样本计算统计量 <span class="math" data-tex="\hat{\theta}">\hat{\theta}</span> 的值, 称为 <span class="math" data-tex="\hat{\theta}">\hat{\theta}</span> 的一个自助版本. 重复 <span class="math" data-tex="B">B</span> 次, 在 <span class="math" data-tex="B">B</span> 个自助版本中记 <span class="math" data-tex="\alpha/2">\alpha/2</span> 分位数为 <span class="math" data-tex="a">a</span>, <span class="math" data-tex="1 - \alpha/2">1 - \alpha/2</span> 分位数为 <span class="math" data-tex="b">b</span>, 则 <span class="math" data-tex="\theta">\theta</span> 的 <span class="math" data-tex="1 - \alpha">1 - \alpha</span> 基本自助区间为</p>
+<div class="math-block" data-tex="[2\hat{\theta} - b, 2\hat{\theta} - a]" data-display="1">[2\hat{\theta} - b, 2\hat{\theta} - a]</div>
+<h4 id="642-自助-t-置信区间">6.4.2 自助 t 置信区间<a class="anchor" href="#642-自助-t-置信区间" aria-label="Link to section">#</a></h4>
+<p>记自助版本 <span class="math" data-tex="\hat{\theta}^*">\hat{\theta}^*</span> 的标准差估计为</p>
+<div class="math-block" data-tex="\widehat{\mathrm{se}}_B(\hat{\theta}) = \sqrt{\dfrac{1}{B - 1} \sum_{i=1}^{B} (\hat{\theta}_i^* - \bar{\hat{\theta}}^*)^2}" data-display="1">\widehat{\mathrm{se}}_B(\hat{\theta}) = \sqrt{\dfrac{1}{B - 1} \sum_{i=1}^{B} (\hat{\theta}_i^* - \bar{\hat{\theta}}^*)^2}</div>
+<p>第 <span class="math" data-tex="b">b</span> 个重复下的 "<span class="math" data-tex="T">T</span> 类型" 为</p>
+<div class="math-block" data-tex="t^{(b)} = \dfrac{\hat{\theta}_b^* - \hat{\theta}}{\widehat{\mathrm{se}}_B(\hat{\theta}_b^*)}" data-display="1">t^{(b)} = \dfrac{\hat{\theta}_b^* - \hat{\theta}}{\widehat{\mathrm{se}}_B(\hat{\theta}_b^*)}</div>
+<p>其中 <span class="math" data-tex="\widehat{\mathrm{se}}_B(\hat{\theta}_b^*)">\widehat{\mathrm{se}}_B(\hat{\theta}_b^*)</span> 是对第 <span class="math" data-tex="b">b</span> 个自助样本再采用自助法生成 <span class="math" data-tex="R">R</span> 个自助版本得到的 <span class="math" data-tex="\hat{\theta}_b^*">\hat{\theta}_b^*</span> 的标准差.</p>
+<p>记 "<span class="math" data-tex="T">T</span> 类型" 中的 <span class="math" data-tex="\alpha/2">\alpha/2</span> 分位数为 <span class="math" data-tex="t_a">t_a</span>, <span class="math" data-tex="1 - \alpha/2">1 - \alpha/2</span> 分位数为 <span class="math" data-tex="t_b">t_b</span>, 则最终得到的 <span class="math" data-tex="1 - \alpha">1 - \alpha</span> 自助 <span class="math" data-tex="t">t</span> 置信区间为</p>
+<div class="math-block" data-tex="[\hat{\theta} - t_b \widehat{\mathrm{se}}_B(\hat{\theta}), \hat{\theta} - t_a \widehat{\mathrm{se}}_B(\hat{\theta})]" data-display="1">[\hat{\theta} - t_b \widehat{\mathrm{se}}_B(\hat{\theta}), \hat{\theta} - t_a \widehat{\mathrm{se}}_B(\hat{\theta})]</div>
+<h3 id="65-置信限">6.5 置信限<a class="anchor" href="#65-置信限" aria-label="Link to section">#</a></h3>
+<p>"参数 <span class="math" data-tex="\theta">\theta</span> 的置信系数为 <span class="math" data-tex="1 - \alpha">1 - \alpha</span> 的置信上限是 <span class="math" data-tex="\overline{\theta}">\overline{\theta}</span> " 可表示为</p>
+<div class="math-block" data-tex="P(\overline{\theta} \geqslant \theta) = 1 - \alpha" data-display="1">P(\overline{\theta} \geqslant \theta) = 1 - \alpha</div>
+<p>"参数 <span class="math" data-tex="\theta">\theta</span> 的置信系数为 <span class="math" data-tex="1 - \alpha">1 - \alpha</span> 的置信下限是 <span class="math" data-tex="\underline{\theta}">\underline{\theta}</span> " 可表示为</p>
+<div class="math-block" data-tex="P(\underline{\theta} \leqslant \theta) = 1 - \alpha" data-display="1">P(\underline{\theta} \leqslant \theta) = 1 - \alpha</div>
+<hr>
+<h2 id="7-假设检验">7 假设检验<a class="anchor" href="#7-假设检验" aria-label="Link to section">#</a></h2>
+<h3 id="71-假设">7.1 假设<a class="anchor" href="#71-假设" aria-label="Link to section">#</a></h3>
+<h4 id="711-基本概念">7.1.1 基本概念<a class="anchor" href="#711-基本概念" aria-label="Link to section">#</a></h4>
+<ol><li>原假设 <span class="math" data-tex="H_0">H_0</span>, 备择假设 <span class="math" data-tex="H_1">H_1</span>.</li><li>常见的假设: 两点假设, 双边假设, 单边假设.</li><li>检验一个假设时用到的统计量称为假设统计量.<ul><li>使假设得到接受的样本集合 (样本落在区域) 为接受域;</li><li>被拒绝的区域为拒绝域;</li><li>接受域和拒绝域的边界为临界值.</li></ul></li><li>功效函数: 根据样本 <span class="math" data-tex="X">X</span> 所做的一个检验 <span class="math" data-tex="\Psi">\Psi</span>, 对应的功效函数为</li></ol>
+<div class="math-block" data-tex="\beta_\Psi(\theta) = P_\theta(\text{在检验 } \Psi \text{ 下假设 } H_0 \text{ 被否定的概率})" data-display="1">\beta_\Psi(\theta) = P_\theta(\text{在检验 } \Psi \text{ 下假设 } H_0 \text{ 被否定的概率})</div>
+<ol start="5"><li>根据功效函数可以得到检验 <span class="math" data-tex="\Psi">\Psi</span> 的检验水平 <span class="math" data-tex="\alpha">\alpha</span>:</li></ol>
+<div class="math-block" data-tex="\beta_\Psi(\theta) \leqslant \alpha, \quad \forall \theta \in H_0" data-display="1">\beta_\Psi(\theta) \leqslant \alpha, \quad \forall \theta \in H_0</div>
+<h4 id="712-设立假设的原则">7.1.2 设立假设的原则<a class="anchor" href="#712-设立假设的原则" aria-label="Link to section">#</a></h4>
+<p>设立原假设和备择假设的两条原则</p>
+<ul><li>把已有的经过考验的结论或事实作为原假设 <span class="math" data-tex="H_0">H_0</span>;</li><li>把希望得到的结论放在备择假设 <span class="math" data-tex="H_1">H_1</span>, 希望能通过拒绝原假设得到希望得到的结论.</li></ul>
+<h3 id="72-两类错误">7.2 两类错误<a class="anchor" href="#72-两类错误" aria-label="Link to section">#</a></h3>
+<h4 id="0721-第一类错误">07.2.1 第一类错误<a class="anchor" href="#0721-第一类错误" aria-label="Link to section">#</a></h4>
+<ul><li>现实里 <span class="math" data-tex="H_0">H_0</span> 成立, 但检验 <span class="math" data-tex="\Psi">\Psi</span> 拒绝了 <span class="math" data-tex="H_0">H_0</span>, 则称为第一类错误, 即 "弃真错误".</li><li>犯错误的概率为 <span class="math" data-tex="\alpha">\alpha</span>, 称为显著性水平, 是我们需要预先控制的量;</li></ul>
+<h4 id="722-第二类错误">7.2.2 第二类错误<a class="anchor" href="#722-第二类错误" aria-label="Link to section">#</a></h4>
+<ul><li>现实里 <span class="math" data-tex="H_{1}">H_{1}</span> 成立, 但检验 <span class="math" data-tex="\Psi">\Psi</span> 接受了 <span class="math" data-tex="H_0">H_0</span>, 则称为第二类错误, 即 "存伪错误", 发生的概率为 <span class="math" data-tex="\beta">\beta</span>.</li><li>定义检验功效为 <span class="math" data-tex="\mathbb{P}=1-\beta">\mathbb{P}=1-\beta</span>, 这就是检验出真的备择假设的能力.</li><li>可以把第一类错误和第二类错误理解为 "冤枉好 <span class="math" data-tex="H_{0}">H_{0}</span>" 和 "放过坏 <span class="math" data-tex="H_{0}">H_{0}</span>".</li></ul>
+<h3 id="73-显著性检验">7.3 显著性检验<a class="anchor" href="#73-显著性检验" aria-label="Link to section">#</a></h3>
+<p>仅考虑第一类错误的检验称为显著性检验, 显著性检验的一般方法如下:</p>
+<ol><li>求出未知参数 <span class="math" data-tex="\theta">\theta</span> 的一个较优的点估计 <span class="math" data-tex="\hat{\theta}">\hat{\theta}</span>;</li><li>寻找一个检验统计量 <span class="math" data-tex="T(\hat{\theta}, U, \theta_0)">T(\hat{\theta}, U, \theta_0)</span>, 使得 <span class="math" data-tex="\theta = \theta_0">\theta = \theta_0</span> 时 <span class="math" data-tex="T">T</span> 的分布已知;</li><li>根据备择假设的实际意义寻找 <span class="math" data-tex="T">T</span> 的拒绝域;</li><li>计算在原假设成立的条件下犯第一类错误的概率小于等于给定的显著性水平 <span class="math" data-tex="\alpha">\alpha</span>, 得到一个临界值 (<span class="math" data-tex="T">T</span> 在 <span class="math" data-tex="\theta = \theta_0">\theta = \theta_0</span> 的 <span class="math" data-tex="\alpha">\alpha</span> 分位数), 确定拒绝域;</li><li>根据已有数据计算检验统计量是否在拒绝域中;</li><li>根据具体问题解释是否能拒绝原假设.</li></ol>
+<h3 id="74-单个正态总体均值的检验">7.4 单个正态总体均值的检验<a class="anchor" href="#74-单个正态总体均值的检验" aria-label="Link to section">#</a></h3>
+<p>设定假设:</p>
+<ol><li><span class="math" data-tex="H_0: \mu \geqslant \mu_0 \leftrightarrow H_1: \mu &lt; \mu_0">H_0: \mu \geqslant \mu_0 \leftrightarrow H_1: \mu &lt; \mu_0</span>, 左尾检验, 检测某量是否降低;</li><li><span class="math" data-tex="H_0': \mu \leqslant \mu_0 \leftrightarrow H_1': \mu &gt; \mu_0">H_0': \mu \leqslant \mu_0 \leftrightarrow H_1': \mu &gt; \mu_0</span>, 右尾检验, 检验某量是否升高;</li><li><span class="math" data-tex="H_0'': \mu = \mu_0 \leftrightarrow H_1'': \mu \neq \mu_0">H_0'': \mu = \mu_0 \leftrightarrow H_1'': \mu \neq \mu_0</span>, 双尾检验, 检验某量是否存在偏差</li></ol>
+<h4 id="741-当-sigma2-已知">7.4.1 当 <span class="math" data-tex="\sigma^2">\sigma^2</span> 已知<a class="anchor" href="#741-当-sigma2-已知" aria-label="Link to section">#</a></h4>
+<div class="math-block" data-tex="Z = \dfrac{\sqrt{n}(\bar{X} - \mu_0)}{\sigma} \sim N(0, 1)" data-display="1">Z = \dfrac{\sqrt{n}(\bar{X} - \mu_0)}{\sigma} \sim N(0, 1)</div>
+<p>水平为 <span class="math" data-tex="\alpha">\alpha</span> 的检验为:</p>
+<ul><li><span class="math" data-tex="\Psi">\Psi</span>: 当 <span class="math" data-tex="Z &lt; -u_\alpha">Z &lt; -u_\alpha</span> 时拒绝 <span class="math" data-tex="H_0">H_0</span>, 否则不能拒绝 <span class="math" data-tex="H_0">H_0</span>;</li><li><span class="math" data-tex="\Psi'">\Psi'</span>: 当 <span class="math" data-tex="Z &gt; u_\alpha">Z &gt; u_\alpha</span> 时拒绝 <span class="math" data-tex="H_0'">H_0'</span>, 否则不能拒绝 <span class="math" data-tex="H_0'">H_0'</span>;</li><li><span class="math" data-tex="\Psi''">\Psi''</span>: 当 <span class="math" data-tex="|Z| &gt; u_{\alpha/2}">|Z| &gt; u_{\alpha/2}</span> 时拒绝 <span class="math" data-tex="H_0''">H_0''</span>, 否则不能拒绝 <span class="math" data-tex="H_0''">H_0''</span>.</li></ul>
+<p><img src="/Notes/excalidraw-svg/接受域.svg" alt="接受域" loading="lazy"></p>
+<h4 id="742-当-sigma2-未知">7.4.2 当 <span class="math" data-tex="\sigma^2">\sigma^2</span> 未知<a class="anchor" href="#742-当-sigma2-未知" aria-label="Link to section">#</a></h4>
+<div class="math-block" data-tex="T = \dfrac{\sqrt{n}(\bar{X} - \mu_0)}{S} \sim t_{n - 1}" data-display="1">T = \dfrac{\sqrt{n}(\bar{X} - \mu_0)}{S} \sim t_{n - 1}</div>
+<p>水平为 <span class="math" data-tex="\alpha">\alpha</span> 的检验为:</p>
+<ul><li><span class="math" data-tex="\Phi">\Phi</span>: 当 <span class="math" data-tex="T &lt;-t_{n - 1}(\alpha)">T &lt;-t_{n - 1}(\alpha)</span> 时拒绝 <span class="math" data-tex="H_0">H_0</span>, 否则不能拒绝 <span class="math" data-tex="H_0">H_0</span>;</li><li><span class="math" data-tex="\Phi'">\Phi'</span>: 当 <span class="math" data-tex="T &gt; t_{n - 1}(\alpha)">T &gt; t_{n - 1}(\alpha)</span> 时拒绝 <span class="math" data-tex="H_0'">H_0'</span>, 否则不能拒绝 <span class="math" data-tex="H_0'">H_0'</span>;</li><li><span class="math" data-tex="\Phi''">\Phi''</span>: 当 <span class="math" data-tex="|T| &gt; t_{n - 1}\left(\alpha/2\right)">|T| &gt; t_{n - 1}\left(\alpha/2\right)</span> 时拒绝 <span class="math" data-tex="H_0''">H_0''</span>, 否则不能拒绝 <span class="math" data-tex="H_0''">H_0''</span>.</li></ul>
+<details class="callout warning" data-type="warning" open="">
+          <summary class="callout-h">注意</summary>
+          <div class="co-body"><p>下面不再写出详细的假设和检验, 只构造枢轴.</p></div></details>
+<h3 id="75-成组比较两个正态总体均值差">7.5 成组比较两个正态总体均值差<a class="anchor" href="#75-成组比较两个正态总体均值差" aria-label="Link to section">#</a></h3>
+<p>记 <span class="math" data-tex="\delta">\delta</span> 为均值差.</p>
+<h4 id="751-当-sigma2-已知">7.5.1 当 <span class="math" data-tex="\sigma^2">\sigma^2</span> 已知<a class="anchor" href="#751-当-sigma2-已知" aria-label="Link to section">#</a></h4>
+<div class="math-block" data-tex="Z = \dfrac{\bar{X} - \bar{Y} - \delta}{\sigma \sqrt{\frac{1}{m} + \frac{1}{n}}} \sim N(0, 1)" data-display="1">Z = \dfrac{\bar{X} - \bar{Y} - \delta}{\sigma \sqrt{\frac{1}{m} + \frac{1}{n}}} \sim N(0, 1)</div>
+<h4 id="752-当-sigma2-未知">7.5.2 当 <span class="math" data-tex="\sigma^2">\sigma^2</span> 未知<a class="anchor" href="#752-当-sigma2-未知" aria-label="Link to section">#</a></h4>
+<div class="math-block" data-tex="T =\dfrac{\bar{X} - \bar{Y} - \delta}{S_T\sqrt{\frac{1}{m} + \frac{1}{n}}} \sim t_{m + n - 2}" data-display="1">T =\dfrac{\bar{X} - \bar{Y} - \delta}{S_T\sqrt{\frac{1}{m} + \frac{1}{n}}} \sim t_{m + n - 2}</div>
+<p><span class="math" data-tex="S_{T}">S_{T}</span> 为合并标准差, 定义见上.</p>
+<h3 id="76-成对比较两个正态总体均值差">7.6 成对比较两个正态总体均值差<a class="anchor" href="#76-成对比较两个正态总体均值差" aria-label="Link to section">#</a></h3>
+<p>构造新的样本 <span class="math" data-tex="Z_i = X_i - Y_i">Z_i = X_i - Y_i</span>, 并对 <span class="math" data-tex="Z">Z</span> 的均值做假设检验.</p>
+<h3 id="77-正态总体方差的检验">7.7 正态总体方差的检验<a class="anchor" href="#77-正态总体方差的检验" aria-label="Link to section">#</a></h3>
+<div class="math-block" data-tex="\chi^2 = \dfrac{(n - 1) S^2}{\sigma_0^2} \sim \chi_{n - 1}^2" data-display="1">\chi^2 = \dfrac{(n - 1) S^2}{\sigma_0^2} \sim \chi_{n - 1}^2</div>
+<h3 id="78-两个正态分布总体方差比的检验">7.8 两个正态分布总体方差比的检验<a class="anchor" href="#78-两个正态分布总体方差比的检验" aria-label="Link to section">#</a></h3>
+<div class="math-block" data-tex="F = \dfrac{S_1^2}{b S_2^2} \sim F_{m - 1, n - 1}" data-display="1">F = \dfrac{S_1^2}{b S_2^2} \sim F_{m - 1, n - 1}</div>
+<h3 id="79-比例-p-的检验">7.9 比例 <span class="math" data-tex="p">p</span> 的检验<a class="anchor" href="#79-比例-p-的检验" aria-label="Link to section">#</a></h3>
+<p>设 <span class="math" data-tex="X">X</span> 是 <span class="math" data-tex="B(1, p)">B(1, p)</span> 的一个样本, 关于 <span class="math" data-tex="p">p</span> 设定假设 <span class="math" data-tex="p\ \Delta\ p_{0}">p\ \Delta\ p_{0}</span>, 其中 <span class="math" data-tex="\Delta">\Delta</span> 表示单边或者双边:</p>
+<p>考虑统计量 <span class="math" data-tex="X = \sum X_i \sim B(n, p)">X = \sum X_i \sim B(n, p)</span>, 由分布函数 <span class="math" data-tex="F_p(C) = \sum_{i=0}^{C} \binom{n}{i} p^i (1 - p)^{n - i}">F_p(C) = \sum_{i=0}^{C} \binom{n}{i} p^i (1 - p)^{n - i}</span>. 常见的对应的三个检验方法为:</p>
+<ul><li><span class="math" data-tex="\psi">\psi</span>: 当 <span class="math" data-tex="X &gt; C">X &gt; C</span> 时拒绝 <span class="math" data-tex="H_0">H_0</span>, 否则不能拒绝 <span class="math" data-tex="H_0">H_0</span>. 其中 <span class="math" data-tex="C">C</span> 由下式决定:</li></ul>
+<div class="math-block" data-tex="F_{p_0}(C) \geqslant 1 - \alpha;" data-display="1">F_{p_0}(C) \geqslant 1 - \alpha;</div>
+<ul><li><span class="math" data-tex="\psi'">\psi'</span>: 当 <span class="math" data-tex="X &lt; C'">X &lt; C'</span> 时拒绝 <span class="math" data-tex="H_0'">H_0'</span>, 否则不能拒绝 <span class="math" data-tex="H_0'">H_0'</span>. 其中 <span class="math" data-tex="C'">C'</span> 由下式决定:</li></ul>
+<div class="math-block" data-tex="F_{p_0}(C' - 1) \leqslant \alpha;" data-display="1">F_{p_0}(C' - 1) \leqslant \alpha;</div>
+<ul><li><span class="math" data-tex="\psi''">\psi''</span>: 当 <span class="math" data-tex="X &lt;C_1">X &lt;C_1</span> 或 <span class="math" data-tex="X&gt; C_2">X&gt; C_2</span> 时拒绝 <span class="math" data-tex="H_0''">H_0''</span>, 否则不能拒绝 <span class="math" data-tex="H_0''">H_0''</span>. 其中 <span class="math" data-tex="C_1, C_2">C_1, C_2</span> 由下式决定:</li></ul>
+<div class="math-block" data-tex="F_{p_0}(C_1 - 1) \leqslant \alpha/2, \quad F_{p_0}(C_2) \geqslant 1 - \alpha/2." data-display="1">F_{p_0}(C_1 - 1) \leqslant \alpha/2, \quad F_{p_0}(C_2) \geqslant 1 - \alpha/2.</div>
+<p><em>例:</em> 以检验 <span class="math" data-tex="\psi">\psi</span> 为例, 实际上 <span class="math" data-tex="C">C</span> 作为整数不一定能取到, 即 <span class="math" data-tex="C">C</span> 满足</p>
+<div class="math-block" data-tex="F_{p_0}(C) &lt; 1 - \alpha &lt; F_{p_0}(C + 1)." data-display="1">F_{p_0}(C) &lt; 1 - \alpha &lt; F_{p_0}(C + 1).</div>
+<p>一种常见的随机化检验是 <span class="math" data-tex="\psi_0">\psi_0</span>:</p>
+<ul><li>当 <span class="math" data-tex="X \leqslant C">X \leqslant C</span> 时不拒绝 <span class="math" data-tex="H_0">H_0</span>;</li><li>当 <span class="math" data-tex="X &gt; C + 1">X &gt; C + 1</span> 时拒绝 <span class="math" data-tex="H_0">H_0</span>;</li><li>当 <span class="math" data-tex="X = C + 1">X = C + 1</span> 时, 从 <span class="math" data-tex="[0, 1]">[0, 1]</span> 中任取一个随机数 <span class="math" data-tex="u">u</span>, 若下式成立则拒绝 <span class="math" data-tex="H_0">H_0</span>, 否则不拒绝, 如下图所示:</li></ul>
+<div class="math-block" data-tex="u &gt; \dfrac{(1 - \alpha) - F_{p_0}(C)}{F_{p_0}(C + 1) - F_{p_0}(C)}" data-display="1">u &gt; \dfrac{(1 - \alpha) - F_{p_0}(C)}{F_{p_0}(C + 1) - F_{p_0}(C)}</div>
+<p><img src="/Notes/excalidraw-svg/随机数落在此区间内.svg" alt="随机数落在此区间内" loading="lazy"></p>
+<h3 id="710-似然比的检验">7.10 似然比的检验<a class="anchor" href="#710-似然比的检验" aria-label="Link to section">#</a></h3>
+<p>考虑假设</p>
+<div class="math-block" data-tex="H_0: \theta \in \Theta_0 \leftrightarrow H_1: \theta \in \Theta_1 = \Theta \setminus \Theta_0" data-display="1">H_0: \theta \in \Theta_0 \leftrightarrow H_1: \theta \in \Theta_1 = \Theta \setminus \Theta_0</div>
+<p>设样本 <span class="math" data-tex="X">X</span> 有联合概率密度函数 <span class="math" data-tex="f(x; \theta)">f(x; \theta)</span>, 称下面统计量为上述假设的似然比:</p>
+<div class="math-block" data-tex="\mathrm{LR(x)} = \dfrac{\sup_{\theta \in \Theta} f(x; \theta)}{\sup_{\theta \in \Theta_0} f(x; \theta)}" data-display="1">\mathrm{LR(x)} = \dfrac{\sup_{\theta \in \Theta} f(x; \theta)}{\sup_{\theta \in \Theta_0} f(x; \theta)}</div>
+<p>而一个似然比的检验 <span class="math" data-tex="\phi">\phi</span> 可以写为: 当 <span class="math" data-tex="\mathrm{LR}(x) &gt; c">\mathrm{LR}(x) &gt; c</span> 时拒绝原假设 <span class="math" data-tex="H_0">H_0</span>, 否则不能拒绝 <span class="math" data-tex="H_0">H_0</span>. 其中常数 <span class="math" data-tex="c">c</span> 由检验水平决定 (此时可以通过 <span class="math" data-tex="\mathrm{LR}(x)">\mathrm{LR}(x)</span> 的分布确定).</p>
+<h3 id="711-似然比的极限分布">7.11 似然比的极限分布<a class="anchor" href="#711-似然比的极限分布" aria-label="Link to section">#</a></h3>
+<ol><li><span class="math" data-tex="\Theta \subset \mathbb{R}^d">\Theta \subset \mathbb{R}^d</span> 是开集;</li><li><span class="math" data-tex="\Theta_0">\Theta_0</span> 是 <span class="math" data-tex="\Theta">\Theta</span> 的一个光滑子流形, 维度为 <span class="math" data-tex="d - t">d - t</span>;</li></ol>
+<p>相对于施加了 <span class="math" data-tex="t">t</span> 个约束, <span class="math" data-tex="\dim \Theta - \dim \Theta_0 = t">\dim \Theta - \dim \Theta_0 = t</span>, 则在原假设 <span class="math" data-tex="H_0">H_0</span> 成立之下, 当样本量 <span class="math" data-tex="n \to \infty">n \to \infty</span> 时有</p>
+<div class="math-block" data-tex="2 \ln \mathrm{LR}(X) \xrightarrow{d} \chi_t^2" data-display="1">2 \ln \mathrm{LR}(X) \xrightarrow{d} \chi_t^2</div>
+<p><em>例:</em> 正态分布中设 <span class="math" data-tex="X_i \sim \mathcal{N}(\mu, \sigma^2)">X_i \sim \mathcal{N}(\mu, \sigma^2)</span>, <span class="math" data-tex="\sigma^2">\sigma^2</span> 已知. 检验 <span class="math" data-tex="H_0: \mu = \mu_0">H_0: \mu = \mu_0</span> 和 <span class="math" data-tex="H_1: \mu \neq \mu_0">H_1: \mu \neq \mu_0</span>. 可知 <span class="math" data-tex="\Theta = \mathbb{R}">\Theta = \mathbb{R}</span>, <span class="math" data-tex="\dim = 1">\dim = 1</span>; <span class="math" data-tex="\Theta_0 = \{\mu_0\}">\Theta_0 = \{\mu_0\}</span>, <span class="math" data-tex="\dim = 0">\dim = 0</span>, 故 <span class="math" data-tex="t = 1">t = 1</span>. 故似然比:</p>
+<div class="math-block" data-tex="\mathrm{LR} = \frac{\sup_{\mu} L(\mu)}{L(\mu_0)} = \exp\left( \frac{n}{2\sigma^2} (\bar{x} - \mu_0)^2 \right)" data-display="1">\mathrm{LR} = \frac{\sup_{\mu} L(\mu)}{L(\mu_0)} = \exp\left( \frac{n}{2\sigma^2} (\bar{x} - \mu_0)^2 \right)</div>
+<p>所以:</p>
+<div class="math-block" data-tex="2 \ln \mathrm{LR} = \frac{n}{\sigma^2} (\bar{x} - \mu_0)^2 = \left( \frac{\bar{x} - \mu_0}{\sigma / \sqrt{n}} \right)^2 \sim \chi^2_1" data-display="1">2 \ln \mathrm{LR} = \frac{n}{\sigma^2} (\bar{x} - \mu_0)^2 = \left( \frac{\bar{x} - \mu_0}{\sigma / \sqrt{n}} \right)^2 \sim \chi^2_1</div>
+<p>这与 <span class="math" data-tex="Z^2 \sim \chi^2_1">Z^2 \sim \chi^2_1</span> 一致.</p>
+<h3 id="712-p-值">7.12 p 值<a class="anchor" href="#712-p-值" aria-label="Link to section">#</a></h3>
+<p>抽象地定义 <span class="math" data-tex="p">p</span> 值为</p>
+<div class="math-block" data-tex="P(\text{得到比当前}\ T\ \text{更极端的值} \mid H_0 \text{ 成立})" data-display="1">P(\text{得到比当前}\ T\ \text{更极端的值} \mid H_0 \text{ 成立})</div>
+<p>对应的检验可以写为 <span class="math" data-tex="\phi">\phi</span>: 当 <span class="math" data-tex="p">p</span> 值 <span class="math" data-tex="&lt; \alpha">&lt; \alpha</span> 时, 拒绝原假设.</p>
+<p><em>例:</em> 正态总体均值的检验 <span class="math" data-tex="H_0: \mu = 2 \leftrightarrow H_1: \mu &gt; 2">H_0: \mu = 2 \leftrightarrow H_1: \mu &gt; 2</span>, 方差 <span class="math" data-tex="\sigma^2 = 1">\sigma^2 = 1</span> 已知, 当前样本 <span class="math" data-tex="X">X</span> 的均值为 <span class="math" data-tex="3.5">3.5</span>, 考虑检验统计量 <span class="math" data-tex="T = \dfrac{\sqrt{n}(\bar{X} - 2)}{1}">T = \dfrac{\sqrt{n}(\bar{X} - 2)}{1}</span>, 当前样本下检验统计量为 <span class="math" data-tex="t_{\text{obs}} = 3.5">t_{\text{obs}} = 3.5</span>, 故对应的 <span class="math" data-tex="p">p</span> 值为</p>
+<div class="math-block" data-tex="P(T \geqslant t_{\text{obs}} \mid H_0) = 1 - \Phi(t_{\text{obs}})" data-display="1">P(T \geqslant t_{\text{obs}} \mid H_0) = 1 - \Phi(t_{\text{obs}})</div>
+<p>其中 <span class="math" data-tex="H_0">H_0</span> 即代表 <span class="math" data-tex="\mu = 2">\mu = 2</span>, 我们已代入检验统计量中.</p>
+<hr>
+<h2 id="8-非参数假设检验">8 非参数假设检验<a class="anchor" href="#8-非参数假设检验" aria-label="Link to section">#</a></h2>
+<h3 id="81-基础概念">8.1 基础概念<a class="anchor" href="#81-基础概念" aria-label="Link to section">#</a></h3>
+<p>我们通常用卡方检验一组数据的拟合优度.</p>
+<h4 id="811-自由度">8.1.1 自由度<a class="anchor" href="#811-自由度" aria-label="Link to section">#</a></h4>
+<p>定义为 <span class="math" data-tex="\mathrm{dof}=n-1-\lambda">\mathrm{dof}=n-1-\lambda</span>, 其中 <span class="math" data-tex="n">n</span> 为类别的个数, <span class="math" data-tex="\lambda">\lambda</span> 为未知参数的个数.</p>
+<h4 id="812-卡方统计量">8.1.2 卡方统计量<a class="anchor" href="#812-卡方统计量" aria-label="Link to section">#</a></h4>
+<div class="math-block" data-tex="\chi^{2}=\sum_{i=1}^k \dfrac{({O_{i}-E_{i}})^{2}}{E_{i}}" data-display="1">\chi^{2}=\sum_{i=1}^k \dfrac{({O_{i}-E_{i}})^{2}}{E_{i}}</div>
+<p>其中 <span class="math" data-tex="O_{i}">O_{i}</span> 是观测频数, <span class="math" data-tex="E_{i}">E_{i}</span> 是期望.</p>
+<h3 id="82-理论分布完全已知-且-有限个取值">8.2 理论分布完全已知 且 有限个取值<a class="anchor" href="#82-理论分布完全已知-且-有限个取值" aria-label="Link to section">#</a></h3>
+<p>总体 <span class="math" data-tex="X">X</span> 的值域为 <span class="math" data-tex="\{a_1, a_2, \ldots, a_k\}">\{a_1, a_2, \ldots, a_k\}</span>, 抽取一个样本量为 <span class="math" data-tex="n">n</span> 的简单样本, 其中有 <span class="math" data-tex="n_i">n_i</span> 次取 <span class="math" data-tex="a_i">a_i</span>, 则</p>
+<div class="math-block" data-tex="Z =\sum_{i=1}^{k} \left[\dfrac{(n_i-n p_{i})^{2}}{n p_{i}}\right]=\sum_{i=1}^{k} \left(\dfrac{n_i^2}{n p_i}\right) - n" data-display="1">Z =\sum_{i=1}^{k} \left[\dfrac{(n_i-n p_{i})^{2}}{n p_{i}}\right]=\sum_{i=1}^{k} \left(\dfrac{n_i^2}{n p_i}\right) - n</div>
+<ul><li>原假设 <span class="math" data-tex="H_0">H_0</span>: 拟合完全吻合理论分布 <span class="math" data-tex="\{p_{1},p_{2}\dots p_{n}\}">\{p_{1},p_{2}\dots p_{n}\}</span>;</li><li>备择假设 <span class="math" data-tex="H_1">H_1</span>: 至少有一个不吻合.</li></ul>
+<p>当 <span class="math" data-tex="n \to \infty">n \to \infty</span>. <span class="math" data-tex="Z">Z</span> 的分布趋于自由度为 <span class="math" data-tex="(k - 1)">(k - 1)</span> 的 <span class="math" data-tex="\chi^2">\chi^2</span> 分布. 对应的检验写为:</p>
+<div class="math-block" data-tex="\phi: \text{当}\ Z &gt; \chi_{k - 1}^2(\alpha)\ \text{时拒绝}\ H_0,\ \text{否则不能拒绝}\ H_0." data-display="1">\phi: \text{当}\ Z &gt; \chi_{k - 1}^2(\alpha)\ \text{时拒绝}\ H_0,\ \text{否则不能拒绝}\ H_0.</div>
+<p>同时定义数据对理论分布的 "拟合优度":</p>
+<div class="math-block" data-tex="p(Z_0) = P(Z \geqslant Z_0) = 1 - F_{\chi_{k - 1}^2}(Z_0)" data-display="1">p(Z_0) = P(Z \geqslant Z_0) = 1 - F_{\chi_{k - 1}^2}(Z_0)</div>
+<h3 id="83-理论分布有类型已知-但-含有有限个未知参数">8.3 理论分布有类型已知 但 含有有限个未知参数<a class="anchor" href="#83-理论分布有类型已知-但-含有有限个未知参数" aria-label="Link to section">#</a></h3>
+<p>总体 <span class="math" data-tex="X">X</span> 的值域为 <span class="math" data-tex="\{a_1, a_2, \ldots, a_k\}">\{a_1, a_2, \ldots, a_k\}</span>, 但含有 <span class="math" data-tex="r">r</span> 个未知参数 <span class="math" data-tex="\theta_1, \theta_2, \ldots, \theta_r">\theta_1, \theta_2, \ldots, \theta_r</span>(<span class="math" data-tex="r &lt; k - 1">r &lt; k - 1</span>). 抽取一个样本量为 <span class="math" data-tex="n">n</span> 的简单样本, 其中有 <span class="math" data-tex="n_i">n_i</span> 次取 <span class="math" data-tex="a_i">a_i</span>, 则</p>
+<div class="math-block" data-tex="Z = \sum_{i=1}^{k} \dfrac{n_i^2}{n \hat{p}_i} - n" data-display="1">Z = \sum_{i=1}^{k} \dfrac{n_i^2}{n \hat{p}_i} - n</div>
+<p>原假设 <span class="math" data-tex="H_0': P(X = a_i) = p_i(\theta_1, \theta_2, \ldots, \theta_r)">H_0': P(X = a_i) = p_i(\theta_1, \theta_2, \ldots, \theta_r)</span> 成立时, 当 <span class="math" data-tex="n \to \infty">n \to \infty</span>, <span class="math" data-tex="Z">Z</span> 的分布趋于自由度为 <span class="math" data-tex="(k - r - 1)">(k - r - 1)</span> 的 <span class="math" data-tex="\chi^2">\chi^2</span> 分布. 对应的检验写为:</p>
+<div class="math-block" data-tex="\phi: \text{当}\ Z &gt; \chi_{k - r - 1}^2(\alpha)\ \text{时拒绝}\ H_0,\ \text{否则不能拒绝}\ H_0" data-display="1">\phi: \text{当}\ Z &gt; \chi_{k - r - 1}^2(\alpha)\ \text{时拒绝}\ H_0,\ \text{否则不能拒绝}\ H_0</div>
+<h3 id="84-列联表的卡方独立性检验">8.4 列联表的卡方独立性检验<a class="anchor" href="#84-列联表的卡方独立性检验" aria-label="Link to section">#</a></h3>
+<p><span class="math" data-tex="A">A</span> 有 <span class="math" data-tex="a">a</span> 个水平,<span class="math" data-tex="B">B</span> 有 <span class="math" data-tex="b">b</span> 个水平. 从总体中抽取 <span class="math" data-tex="n">n</span> 个独立样本, 记录其 <span class="math" data-tex="(A, B)">(A, B)</span> 取值, 整理为 <span class="math" data-tex="a \times b">a \times b</span> 列联表:</p>
+<table><thead><tr><th></th><th><span class="math" data-tex="B_1">B_1</span></th><th><span class="math" data-tex="\cdots">\cdots</span></th><th><span class="math" data-tex="B_b">B_b</span></th><th>行和</th></tr></thead><tbody><tr><td><span class="math" data-tex="A_1">A_1</span></td><td><span class="math" data-tex="n_{11}">n_{11}</span></td><td><span class="math" data-tex="\cdots">\cdots</span></td><td><span class="math" data-tex="n_{1b}">n_{1b}</span></td><td><span class="math" data-tex="n_{1\cdot} = \sum_j n_{1j}">n_{1\cdot} = \sum_j n_{1j}</span></td></tr><tr><td><span class="math" data-tex="\vdots">\vdots</span></td><td><span class="math" data-tex="\vdots">\vdots</span></td><td><span class="math" data-tex="\ddots">\ddots</span></td><td><span class="math" data-tex="\vdots">\vdots</span></td><td><span class="math" data-tex="\vdots">\vdots</span></td></tr><tr><td><span class="math" data-tex="A_a">A_a</span></td><td><span class="math" data-tex="n_{a1}">n_{a1}</span></td><td><span class="math" data-tex="\cdots">\cdots</span></td><td><span class="math" data-tex="n_{ab}">n_{ab}</span></td><td><span class="math" data-tex="n_{a\cdot} = \sum_j n_{aj}">n_{a\cdot} = \sum_j n_{aj}</span></td></tr><tr><td>列和</td><td><span class="math" data-tex="n_{\cdot 1}">n_{\cdot 1}</span></td><td><span class="math" data-tex="\cdots">\cdots</span></td><td><span class="math" data-tex="n_{\cdot b}">n_{\cdot b}</span></td><td><span class="math" data-tex="n = \sum_{i,j} n_{ij}">n = \sum_{i,j} n_{ij}</span></td></tr></tbody></table>
+<p>原假设 <span class="math" data-tex="H_0">H_0</span>: <span class="math" data-tex="A">A</span> 与 <span class="math" data-tex="B">B</span> 独立, 即:</p>
+<div class="math-block" data-tex="\mathbb{P}(A = A_i,\ B = B_j) = \mathbb{P}(A = A_i) \cdot \mathbb{P}(B = B_j), \quad \forall i,j." data-display="1">  \mathbb{P}(A = A_i,\ B = B_j) = \mathbb{P}(A = A_i) \cdot \mathbb{P}(B = B_j), \quad \forall i,j.</div>
+<p>备择假设 <span class="math" data-tex="H_1">H_1</span>: <span class="math" data-tex="A">A</span> 与 <span class="math" data-tex="B">B</span> 不独立.</p>
+<h4 id="841-pearson-卡方统计量">8.4.1 Pearson 卡方统计量<a class="anchor" href="#841-pearson-卡方统计量" aria-label="Link to section">#</a></h4>
+<p>标准形式:</p>
+<div class="math-block" data-tex="\chi^2 = \sum_{i=1}^{a} \sum_{j=1}^{b} \frac{(O_{ij} - E_{ij})^2}{E_{ij}}
+= \sum_{i=1}^{a} \sum_{j=1}^{b} \frac{\left(n_{ij} - \dfrac{n_{i\cdot} n_{\cdot j}}{n}\right)^2}{\dfrac{n_{i\cdot} n_{\cdot j}}{n}}" data-display="1">\chi^2 = \sum_{i=1}^{a} \sum_{j=1}^{b} \frac{(O_{ij} - E_{ij})^2}{E_{ij}}
+= \sum_{i=1}^{a} \sum_{j=1}^{b} \frac{\left(n_{ij} - \dfrac{n_{i\cdot} n_{\cdot j}}{n}\right)^2}{\dfrac{n_{i\cdot} n_{\cdot j}}{n}}</div>
+<p>等价于:</p>
+<div class="math-block" data-tex="Z = \sum_{i=1}^{a} \sum_{j=1}^{b} \frac{(n n_{ij} - n_{i\cdot} n_{\cdot j})^2}{n \, n_{i\cdot} n_{\cdot j}} = \chi^2." data-display="1">Z = \sum_{i=1}^{a} \sum_{j=1}^{b} \frac{(n n_{ij} - n_{i\cdot} n_{\cdot j})^2}{n \, n_{i\cdot} n_{\cdot j}} = \chi^2.</div>
+<p>在 <span class="math" data-tex="H_0">H_0</span> 成立且 <span class="math" data-tex="n \to \infty">n \to \infty</span> 时:</p>
+<div class="math-block" data-tex="\chi^2 \xrightarrow{d} \chi^2_{(a-1)(b-1)}." data-display="1">\chi^2 \xrightarrow{d} \chi^2_{(a-1)(b-1)}.</div>
+<h4 id="842-自由度">8.4.2 自由度<a class="anchor" href="#842-自由度" aria-label="Link to section">#</a></h4>
+<p>由于每一行, 每一列消去一个自由度, <span class="math" data-tex="\mathrm{dof}=(a-1)(b-1)">\mathrm{dof}=(a-1)(b-1)</span>.</p>
+<h4 id="843-检验">8.4.3 检验<a class="anchor" href="#843-检验" aria-label="Link to section">#</a></h4>
+<ul><li>计算观测统计量 <span class="math" data-tex="\chi^2_{\text{obs}}">\chi^2_{\text{obs}}</span>;</li><li>查表得临界值 <span class="math" data-tex="\chi^2_{(a-1)(b-1)}(\alpha)">\chi^2_{(a-1)(b-1)}(\alpha)</span>;</li><li>决策:<ul><li>若 <span class="math" data-tex="\chi^2_{\text{obs}} &gt; \chi^2_{(a-1)(b-1)}(\alpha)">\chi^2_{\text{obs}} &gt; \chi^2_{(a-1)(b-1)}(\alpha)</span>, 拒绝 <span class="math" data-tex="H_0">H_0</span>, 认为 <span class="math" data-tex="A">A</span> 与 <span class="math" data-tex="B">B</span> 相关;</li><li>否则, 不拒绝 <span class="math" data-tex="H_0">H_0</span>.</li></ul></li></ul>
+<hr>
+<p>最后: 不要认为看完了笔记就掉以轻心, 切记刷往年真题. 并且十分建议刷考研数一的概率论真题. 祝大家考试顺利. <img src="/Notes/assets/Q 酱的概统笔记 v2.3/最后的台词.jpg" alt="最后的台词.jpg" loading="lazy" width="600" style="display:block;margin:0 auto"></p>
+<p><sup class="footnote" id="fnref-4"><a href="#fn-4">4</a></sup>:这实际上和 Copula 理论相关. Copula 函数指的是一类把边缘分布 <span class="math" data-tex="u">u</span>, <span class="math" data-tex="v">v</span> 变成联合分布的函数的函数 (<span class="math" data-tex="[0,1]^{2}\to[0,1]">[0,1]^{2}\to[0,1]</span>). 独立性对应的 Independence Copula (<span class="math" data-tex="C(u,v)=uv">C(u,v)=uv</span>) 只是其中一类能保证相关系数为 <span class="math" data-tex="0">0</span> 的 Copula 函数. 还有其他诸如 Gauss Copula (<span class="math" data-tex="C_\rho^{\text{Gauss}}(u, v) = \Phi_2\big(\Phi^{-1}(u), \Phi^{-1}(v); \rho\big)">C_\rho^{\text{Gauss}}(u, v) = \Phi_2\big(\Phi^{-1}(u), \Phi^{-1}(v); \rho\big)</span>) 等等多种函数, 能够构造一些不独立但相关系数为 <span class="math" data-tex="0">0</span> 的联合分布的方法. 选择题里不要写错了哦!</p>
+<hr><section class="footnotes"><ol><li id="fn-1"><a href="#fnref-1" class="footnote-backref">↩</a> 指 Qwen, 撰写笔记时的版本号为 Qwen-3Max.</li><li id="fn-2"><a href="#fnref-2" class="footnote-backref">↩</a> 泊松过程 (Poisson process) 是一个计数过程 <span class="math" data-tex="\{N(t),\, t \ge 0\}">\{N(t),\, t \ge 0\}</span>, 满足 ① <span class="math" data-tex="N(0)=0">N(0)=0</span>；② 独立增量性 (任意不相交时间区间内的事件数相互独立); ③ 平稳增量性; ④ 每个长度为 <span class="math" data-tex="t">t</span> 的区间内事件数服从参数为 <span class="math" data-tex="\lambda t">\lambda t</span> 的泊松分布 (即 <span class="math" data-tex="\mathbb{P}(N(t+s)-N(s)=k)=\frac{(\lambda t)^k e^{-\lambda t}}{k!}">\mathbb{P}(N(t+s)-N(s)=k)=\frac{(\lambda t)^k e^{-\lambda t}}{k!}</span>). 等价地, 其事件间隔时间序列 <span class="math" data-tex="\{X_n\}">\{X_n\}</span> 是独立同分布的指数随机变量 <span class="math" data-tex="X_n \sim \mathrm{Exp}(\lambda)">X_n \sim \mathrm{Exp}(\lambda)</span>, 从而第 <span class="math" data-tex="n">n</span> 次事件发生时刻 <span class="math" data-tex="T_n = \sum_{i=1}^n X_i \sim \mathrm{Gamma}(n, \lambda)">T_n = \sum_{i=1}^n X_i \sim \mathrm{Gamma}(n, \lambda)</span>. 该过程具有无记忆性, 且在给定 <span class="math" data-tex="N(t)=n">N(t)=n</span> 的条件下, <span class="math" data-tex="n">n</span> 个事件的发生时刻在 <span class="math" data-tex="[0,t]">[0,t]</span> 上的联合分布等同于 <span class="math" data-tex="n">n</span> 个独立 <span class="math" data-tex="\mathcal{U}(0,t)">\mathcal{U}(0,t)</span> 变量的顺序统计量.</li><li id="fn-3"><a href="#fnref-3" class="footnote-backref">↩</a> 速率参数化 , <span class="math" data-tex="\beta">\beta</span> 为 rate.</li><li id="fn-5"><a href="#fnref-5" class="footnote-backref">↩</a> 显然在哪?</li><li id="fn-6"><a href="#fnref-6" class="footnote-backref">↩</a> 若方差不同, 则使用 Welch–Satterthwaite 近似.</li></ol></section></div>
+        <div class="pager">
+          <a class="pg" href="/Notes/n/probability-theory/">
+              <small>← 上一篇</small>
+              <b>Q 酱的概统笔记（概率论）</b>
+            </a>
+          <a class="pg next" href="/Notes/n/optics-formulas/">
+              <small>下一篇 →</small>
+              <b>理论控也能记住的光学公式</b>
+            </a>
+        </div>
+      </article>
+    </div>
+  </div>
+
+        </div>
+      </main>
+      <aside class="side side-r" aria-label="笔记详情">
+        <div class="pane-tabs">
+          <button id="tocTab">大纲</button>
+          <button id="inTab">入链</button>
+          <button id="outTab">出链</button>
+          <button id="closeOutline" class="rib" type="button" title="收起右侧栏" aria-label="收起右侧栏">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 6 12 12M6 18 18 6"></path>
+            </svg>
+          </button>
+        </div>
+        <div class="side-body scroll" id="rightBody"></div>
+        <div class="side-body scroll" id="relations" hidden></div>
+      </aside>
+    </div>
+    <div class="scrim-side" id="sideScrim"></div>
+
+    <!-- Theme picker -->
+<div class="scrim" id="themeScrim" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div class="theme-pop">
+    <div class="theme-pop-head">
+      <span id="settingsTitle"></span> 
+      <button id="closeSettings" aria-label="关闭外观设置">
+        ×
+      </button>
+    </div>
+    <div id="typeSettings">
+      <div class="settings-row">
+        正文字号<div id="sizeOptions"></div>
+      </div>
+      <div class="settings-row">
+        正文字间距<div id="spacingOptions" role="group" aria-label="正文字间距"></div>
+      </div>
+      <div class="settings-row">
+        正文行距<div id="leadingOptions" role="group" aria-label="正文行距"></div>
+      </div>
+      <div class="settings-row">
+        阅读宽度<div id="widthOptions" role="group" aria-label="阅读宽度"></div>
+      </div>
+    </div>
+    <div id="toneSettings">
+      <div class="mode-options" role="group" aria-label="明暗模式">
+        <button data-mode="light">日间</button>
+        <button data-mode="dark">夜间</button>
+        <button data-mode="system" title="跟随浏览器的明暗偏好">
+          跟随系统
+        </button>
+      </div>
+      <h3 id="toneLabel">颜色主题</h3>
+      <div class="theme-grid" role="group" aria-labelledby="toneLabel"></div>
+    </div>
+  </div>
+</div>
+<div class="peek" id="peek" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

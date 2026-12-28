@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-palette="topaz" data-tone="jade">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-BFw4HC/K3dAAvi2wAjasWU86bFukHYEH1hAUo9OH6oI='">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+    <title>理论控也能记住的热学公式 · 因果交流电灯</title>
+    <meta name="description" content="用热力学第一、第二定律描述宏观过程，再从分子速率分布出发，整理气体输运和相变的常用公式。">
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-6ZPNG4BVK1"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-6ZPNG4BVK1");
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/logo.svg?v=6">
+
+    <script type="module" src="/_astro/NotesLayout.astro_astro_type_script_index_0_lang.BU96-iER.js"></script>
+  <link rel="stylesheet" href="/_astro/NotesLayout.CetMRR11.css"></head>
+  <body class="reading" data-left="off" data-right="off" data-width="normal" data-active="thermodynamics-formulas" data-notes="[{&quot;slug&quot;:&quot;atomic-physics&quot;,&quot;title&quot;:&quot;理论控也能记住的量子物理公式&quot;,&quot;folder&quot;:&quot;原子物理&quot;,&quot;order&quot;:9,&quot;tags&quot;:[&quot;原子物理&quot;,&quot;公式集&quot;],&quot;created&quot;:&quot;2026-03-23&quot;,&quot;updated&quot;:&quot;2026-12-25&quot;,&quot;pdf&quot;:&quot;/Notes/files/理论控也能记住的原子物理公式.pdf&quot;,&quot;summary&quot;:&quot;从 Rutherford 散射、黑体辐射和 Bohr 模型讲起，整理原子能级、外磁场效应、X 射线与分子光谱公式。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:1108,&quot;chars&quot;:10261,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;linear-algebra-1&quot;,&quot;title&quot;:&quot;理论控也能看懂的线代笔记（上）&quot;,&quot;folder&quot;:&quot;线性代数&quot;,&quot;order&quot;:6,&quot;tags&quot;:[&quot;线性代数&quot;,&quot;课程笔记&quot;],&quot;created&quot;:&quot;2025-06-19&quot;,&quot;updated&quot;:&quot;2026-10-15&quot;,&quot;pdf&quot;:&quot;/Notes/files/理论控也能看懂的线代笔记 Ver 1.2.pdf&quot;,&quot;summary&quot;:&quot;从解线性方程组出发，依次引入向量组和线性空间，再回过头看矩阵怎样描述线性变换。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:1527,&quot;chars&quot;:12021,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;linear-algebra-2&quot;,&quot;title&quot;:&quot;理论控也能看懂的线代笔记（下）&quot;,&quot;folder&quot;:&quot;线性代数&quot;,&quot;order&quot;:7,&quot;tags&quot;:[&quot;线性代数&quot;,&quot;课程笔记&quot;],&quot;created&quot;:&quot;2025-06-19&quot;,&quot;updated&quot;:&quot;2026-10-15&quot;,&quot;pdf&quot;:&quot;/Notes/files/理论控也能看懂的线代笔记 Ver 1.2.pdf&quot;,&quot;summary&quot;:&quot;从迹、行列式与秩入手，讨论矩阵相似和 Jordan 标准形，再用内积空间理解实对称矩阵与二次型。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:3709,&quot;chars&quot;:32563,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;probability-distributions&quot;,&quot;title&quot;:&quot;概率论分布速查表&quot;,&quot;folder&quot;:&quot;概率统计&quot;,&quot;order&quot;:5,&quot;tags&quot;:[&quot;概率统计&quot;,&quot;速查表&quot;],&quot;created&quot;:&quot;2026-01-09&quot;,&quot;updated&quot;:&quot;2026-07-26&quot;,&quot;pdf&quot;:&quot;/Notes/files/概率论分布速查表.png&quot;,&quot;summary&quot;:&quot;对照常见离散分布和连续分布的参数、概率公式、期望与方差，附正态分布的线性变换性质。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:55,&quot;chars&quot;:397,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;probability-theory&quot;,&quot;title&quot;:&quot;Q 酱的概统笔记（概率论）&quot;,&quot;folder&quot;:&quot;概率统计&quot;,&quot;order&quot;:1,&quot;tags&quot;:[&quot;概率统计&quot;,&quot;课程笔记&quot;],&quot;created&quot;:&quot;2026-01-06&quot;,&quot;updated&quot;:&quot;2026-07-21&quot;,&quot;pdf&quot;:&quot;/Notes/files/Q 酱的概统笔记 v2.3.pdf&quot;,&quot;summary&quot;:&quot;从古典概率和条件概率出发，介绍随机变量、常见分布与数字特征，最后讨论大数定律和中心极限定理。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:2641,&quot;chars&quot;:17371,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;mathematical-statistics&quot;,&quot;title&quot;:&quot;Q 酱的概统笔记（数理统计）&quot;,&quot;folder&quot;:&quot;概率统计&quot;,&quot;order&quot;:2,&quot;tags&quot;:[&quot;概率统计&quot;,&quot;课程笔记&quot;],&quot;created&quot;:&quot;2026-01-06&quot;,&quot;updated&quot;:&quot;2026-07-21&quot;,&quot;pdf&quot;:&quot;/Notes/files/Q 酱的概统笔记 v2.3.pdf&quot;,&quot;summary&quot;:&quot;怎样从样本推断总体？从抽样分布讲到点估计与区间估计，再比较参数检验和非参数检验。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:2814,&quot;chars&quot;:19210,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;optics-formulas&quot;,&quot;title&quot;:&quot;理论控也能记住的光学公式&quot;,&quot;folder&quot;:&quot;光学&quot;,&quot;order&quot;:8,&quot;tags&quot;:[&quot;光学&quot;,&quot;公式集&quot;],&quot;created&quot;:&quot;2025-11-22&quot;,&quot;updated&quot;:&quot;2026-07-21&quot;,&quot;pdf&quot;:&quot;/Notes/files/理论控也能记住的光学公式 v1.3.pdf&quot;,&quot;summary&quot;:&quot;从光线成像到干涉、衍射和偏振，按几何光学与波动光学的脉络整理常用公式。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:1198,&quot;chars&quot;:11889,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;lagrangian-mechanics&quot;,&quot;title&quot;:&quot;拝啓、送るよリリィ&quot;,&quot;folder&quot;:&quot;理论力学&quot;,&quot;order&quot;:4,&quot;tags&quot;:[&quot;理论力学&quot;,&quot;课程笔记&quot;],&quot;created&quot;:&quot;2025-09-22&quot;,&quot;updated&quot;:&quot;2026-07-15&quot;,&quot;pdf&quot;:&quot;&quot;,&quot;summary&quot;:&quot;一份从变分法讲起的经典力学笔记。沿着最小作用量原理，讨论位形空间、对称性与守恒律。&quot;,&quot;unfinished&quot;:&quot;9 General Relativity&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:1553,&quot;chars&quot;:20243,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;thermodynamics-formulas&quot;,&quot;title&quot;:&quot;理论控也能记住的热学公式&quot;,&quot;folder&quot;:&quot;热学&quot;,&quot;order&quot;:10,&quot;tags&quot;:[&quot;热学&quot;,&quot;公式集&quot;],&quot;created&quot;:&quot;2025-06-14&quot;,&quot;updated&quot;:&quot;2026-03-17&quot;,&quot;pdf&quot;:&quot;/Notes/files/理论控也能记住的热学公式 v1.0.pdf&quot;,&quot;summary&quot;:&quot;用热力学第一、第二定律描述宏观过程，再从分子速率分布出发，整理气体输运和相变的常用公式。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:485,&quot;chars&quot;:5119,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;laplace-transform&quot;,&quot;title&quot;:&quot;拉普拉斯变换速查表&quot;,&quot;folder&quot;:&quot;复变函数&quot;,&quot;order&quot;:3,&quot;tags&quot;:[&quot;复变函数&quot;,&quot;速查表&quot;],&quot;created&quot;:&quot;2025-12-24&quot;,&quot;updated&quot;:&quot;2025-12-31&quot;,&quot;pdf&quot;:&quot;/Notes/files/拉普拉斯.png&quot;,&quot;summary&quot;:&quot;按求导、积分和乘除运算整理变换规则，附常用函数与拉普拉斯变换的对照表。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:3,&quot;chars&quot;:24,&quot;mentions&quot;:[],&quot;snippets&quot;:{}}]">
+    <div class="app">
+      <nav class="ribbon scroll" aria-label="笔记工具">
+  <div class="ribbon-head">
+    <button type="button" class="mark" title="打开笔记目录" aria-label="打开笔记目录" aria-controls="fileTree">
+      <img src="/Notes/avatar.jpg" alt="" class="mark-img">
+    </button>
+    <button id="closeTree" type="button" aria-controls="fileTree" title="收起左侧栏" aria-label="收起左侧栏" inert>
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 12H4m7-7-7 7 7 7"></path>
+      </svg>
+    </button>
+  </div>
+  <button id="btnLeft" aria-controls="fileTree" class="rib" type="button" title="笔记目录" aria-label="笔记目录">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"></path>
+    </svg>
+  </button>
+  <button id="btnSearch" aria-controls="fileTree" class="rib" type="button" title="搜索笔记" aria-label="搜索笔记">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6"></path>
+    </svg>
+  </button>
+  <button id="btnOutline" class="rib" type="button" title="文章大纲" aria-label="文章大纲">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M8 6h13M8 12h13M8 18h13M3 6h.2M3 12h.2M3 18h.2"></path>
+    </svg>
+  </button>
+  <button id="btnLinks" class="rib" type="button" title="入链与出链" aria-label="入链与出链">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07L12 5M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07L12 19"></path>
+    </svg>
+  </button>
+  <button id="btnFriends" class="rib" type="button" title="友链" aria-label="友链">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M14 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM3 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1M17 5a3.5 3.5 0 0 1 0 7M20 15q2 1 2 5"></path>
+    </svg>
+  </button>
+  <div class="rib-sp"></div>
+  <button id="btnType" class="rib" type="button" title="正文字号与阅读宽度" aria-label="正文字号与阅读宽度" aria-haspopup="dialog">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M2 19 7.5 5 13 19M4 14h7M16 11q5-2 5 2v6m0-5c-8-1-6 8 0 4"></path>
+    </svg>
+  </button>
+  <button id="btnAppear" class="rib" type="button" title="切换主题" aria-label="切换主题" aria-haspopup="dialog">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 2a10 10 0 1 0 0 20c2 0 2.6-1.5 1.7-3-1.6-2.7.2-4 2.3-4h2a4 4 0 0 0 4-4c0-5-5-9-10-9Z"></path>
+      <path stroke-width="3" d="M6.5 12h.01M9 7.5h.01M14 6.5h.01M18 10h.01"></path>
+    </svg>
+  </button>
+  <a class="rib home-link" href="/" title="返回个人主页" aria-label="返回个人主页">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 10 12 3l9 7v10H15v-7H9v7H3Z"></path>
+    </svg>
+  </a>
+</nav>
+<aside class="side side-l" id="fileTree" aria-label="笔记导航">
+  <div id="navigator">
+    <div class="scroll" id="folders"></div>
+    <div class="list-head">
+      <strong id="folderName"></strong>
+      <select id="kind" aria-label="资料类型">
+        <option value="">全部类型</option>
+      </select>
+    </div>
+    <div class="scroll" id="files"></div>
+  </div>
+  <div id="searchPane" inert>
+    <input type="search" id="palInput" autocomplete="off" placeholder="搜索笔记、章节或正文" aria-label="搜索笔记、章节或正文">
+    <div id="resultCount" role="status"></div>
+    <div id="results" class="scroll"></div>
+  </div>
+</aside>
+      <main class="main">
+        <div id="view" class="view scroll">
+          
+  <div class="pad">
+    <div class="wrap">
+      <article class="rise">
+        <header class="note-head">
+          <div class="note-kicker">
+            <a href="/Notes/">全部笔记</a>　/　热学
+          </div>
+          <h1 class="note-title">理论控也能记住的热学公式</h1>
+          
+          
+          <div class="note-meta">
+            <span title="按原稿创建日期估算">发布于 2025.06.14</span>
+            <span class="sep"></span>
+            <span>更新于 2026.03.17</span>
+            <span class="sep"></span>
+            <span>5,119 字符</span>
+            <a class="note-category" href="/Notes/#/tag/%E5%85%AC%E5%BC%8F%E9%9B%86">
+              公式集
+            </a>
+          </div>
+        </header>
+        
+            <div class="pdf-panel">
+              <div class="pdf-ico">PDF</div>
+              <div class="pdf-txt">
+                <b>理论控也能记住的热学公式 v1.0.pdf</b>
+              </div>
+              <button class="btn btn-ghost" id="pdfToggle" type="button">
+                预览
+              </button>
+              <a class="btn btn-primary" href="/Notes/files/理论控也能记住的热学公式 v1.0.pdf" download data-pdf-download>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"></path>
+                </svg>
+                下载
+              </a>
+            </div>
+            <div class="pdf-frame" id="pdfFrame" hidden></div>
+          
+        <div class="md" id="mdBody" data-headings="[{&quot;id&quot;:&quot;1-第一章-热学基础知识&quot;,&quot;level&quot;:2,&quot;text&quot;:&quot;1 第一章 热学基础知识&quot;},{&quot;id&quot;:&quot;11-压强公式&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;1.1 压强公式&quot;},{&quot;id&quot;:&quot;12-碰壁数&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;1.2 碰壁数&quot;},{&quot;id&quot;:&quot;13-碰撞数&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;1.3 碰撞数&quot;},{&quot;id&quot;:&quot;14-自由程&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;1.4 自由程&quot;},{&quot;id&quot;:&quot;15-平均动能&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;1.5 平均动能&quot;},{&quot;id&quot;:&quot;16-玻尔兹曼常数&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;1.6 玻尔兹曼常数&quot;},{&quot;id&quot;:&quot;17-范德瓦尔斯&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;1.7 范德瓦尔斯&quot;},{&quot;id&quot;:&quot;2-第二章-热力学第一定律&quot;,&quot;level&quot;:2,&quot;text&quot;:&quot;2 第二章 热力学第一定律&quot;},{&quot;id&quot;:&quot;21-状态方程与响应函数&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;2.1 状态方程与响应函数&quot;},{&quot;id&quot;:&quot;22-热力学第一定律&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;2.2 热力学第一定律&quot;},{&quot;id&quot;:&quot;23-焓&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;2.3 焓&quot;},{&quot;id&quot;:&quot;24-定体热容-cv-和定压热容-cp&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;2.4 定体热容 $C_V$ 和定压热容 $C_p$&quot;},{&quot;id&quot;:&quot;25-绝热系数-gamma&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;2.5 绝热系数 $\\gamma$<br>&quot;},{&quot;id&quot;:&quot;3-第三章-热力学第二定律&quot;,&quot;level&quot;:2,&quot;text&quot;:&quot;3 第三章 热力学第二定律&quot;},{&quot;id&quot;:&quot;31-内能与物态方程由-maxwell-关系导出&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;3.1 内能与物态方程（由 Maxwell 关系导出）&quot;},{&quot;id&quot;:&quot;32-克劳修斯不等式&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;3.2 克劳修斯不等式&quot;},{&quot;id&quot;:&quot;33-熵的公式&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;3.3 熵的公式&quot;},{&quot;id&quot;:&quot;34-卡诺循环&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;3.4 卡诺循环&quot;},{&quot;id&quot;:&quot;35-自由能&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;3.5 自由能&quot;},{&quot;id&quot;:&quot;36-麦克斯韦关系&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;3.6 麦克斯韦关系&quot;},{&quot;id&quot;:&quot;4-第四章-麦克斯韦-玻尔兹曼分布&quot;,&quot;level&quot;:2,&quot;text&quot;:&quot;4 第四章 麦克斯韦-玻尔兹曼分布&quot;},{&quot;id&quot;:&quot;41-麦克斯韦分布律&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;4.1 麦克斯韦分布律&quot;},{&quot;id&quot;:&quot;42-麦克斯韦速率分布律&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;4.2 麦克斯韦速率分布律&quot;},{&quot;id&quot;:&quot;43-三种速度&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;4.3 三种速度&quot;},{&quot;id&quot;:&quot;44-泄流速度分布&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;4.4 泄流速度分布&quot;},{&quot;id&quot;:&quot;45-泄流速率&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;4.5 泄流速率&quot;},{&quot;id&quot;:&quot;46-泄流分布的三种速度&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;4.6 泄流分布的三种速度&quot;},{&quot;id&quot;:&quot;47-玻尔兹曼分布律&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;4.7 玻尔兹曼分布律&quot;},{&quot;id&quot;:&quot;5-第五章-气体输运&quot;,&quot;level&quot;:2,&quot;text&quot;:&quot;5 第五章 气体输运&quot;},{&quot;id&quot;:&quot;51-热传导&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;5.1 热传导&quot;},{&quot;id&quot;:&quot;52-粘滞现象&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;5.2 粘滞现象&quot;},{&quot;id&quot;:&quot;53-扩散现象&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;5.3 扩散现象&quot;},{&quot;id&quot;:&quot;54-系数们&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;5.4 系数们&quot;},{&quot;id&quot;:&quot;6-第六章-凝聚态和相变&quot;,&quot;level&quot;:2,&quot;text&quot;:&quot;6 第六章 凝聚态和相变&quot;},{&quot;id&quot;:&quot;61-表面张力&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;6.1 表面张力&quot;},{&quot;id&quot;:&quot;62-附加压强单面&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;6.2 附加压强（单面）&quot;},{&quot;id&quot;:&quot;63-克拉伯龙方程&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;6.3 克拉伯龙方程&quot;},{&quot;id&quot;:&quot;64-临界点条件&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;6.4 临界点条件&quot;},{&quot;id&quot;:&quot;65-相平衡条件&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;6.5 相平衡条件&quot;}]"><div class="math-block" data-tex="\begin{gather}
+\textbf{因 果 交 流 电 灯}\\
+\because \quad \therefore \quad \sim \quad \otimes
+\end{gather}" data-display="1">\begin{gather}
+\textbf{因 果 交 流 电 灯}\\
+\because \quad \therefore \quad \sim \quad \otimes
+\end{gather}</div>
+<p>更多公式参阅: https://sulcop5.github.io/</p>
+<h2 id="1-第一章-热学基础知识">1 第一章 热学基础知识<a class="anchor" href="#1-第一章-热学基础知识" aria-label="Link to section">#</a></h2>
+<h3 id="11-压强公式">1.1 压强公式<a class="anchor" href="#11-压强公式" aria-label="Link to section">#</a></h3>
+<div class="math-block" data-tex="p=nk_BT=\frac{1}{3}nm\overline{v^2}=\frac{2}{3}n\bar{\varepsilon}" data-display="1">p=nk_BT=\frac{1}{3}nm\overline{v^2}=\frac{2}{3}n\bar{\varepsilon}</div>
+<h3 id="12-碰壁数">1.2 碰壁数<a class="anchor" href="#12-碰壁数" aria-label="Link to section">#</a></h3>
+<div class="math-block" data-tex="\Gamma=\dfrac{1}{6}n\bar{v}" data-display="1">\Gamma=\dfrac{1}{6}n\bar{v}</div>
+<p>为量级估计，实际上系数为 <span class="math" data-tex="\dfrac{1}{4}">\dfrac{1}{4}</span></p>
+<h3 id="13-碰撞数">1.3 碰撞数<a class="anchor" href="#13-碰撞数" aria-label="Link to section">#</a></h3>
+<div class="math-block" data-tex="z=\pi d^2 n \sqrt{2}\bar{v}\approx 10^{27}" data-display="1">z=\pi d^2 n \sqrt{2}\bar{v}\approx 10^{27}</div>
+<p>其中 <span class="math" data-tex="\sqrt{2}\bar{v}">\sqrt{2}\bar{v}</span> 为“平均相对速度”</p>
+<h3 id="14-自由程">1.4 自由程<a class="anchor" href="#14-自由程" aria-label="Link to section">#</a></h3>
+<div class="math-block" data-tex="\bar{\lambda}=\dfrac{\bar{v}}{z}=\dfrac{1}{\sqrt{2}n\pi d^2}\approx 5\times 10^{-6}" data-display="1">\bar{\lambda}=\dfrac{\bar{v}}{z}=\dfrac{1}{\sqrt{2}n\pi d^2}\approx 5\times 10^{-6}</div>
+<h3 id="15-平均动能">1.5 平均动能<a class="anchor" href="#15-平均动能" aria-label="Link to section">#</a></h3>
+<div class="math-block" data-tex="\bar{\varepsilon}=\dfrac{3}{2}k_BT" data-display="1">\bar{\varepsilon}=\dfrac{3}{2}k_BT</div>
+<h3 id="16-玻尔兹曼常数">1.6 玻尔兹曼常数<a class="anchor" href="#16-玻尔兹曼常数" aria-label="Link to section">#</a></h3>
+<div class="math-block" data-tex="R=N_A\cdot k_B" data-display="1">R=N_A\cdot k_B</div>
+<h3 id="17-范德瓦尔斯">1.7 范德瓦尔斯<a class="anchor" href="#17-范德瓦尔斯" aria-label="Link to section">#</a></h3>
+<div class="math-block" data-tex="(p+\dfrac{a}{V_{mol}^2})(V_{mol}-b)=RT" data-display="1">(p+\dfrac{a}{V_{mol}^2})(V_{mol}-b)=RT</div>
+<ul><li><strong>a</strong>：分子间作用力的修正量</li><li><strong>b</strong>：分子体积的修正量</li></ul>
+<h2 id="2-第二章-热力学第一定律">2 第二章 热力学第一定律<a class="anchor" href="#2-第二章-热力学第一定律" aria-label="Link to section">#</a></h2>
+<h3 id="21-状态方程与响应函数">2.1 状态方程与响应函数<a class="anchor" href="#21-状态方程与响应函数" aria-label="Link to section">#</a></h3>
+<div class="math-block" data-tex="\alpha=\frac{1}{V}\left(\frac{\partial V}{\partial T}\right)_p,\quad
+\kappa_T=-\frac{1}{V}\left(\frac{\partial V}{\partial p}\right)_T,\quad
+\beta=\frac{1}{p}\left(\frac{\partial p}{\partial T}\right)_V" data-display="1">\alpha=\frac{1}{V}\left(\frac{\partial V}{\partial T}\right)_p,\quad
+\kappa_T=-\frac{1}{V}\left(\frac{\partial V}{\partial p}\right)_T,\quad
+\beta=\frac{1}{p}\left(\frac{\partial p}{\partial T}\right)_V</div>
+<ul><li><strong><span class="math" data-tex="\alpha">\alpha</span></strong>：体膨胀系数</li><li><strong><span class="math" data-tex="\kappa_T">\kappa_T</span></strong>：等温压缩系数（注意负号，考试常考符号）</li><li><strong><span class="math" data-tex="\beta">\beta</span></strong>：等体压强系数</li></ul>
+<p>三者关系：<span class="math" data-tex="\alpha=\kappa_T\cdot\beta p">\alpha=\kappa_T\cdot\beta p</span></p>
+<h3 id="22-热力学第一定律">2.2 热力学第一定律<a class="anchor" href="#22-热力学第一定律" aria-label="Link to section">#</a></h3>
+<div class="math-block" data-tex="dU=\delta Q-pdV" data-display="1">dU=\delta Q-pdV</div>
+<p>还有一些其他形式：</p>
+<div class="math-block" data-tex="dU=TdS-pdV+\mu dN\cdots" data-display="1">dU=TdS-pdV+\mu dN\cdots</div>
+<h3 id="23-焓">2.3 焓<a class="anchor" href="#23-焓" aria-label="Link to section">#</a></h3>
+<div class="math-block" data-tex="H=U+pV" data-display="1">H=U+pV</div>
+<h3 id="24-定体热容-cv-和定压热容-cp">2.4 定体热容 <span class="math" data-tex="C_V">C_V</span> 和定压热容 <span class="math" data-tex="C_p">C_p</span><a class="anchor" href="#24-定体热容-cv-和定压热容-cp" aria-label="Link to section">#</a></h3>
+<div class="math-block" data-tex="\begin{aligned}
+C_p-C_V&amp;=\nu R \qquad\text{(理想气体)}\\
+\gamma &amp;=\dfrac{C_p}{C_V}\\
+dU&amp;=C_V\,dT \qquad\text{(理想气体)}\\
+dH&amp;=C_p\,dT \qquad\text{(理想气体)}\\
+\end{aligned}" data-display="1">\begin{aligned}
+C_p-C_V&amp;=\nu R \qquad\text{(理想气体)}\\
+\gamma &amp;=\dfrac{C_p}{C_V}\\
+dU&amp;=C_V\,dT \qquad\text{(理想气体)}\\
+dH&amp;=C_p\,dT \qquad\text{(理想气体)}\\
+\end{aligned}</div>
+<blockquote><p><strong>提醒</strong>：<span class="math" data-tex="dU=C_V dT">dU=C_V dT</span> 和 <span class="math" data-tex="dH=C_p dT">dH=C_p dT</span> 只有理想气体才普遍成立；对一般系统仅分别在等体和等压过程中成立。</p></blockquote>
+<h3 id="25-绝热系数-gamma">2.5 绝热系数 <span class="math" data-tex="\gamma">\gamma</span><br><a class="anchor" href="#25-绝热系数-gamma" aria-label="Link to section">#</a></h3>
+<p>绝热过程中，<span class="math" data-tex="pV^\gamma">pV^\gamma</span> 为常数</p>
+<h2 id="3-第三章-热力学第二定律">3 第三章 热力学第二定律<a class="anchor" href="#3-第三章-热力学第二定律" aria-label="Link to section">#</a></h2>
+<h3 id="31-内能与物态方程由-maxwell-关系导出">3.1 内能与物态方程（由 Maxwell 关系导出）<a class="anchor" href="#31-内能与物态方程由-maxwell-关系导出" aria-label="Link to section">#</a></h3>
+<div class="math-block" data-tex="\left(\dfrac{\partial U}{\partial V}\right)_T=T\left(\dfrac{\partial p}{\partial T}\right)_V-p" data-display="1">\left(\dfrac{\partial U}{\partial V}\right)_T=T\left(\dfrac{\partial p}{\partial T}\right)_V-p</div>
+<h3 id="32-克劳修斯不等式">3.2 克劳修斯不等式<a class="anchor" href="#32-克劳修斯不等式" aria-label="Link to section">#</a></h3>
+<ul><li>不可逆过程 <span class="math" data-tex="\displaystyle\oint \dfrac{\delta Q}{T}&lt;0">\displaystyle\oint \dfrac{\delta Q}{T}&lt;0</span></li><li>可逆过程 <span class="math" data-tex="\displaystyle\oint \dfrac{\delta Q}{T}=0">\displaystyle\oint \dfrac{\delta Q}{T}=0</span></li></ul>
+<h3 id="33-熵的公式">3.3 熵的公式<a class="anchor" href="#33-熵的公式" aria-label="Link to section">#</a></h3>
+<div class="math-block" data-tex="\begin{aligned}
+S(T,V)&amp;=S_0+C_V\ln T+\nu R\ln V_m \\
+S(T,p)&amp;=S_0+C_p\ln T-\nu R\ln p \\
+S(V,p)&amp;=S_0+C_V\ln p+C_p\ln V
+\end{aligned}" data-display="1">\begin{aligned}
+S(T,V)&amp;=S_0+C_V\ln T+\nu R\ln V_m \\
+S(T,p)&amp;=S_0+C_p\ln T-\nu R\ln p \\
+S(V,p)&amp;=S_0+C_V\ln p+C_p\ln V
+\end{aligned}</div>
+<h3 id="34-卡诺循环">3.4 卡诺循环<a class="anchor" href="#34-卡诺循环" aria-label="Link to section">#</a></h3>
+<ul><li><strong>等温膨胀</strong>：<span class="math" data-tex="\displaystyle Q_1=\nu RT_1 \ln\frac{V_B}{V_A}">\displaystyle Q_1=\nu RT_1 \ln\frac{V_B}{V_A}</span></li><li><strong>绝热膨胀</strong>：<span class="math" data-tex="T_1V_B^{\gamma-1}=T_2V_C^{\gamma-1}">T_1V_B^{\gamma-1}=T_2V_C^{\gamma-1}</span></li><li><strong>等温压缩</strong>：<span class="math" data-tex="\displaystyle Q_2=\nu RT_2 \ln\frac{V_C}{V_D}">\displaystyle Q_2=\nu RT_2 \ln\frac{V_C}{V_D}</span></li><li><strong>绝热压缩</strong>：<span class="math" data-tex="T_2V_D^{\gamma-1}=T_1V_A^{\gamma-1}">T_2V_D^{\gamma-1}=T_1V_A^{\gamma-1}</span></li></ul>
+<p>由 <span class="math" data-tex="\dfrac{V_B}{V_A}=\dfrac{V_C}{V_D}">\dfrac{V_B}{V_A}=\dfrac{V_C}{V_D}</span> 得卡诺定理：</p>
+<div class="math-block" data-tex="\eta=1-\frac{T_2}{T_1}" data-display="1">\eta=1-\frac{T_2}{T_1}</div>
+<h3 id="35-自由能">3.5 自由能<a class="anchor" href="#35-自由能" aria-label="Link to section">#</a></h3>
+<div class="math-block" data-tex="\begin{aligned}
+F&amp;=U-TS \quad (\text{亥姆霍兹自由能})\\
+G&amp;=H-TS \quad (\text{吉布斯自由能})\\
+dF&amp;=-S\,dT-p\,dV\\
+dG&amp;=-S\,dT+V\,dp
+\end{aligned}" data-display="1">\begin{aligned}
+F&amp;=U-TS \quad (\text{亥姆霍兹自由能})\\
+G&amp;=H-TS \quad (\text{吉布斯自由能})\\
+dF&amp;=-S\,dT-p\,dV\\
+dG&amp;=-S\,dT+V\,dp
+\end{aligned}</div>
+<h3 id="36-麦克斯韦关系">3.6 麦克斯韦关系<a class="anchor" href="#36-麦克斯韦关系" aria-label="Link to section">#</a></h3>
+<p>由 <span class="math" data-tex="dU=TdS-pdV">dU=TdS-pdV</span> 等全微分条件 <span class="math" data-tex="\left(\dfrac{\partial^2 U}{\partial S\partial V}=\dfrac{\partial^2 U}{\partial V\partial S}\right)">\left(\dfrac{\partial^2 U}{\partial S\partial V}=\dfrac{\partial^2 U}{\partial V\partial S}\right)</span> 导出：</p>
+<div class="math-block" data-tex="\begin{aligned}
+\left(\dfrac{\partial T}{\partial V}\right)_S &amp;= -\left(\dfrac{\partial p}{\partial S}\right)_V \qquad (U,\ \text{左上右下})\\[6pt]
+\left(\dfrac{\partial T}{\partial p}\right)_S &amp;= \left(\dfrac{\partial V}{\partial S}\right)_p \qquad\;\; (H)\\[6pt]
+\left(\dfrac{\partial S}{\partial V}\right)_T &amp;= \left(\dfrac{\partial p}{\partial T}\right)_V \qquad\;\; (F)\\[6pt]
+\left(\dfrac{\partial S}{\partial p}\right)_T &amp;= -\left(\dfrac{\partial V}{\partial T}\right)_p \qquad (G)
+\end{aligned}" data-display="1">\begin{aligned}
+\left(\dfrac{\partial T}{\partial V}\right)_S &amp;= -\left(\dfrac{\partial p}{\partial S}\right)_V \qquad (U,\ \text{左上右下})\\[6pt]
+\left(\dfrac{\partial T}{\partial p}\right)_S &amp;= \left(\dfrac{\partial V}{\partial S}\right)_p \qquad\;\; (H)\\[6pt]
+\left(\dfrac{\partial S}{\partial V}\right)_T &amp;= \left(\dfrac{\partial p}{\partial T}\right)_V \qquad\;\; (F)\\[6pt]
+\left(\dfrac{\partial S}{\partial p}\right)_T &amp;= -\left(\dfrac{\partial V}{\partial T}\right)_p \qquad (G)
+\end{aligned}</div>
+<h2 id="4-第四章-麦克斯韦-玻尔兹曼分布">4 第四章 麦克斯韦-玻尔兹曼分布<a class="anchor" href="#4-第四章-麦克斯韦-玻尔兹曼分布" aria-label="Link to section">#</a></h2>
+<h3 id="41-麦克斯韦分布律">4.1 麦克斯韦分布律<a class="anchor" href="#41-麦克斯韦分布律" aria-label="Link to section">#</a></h3>
+<div class="math-block" data-tex="f(\vec{v}) = \left( \frac{m}{2\pi k_B T} \right)^{3/2} e^{- \frac{mv^2}{2k_B T}}" data-display="1">f(\vec{v}) = \left( \frac{m}{2\pi k_B T} \right)^{3/2} e^{- \frac{mv^2}{2k_B T}}</div>
+<h3 id="42-麦克斯韦速率分布律">4.2 麦克斯韦速率分布律<a class="anchor" href="#42-麦克斯韦速率分布律" aria-label="Link to section">#</a></h3>
+<div class="math-block" data-tex="g(v)=4\pi v^2 f(\vec{v}) = 4\pi \left( \frac{m}{2\pi k_B T} \right)^{3/2} v^2 e^{- \frac{mv^2}{2k_B T}}" data-display="1">g(v)=4\pi v^2 f(\vec{v}) = 4\pi \left( \frac{m}{2\pi k_B T} \right)^{3/2} v^2 e^{- \frac{mv^2}{2k_B T}}</div>
+<h3 id="43-三种速度">4.3 三种速度<a class="anchor" href="#43-三种速度" aria-label="Link to section">#</a></h3>
+<ul><li><strong>最概然速率</strong>：</li></ul>
+<p><span class="math math-block" data-tex="v_{\text{mp}} = \sqrt{ \frac{2k_B T}{m} }" data-display="1"> v_{\text{mp}} = \sqrt{ \frac{2k_B T}{m} } </span></p>
+<ul><li><strong>平均速率</strong>：</li></ul>
+<p><span class="math math-block" data-tex="\bar{v} = \int_0^{\infty} v\,g(v) \, dv = \sqrt{ \frac{8k_B T}{\pi m} }" data-display="1"> \bar{v} = \int_0^{\infty} v\,g(v) \, dv = \sqrt{ \frac{8k_B T}{\pi m} } </span></p>
+<ul><li><strong>方均根速率</strong>（和动能相关）： <span class="math math-block" data-tex="v_{\text{rms}}= \sqrt{ \int_0^{\infty} v^2\,g(v) \, dv } = \sqrt{ \frac{3k_B T}{m} }" data-display="1"> v_{\text{rms}}= \sqrt{ \int_0^{\infty} v^2\,g(v) \, dv } = \sqrt{ \frac{3k_B T}{m} } </span></li></ul>
+<p>可知：</p>
+<div class="math-block" data-tex="v_{\mathrm{mp}}:\bar{v}:v_{\mathrm{rms}}=\sqrt2:\sqrt{\frac{8}{\pi}}:\sqrt3\approx1.41:1.60:1.73" data-display="1">v_{\mathrm{mp}}:\bar{v}:v_{\mathrm{rms}}=\sqrt2:\sqrt{\frac{8}{\pi}}:\sqrt3\approx1.41:1.60:1.73</div>
+<h3 id="44-泄流速度分布">4.4 泄流速度分布<a class="anchor" href="#44-泄流速度分布" aria-label="Link to section">#</a></h3>
+<div class="math-block" data-tex="h(v)=2v^3(\frac{m}{2k_BT})^2e^{-\frac{mv^2}{2k_BT}}\propto vg(v)" data-display="1">
+h(v)=2v^3(\frac{m}{2k_BT})^2e^{-\frac{mv^2}{2k_BT}}\propto vg(v)
+
+</div>
+<h3 id="45-泄流速率">4.5 泄流速率<a class="anchor" href="#45-泄流速率" aria-label="Link to section">#</a></h3>
+<div class="math-block" data-tex="\frac{r_1}{r_2}=\sqrt{\frac{M_2}{M_1}}" data-display="1">
+\frac{r_1}{r_2}=\sqrt{\frac{M_2}{M_1}}
+
+</div>
+<h3 id="46-泄流分布的三种速度">4.6 泄流分布的三种速度<a class="anchor" href="#46-泄流分布的三种速度" aria-label="Link to section">#</a></h3>
+<ul><li><strong>最概然速率</strong>：</li></ul>
+<p><span class="math math-block" data-tex="v_{\text{mp}}^{\text{(eff)}} = \sqrt{ \frac{3k_B T}{m} }" data-display="1"> v_{\text{mp}}^{\text{(eff)}} = \sqrt{ \frac{3k_B T}{m} } </span></p>
+<ul><li><strong>平均速率</strong>：</li></ul>
+<p><span class="math math-block" data-tex="\bar{v}^{\text{(eff)}} = \sqrt{ \frac{9\pi k_B T}{8m} }" data-display="1"> \bar{v}^{\text{(eff)}} = \sqrt{ \frac{9\pi k_B T}{8m} } </span></p>
+<ul><li><strong>方均根速率</strong>（和动能相关）： <span class="math math-block" data-tex="v_{\text{rms}}^{\text{(eff)}} = \sqrt{ \frac{4k_B T}{m} }" data-display="1"> v_{\text{rms}}^{\text{(eff)}} = \sqrt{ \frac{4k_B T}{m} } </span></li></ul>
+<h3 id="47-玻尔兹曼分布律">4.7 玻尔兹曼分布律<a class="anchor" href="#47-玻尔兹曼分布律" aria-label="Link to section">#</a></h3>
+<div class="math-block" data-tex="n = n_0\, e^{-\frac{\varepsilon_p}{k_BT}}" data-display="1">
+n = n_0\, e^{-\frac{\varepsilon_p}{k_BT}}
+
+</div>
+<ul><li><span class="math" data-tex="n">n</span>：数密度（注意区别于总粒子数 <span class="math" data-tex="N">N</span>）</li><li><span class="math" data-tex="\varepsilon_p">\varepsilon_p</span>：势能，如重力场中 <span class="math" data-tex="\varepsilon_p = mgz">\varepsilon_p = mgz</span></li></ul>
+<h2 id="5-第五章-气体输运">5 第五章 气体输运<a class="anchor" href="#5-第五章-气体输运" aria-label="Link to section">#</a></h2>
+<h3 id="51-热传导">5.1 热传导<a class="anchor" href="#51-热传导" aria-label="Link to section">#</a></h3>
+<div class="math-block" data-tex="\phi =\dfrac{\Phi}{\Delta S}=-\kappa \dfrac{dT}{dz}" data-display="1">
+\phi =\dfrac{\Phi}{\Delta S}=-\kappa \dfrac{dT}{dz}
+
+</div>
+<ul><li><strong><span class="math" data-tex="\Phi">\Phi</span></strong>：热通量</li><li><strong><span class="math" data-tex="\kappa">\kappa</span></strong> ：热导率</li><li><strong><span class="math" data-tex="\phi">\phi</span></strong>：热流密度，单位面积热通量</li></ul>
+<h3 id="52-粘滞现象">5.2 粘滞现象<a class="anchor" href="#52-粘滞现象" aria-label="Link to section">#</a></h3>
+<div class="math-block" data-tex="f =-\eta (\dfrac{du}{dz})\Delta S" data-display="1">
+f =-\eta (\dfrac{du}{dz})\Delta S
+
+</div>
+<ul><li><strong><span class="math" data-tex="\eta">\eta</span></strong>：粘滞系数</li></ul>
+<h3 id="53-扩散现象">5.3 扩散现象<a class="anchor" href="#53-扩散现象" aria-label="Link to section">#</a></h3>
+<div class="math-block" data-tex="J=-D(\dfrac{d\rho }{dz})\Delta S" data-display="1">
+J=-D(\dfrac{d\rho }{dz})\Delta S
+
+</div>
+<ul><li><strong><span class="math" data-tex="J">J</span></strong>：质量流</li></ul>
+<h3 id="54-系数们">5.4 系数们<a class="anchor" href="#54-系数们" aria-label="Link to section">#</a></h3>
+<div class="math-block" data-tex="\begin{aligned}
+\kappa &amp;=\dfrac{1}{3}C_e \bar{v} \bar{\lambda}\\
+\eta &amp;=\dfrac{1}{3}\rho \bar{v} \bar{\lambda}\\
+D &amp;=\dfrac{1}{3} \bar{v} \bar{\lambda}\\
+\end{aligned}" data-display="1">
+\begin{aligned}
+\kappa &amp;=\dfrac{1}{3}C_e \bar{v} \bar{\lambda}\\
+\eta &amp;=\dfrac{1}{3}\rho \bar{v} \bar{\lambda}\\
+D &amp;=\dfrac{1}{3} \bar{v} \bar{\lambda}\\
+\end{aligned}
+
+</div>
+<ul><li><strong><span class="math" data-tex="C_e">C_e</span></strong>：单位体积热容，<span class="math" data-tex="C_e = \dfrac{C_V}{V}">C_e = \dfrac{C_V}{V}</span>（等体热容除以体积）</li><li><strong><span class="math" data-tex="\rho">\rho</span></strong>：质量密度</li></ul>
+<p>其中（可见第一章）：</p>
+<div class="math-block" data-tex="\begin{aligned}
+\bar{v}&amp;=\sqrt{\dfrac{8k_BT}{\pi m}} \\
+\bar{\lambda}&amp;=\dfrac{1}{\sqrt{2}n\pi d^2}
+\end{aligned}" data-display="1">
+\begin{aligned}
+\bar{v}&amp;=\sqrt{\dfrac{8k_BT}{\pi m}} \\
+\bar{\lambda}&amp;=\dfrac{1}{\sqrt{2}n\pi d^2}
+\end{aligned}
+
+</div>
+<p>或者：</p>
+<div class="math-block" data-tex="\begin{aligned}
+\bar{v}&amp;=\sqrt{\dfrac{8000RT}{\pi M}} \\
+\bar{\lambda}&amp;=\dfrac{k_B T}{\sqrt{2}\pi d^2p}
+\end{aligned}" data-display="1">
+\begin{aligned}
+\bar{v}&amp;=\sqrt{\dfrac{8000RT}{\pi M}} \\
+\bar{\lambda}&amp;=\dfrac{k_B T}{\sqrt{2}\pi d^2p}
+\end{aligned}
+
+</div>
+<h2 id="6-第六章-凝聚态和相变">6 第六章 凝聚态和相变<a class="anchor" href="#6-第六章-凝聚态和相变" aria-label="Link to section">#</a></h2>
+<h3 id="61-表面张力">6.1 表面张力<a class="anchor" href="#61-表面张力" aria-label="Link to section">#</a></h3>
+<div class="math-block" data-tex="\sigma =\dfrac{f}{l}" data-display="1">\sigma =\dfrac{f}{l}</div>
+<p>表面能增量：<span class="math" data-tex="dW = \sigma\,dA">dW = \sigma\,dA</span></p>
+<h3 id="62-附加压强单面">6.2 附加压强（单面）<a class="anchor" href="#62-附加压强单面" aria-label="Link to section">#</a></h3>
+<div class="math-block" data-tex="p=\dfrac{2\sigma }{R}" data-display="1">p=\dfrac{2\sigma }{R}</div>
+<h3 id="63-克拉伯龙方程">6.3 克拉伯龙方程<a class="anchor" href="#63-克拉伯龙方程" aria-label="Link to section">#</a></h3>
+<div class="math-block" data-tex="\dfrac{dp}{dT}\bigg|_{\text{相平衡}}=\dfrac{L_{\textit{mol}}}{T\cdot (V_{\textit{mol}}^{\beta}-V_{\textit{mol}}^{\alpha})}" data-display="1">\dfrac{dp}{dT}\bigg|_{\text{相平衡}}=\dfrac{L_{\textit{mol}}}{T\cdot (V_{\textit{mol}}^{\beta}-V_{\textit{mol}}^{\alpha})}</div>
+<ul><li><strong><span class="math" data-tex="L_{\textit{mol}}">L_{\textit{mol}}</span></strong>：摩尔潜热，1mol 物质从 <span class="math" data-tex="\alpha">\alpha</span> 相完全转变为 <span class="math" data-tex="\beta">\beta</span> 相时吸收/放出的热量</li></ul>
+<p><strong>积分形式（克劳修斯-克拉珀龙方程）</strong>：当 <span class="math" data-tex="\beta">\beta</span> 为气相且 <span class="math" data-tex="V_g\gg V_l">V_g\gg V_l</span>，视蒸气压满足理想气体方程：</p>
+<div class="math-block" data-tex="\frac{d\ln p}{dT}=\frac{L_{\textit{mol}}}{RT^2}" data-display="1">\frac{d\ln p}{dT}=\frac{L_{\textit{mol}}}{RT^2}</div>
+<p>若 <span class="math" data-tex="L_{\textit{mol}}">L_{\textit{mol}}</span> 近似为常数，积分得：</p>
+<div class="math-block" data-tex="\ln\frac{p_2}{p_1}=-\frac{L_{\textit{mol}}}{R}\left(\frac{1}{T_2}-\frac{1}{T_1}\right)" data-display="1">\ln\frac{p_2}{p_1}=-\frac{L_{\textit{mol}}}{R}\left(\frac{1}{T_2}-\frac{1}{T_1}\right)</div>
+<h3 id="64-临界点条件">6.4 临界点条件<a class="anchor" href="#64-临界点条件" aria-label="Link to section">#</a></h3>
+<div class="math-block" data-tex="\begin{aligned}
+\left(\dfrac{\partial p}{\partial V_m}\right)_{T_C} &amp;=0\\[6pt]
+\left(\dfrac{\partial^2 p}{\partial V_m^2}\right)_{T_C} &amp;=0\\
+\end{aligned}" data-display="1">\begin{aligned}
+\left(\dfrac{\partial p}{\partial V_m}\right)_{T_C} &amp;=0\\[6pt]
+\left(\dfrac{\partial^2 p}{\partial V_m^2}\right)_{T_C} &amp;=0\\
+\end{aligned}</div>
+<h3 id="65-相平衡条件">6.5 相平衡条件<a class="anchor" href="#65-相平衡条件" aria-label="Link to section">#</a></h3>
+<p>两相平衡时，温度、压强、化学势分别相等：</p>
+<div class="math-block" data-tex="T^{\alpha}=T^{\beta},\qquad p^{\alpha}=p^{\beta},\qquad \mu^{\alpha}=\mu^{\beta}" data-display="1">T^{\alpha}=T^{\beta},\qquad p^{\alpha}=p^{\beta},\qquad \mu^{\alpha}=\mu^{\beta}</div></div>
+        <div class="pager">
+          <a class="pg" href="/Notes/n/lagrangian-mechanics/">
+              <small>← 上一篇</small>
+              <b>拝啓、送るよリリィ</b>
+            </a>
+          <a class="pg next" href="/Notes/n/laplace-transform/">
+              <small>下一篇 →</small>
+              <b>拉普拉斯变换速查表</b>
+            </a>
+        </div>
+      </article>
+    </div>
+  </div>
+
+        </div>
+      </main>
+      <aside class="side side-r" aria-label="笔记详情">
+        <div class="pane-tabs">
+          <button id="tocTab">大纲</button>
+          <button id="inTab">入链</button>
+          <button id="outTab">出链</button>
+          <button id="closeOutline" class="rib" type="button" title="收起右侧栏" aria-label="收起右侧栏">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 6 12 12M6 18 18 6"></path>
+            </svg>
+          </button>
+        </div>
+        <div class="side-body scroll" id="rightBody"></div>
+        <div class="side-body scroll" id="relations" hidden></div>
+      </aside>
+    </div>
+    <div class="scrim-side" id="sideScrim"></div>
+
+    <!-- Theme picker -->
+<div class="scrim" id="themeScrim" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div class="theme-pop">
+    <div class="theme-pop-head">
+      <span id="settingsTitle"></span> 
+      <button id="closeSettings" aria-label="关闭外观设置">
+        ×
+      </button>
+    </div>
+    <div id="typeSettings">
+      <div class="settings-row">
+        正文字号<div id="sizeOptions"></div>
+      </div>
+      <div class="settings-row">
+        正文字间距<div id="spacingOptions" role="group" aria-label="正文字间距"></div>
+      </div>
+      <div class="settings-row">
+        正文行距<div id="leadingOptions" role="group" aria-label="正文行距"></div>
+      </div>
+      <div class="settings-row">
+        阅读宽度<div id="widthOptions" role="group" aria-label="阅读宽度"></div>
+      </div>
+    </div>
+    <div id="toneSettings">
+      <div class="mode-options" role="group" aria-label="明暗模式">
+        <button data-mode="light">日间</button>
+        <button data-mode="dark">夜间</button>
+        <button data-mode="system" title="跟随浏览器的明暗偏好">
+          跟随系统
+        </button>
+      </div>
+      <h3 id="toneLabel">颜色主题</h3>
+      <div class="theme-grid" role="group" aria-labelledby="toneLabel"></div>
+    </div>
+  </div>
+</div>
+<div class="peek" id="peek" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

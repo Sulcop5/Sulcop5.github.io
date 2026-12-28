@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-palette="topaz" data-tone="jade">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-BFw4HC/K3dAAvi2wAjasWU86bFukHYEH1hAUo9OH6oI='">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+    <title>理论控也能记住的光学公式 · 因果交流电灯</title>
+    <meta name="description" content="从光线成像到干涉、衍射和偏振，按几何光学与波动光学的脉络整理常用公式。">
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-6ZPNG4BVK1"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-6ZPNG4BVK1");
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/logo.svg?v=6">
+
+    <script type="module" src="/_astro/NotesLayout.astro_astro_type_script_index_0_lang.BU96-iER.js"></script>
+  <link rel="stylesheet" href="/_astro/NotesLayout.CetMRR11.css"></head>
+  <body class="reading" data-left="off" data-right="off" data-width="normal" data-active="optics-formulas" data-notes="[{&quot;slug&quot;:&quot;atomic-physics&quot;,&quot;title&quot;:&quot;理论控也能记住的量子物理公式&quot;,&quot;folder&quot;:&quot;原子物理&quot;,&quot;order&quot;:9,&quot;tags&quot;:[&quot;原子物理&quot;,&quot;公式集&quot;],&quot;created&quot;:&quot;2026-03-23&quot;,&quot;updated&quot;:&quot;2026-12-25&quot;,&quot;pdf&quot;:&quot;/Notes/files/理论控也能记住的原子物理公式.pdf&quot;,&quot;summary&quot;:&quot;从 Rutherford 散射、黑体辐射和 Bohr 模型讲起，整理原子能级、外磁场效应、X 射线与分子光谱公式。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:1108,&quot;chars&quot;:10261,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;linear-algebra-1&quot;,&quot;title&quot;:&quot;理论控也能看懂的线代笔记（上）&quot;,&quot;folder&quot;:&quot;线性代数&quot;,&quot;order&quot;:6,&quot;tags&quot;:[&quot;线性代数&quot;,&quot;课程笔记&quot;],&quot;created&quot;:&quot;2025-06-19&quot;,&quot;updated&quot;:&quot;2026-10-15&quot;,&quot;pdf&quot;:&quot;/Notes/files/理论控也能看懂的线代笔记 Ver 1.2.pdf&quot;,&quot;summary&quot;:&quot;从解线性方程组出发，依次引入向量组和线性空间，再回过头看矩阵怎样描述线性变换。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:1527,&quot;chars&quot;:12021,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;linear-algebra-2&quot;,&quot;title&quot;:&quot;理论控也能看懂的线代笔记（下）&quot;,&quot;folder&quot;:&quot;线性代数&quot;,&quot;order&quot;:7,&quot;tags&quot;:[&quot;线性代数&quot;,&quot;课程笔记&quot;],&quot;created&quot;:&quot;2025-06-19&quot;,&quot;updated&quot;:&quot;2026-10-15&quot;,&quot;pdf&quot;:&quot;/Notes/files/理论控也能看懂的线代笔记 Ver 1.2.pdf&quot;,&quot;summary&quot;:&quot;从迹、行列式与秩入手，讨论矩阵相似和 Jordan 标准形，再用内积空间理解实对称矩阵与二次型。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:3709,&quot;chars&quot;:32563,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;probability-distributions&quot;,&quot;title&quot;:&quot;概率论分布速查表&quot;,&quot;folder&quot;:&quot;概率统计&quot;,&quot;order&quot;:5,&quot;tags&quot;:[&quot;概率统计&quot;,&quot;速查表&quot;],&quot;created&quot;:&quot;2026-01-09&quot;,&quot;updated&quot;:&quot;2026-07-26&quot;,&quot;pdf&quot;:&quot;/Notes/files/概率论分布速查表.png&quot;,&quot;summary&quot;:&quot;对照常见离散分布和连续分布的参数、概率公式、期望与方差，附正态分布的线性变换性质。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:55,&quot;chars&quot;:397,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;probability-theory&quot;,&quot;title&quot;:&quot;Q 酱的概统笔记（概率论）&quot;,&quot;folder&quot;:&quot;概率统计&quot;,&quot;order&quot;:1,&quot;tags&quot;:[&quot;概率统计&quot;,&quot;课程笔记&quot;],&quot;created&quot;:&quot;2026-01-06&quot;,&quot;updated&quot;:&quot;2026-07-21&quot;,&quot;pdf&quot;:&quot;/Notes/files/Q 酱的概统笔记 v2.3.pdf&quot;,&quot;summary&quot;:&quot;从古典概率和条件概率出发，介绍随机变量、常见分布与数字特征，最后讨论大数定律和中心极限定理。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:2641,&quot;chars&quot;:17371,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;mathematical-statistics&quot;,&quot;title&quot;:&quot;Q 酱的概统笔记（数理统计）&quot;,&quot;folder&quot;:&quot;概率统计&quot;,&quot;order&quot;:2,&quot;tags&quot;:[&quot;概率统计&quot;,&quot;课程笔记&quot;],&quot;created&quot;:&quot;2026-01-06&quot;,&quot;updated&quot;:&quot;2026-07-21&quot;,&quot;pdf&quot;:&quot;/Notes/files/Q 酱的概统笔记 v2.3.pdf&quot;,&quot;summary&quot;:&quot;怎样从样本推断总体？从抽样分布讲到点估计与区间估计，再比较参数检验和非参数检验。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:2814,&quot;chars&quot;:19210,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;optics-formulas&quot;,&quot;title&quot;:&quot;理论控也能记住的光学公式&quot;,&quot;folder&quot;:&quot;光学&quot;,&quot;order&quot;:8,&quot;tags&quot;:[&quot;光学&quot;,&quot;公式集&quot;],&quot;created&quot;:&quot;2025-11-22&quot;,&quot;updated&quot;:&quot;2026-07-21&quot;,&quot;pdf&quot;:&quot;/Notes/files/理论控也能记住的光学公式 v1.3.pdf&quot;,&quot;summary&quot;:&quot;从光线成像到干涉、衍射和偏振，按几何光学与波动光学的脉络整理常用公式。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:1198,&quot;chars&quot;:11889,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;lagrangian-mechanics&quot;,&quot;title&quot;:&quot;拝啓、送るよリリィ&quot;,&quot;folder&quot;:&quot;理论力学&quot;,&quot;order&quot;:4,&quot;tags&quot;:[&quot;理论力学&quot;,&quot;课程笔记&quot;],&quot;created&quot;:&quot;2025-09-22&quot;,&quot;updated&quot;:&quot;2026-07-15&quot;,&quot;pdf&quot;:&quot;&quot;,&quot;summary&quot;:&quot;一份从变分法讲起的经典力学笔记。沿着最小作用量原理，讨论位形空间、对称性与守恒律。&quot;,&quot;unfinished&quot;:&quot;9 General Relativity&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:1553,&quot;chars&quot;:20243,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;thermodynamics-formulas&quot;,&quot;title&quot;:&quot;理论控也能记住的热学公式&quot;,&quot;folder&quot;:&quot;热学&quot;,&quot;order&quot;:10,&quot;tags&quot;:[&quot;热学&quot;,&quot;公式集&quot;],&quot;created&quot;:&quot;2025-06-14&quot;,&quot;updated&quot;:&quot;2026-03-17&quot;,&quot;pdf&quot;:&quot;/Notes/files/理论控也能记住的热学公式 v1.0.pdf&quot;,&quot;summary&quot;:&quot;用热力学第一、第二定律描述宏观过程，再从分子速率分布出发，整理气体输运和相变的常用公式。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:485,&quot;chars&quot;:5119,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;laplace-transform&quot;,&quot;title&quot;:&quot;拉普拉斯变换速查表&quot;,&quot;folder&quot;:&quot;复变函数&quot;,&quot;order&quot;:3,&quot;tags&quot;:[&quot;复变函数&quot;,&quot;速查表&quot;],&quot;created&quot;:&quot;2025-12-24&quot;,&quot;updated&quot;:&quot;2025-12-31&quot;,&quot;pdf&quot;:&quot;/Notes/files/拉普拉斯.png&quot;,&quot;summary&quot;:&quot;按求导、积分和乘除运算整理变换规则，附常用函数与拉普拉斯变换的对照表。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:3,&quot;chars&quot;:24,&quot;mentions&quot;:[],&quot;snippets&quot;:{}}]">
+    <div class="app">
+      <nav class="ribbon scroll" aria-label="笔记工具">
+  <div class="ribbon-head">
+    <button type="button" class="mark" title="打开笔记目录" aria-label="打开笔记目录" aria-controls="fileTree">
+      <img src="/Notes/avatar.jpg" alt="" class="mark-img">
+    </button>
+    <button id="closeTree" type="button" aria-controls="fileTree" title="收起左侧栏" aria-label="收起左侧栏" inert>
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 12H4m7-7-7 7 7 7"></path>
+      </svg>
+    </button>
+  </div>
+  <button id="btnLeft" aria-controls="fileTree" class="rib" type="button" title="笔记目录" aria-label="笔记目录">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"></path>
+    </svg>
+  </button>
+  <button id="btnSearch" aria-controls="fileTree" class="rib" type="button" title="搜索笔记" aria-label="搜索笔记">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6"></path>
+    </svg>
+  </button>
+  <button id="btnOutline" class="rib" type="button" title="文章大纲" aria-label="文章大纲">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M8 6h13M8 12h13M8 18h13M3 6h.2M3 12h.2M3 18h.2"></path>
+    </svg>
+  </button>
+  <button id="btnLinks" class="rib" type="button" title="入链与出链" aria-label="入链与出链">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07L12 5M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07L12 19"></path>
+    </svg>
+  </button>
+  <button id="btnFriends" class="rib" type="button" title="友链" aria-label="友链">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M14 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM3 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1M17 5a3.5 3.5 0 0 1 0 7M20 15q2 1 2 5"></path>
+    </svg>
+  </button>
+  <div class="rib-sp"></div>
+  <button id="btnType" class="rib" type="button" title="正文字号与阅读宽度" aria-label="正文字号与阅读宽度" aria-haspopup="dialog">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M2 19 7.5 5 13 19M4 14h7M16 11q5-2 5 2v6m0-5c-8-1-6 8 0 4"></path>
+    </svg>
+  </button>
+  <button id="btnAppear" class="rib" type="button" title="切换主题" aria-label="切换主题" aria-haspopup="dialog">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 2a10 10 0 1 0 0 20c2 0 2.6-1.5 1.7-3-1.6-2.7.2-4 2.3-4h2a4 4 0 0 0 4-4c0-5-5-9-10-9Z"></path>
+      <path stroke-width="3" d="M6.5 12h.01M9 7.5h.01M14 6.5h.01M18 10h.01"></path>
+    </svg>
+  </button>
+  <a class="rib home-link" href="/" title="返回个人主页" aria-label="返回个人主页">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 10 12 3l9 7v10H15v-7H9v7H3Z"></path>
+    </svg>
+  </a>
+</nav>
+<aside class="side side-l" id="fileTree" aria-label="笔记导航">
+  <div id="navigator">
+    <div class="scroll" id="folders"></div>
+    <div class="list-head">
+      <strong id="folderName"></strong>
+      <select id="kind" aria-label="资料类型">
+        <option value="">全部类型</option>
+      </select>
+    </div>
+    <div class="scroll" id="files"></div>
+  </div>
+  <div id="searchPane" inert>
+    <input type="search" id="palInput" autocomplete="off" placeholder="搜索笔记、章节或正文" aria-label="搜索笔记、章节或正文">
+    <div id="resultCount" role="status"></div>
+    <div id="results" class="scroll"></div>
+  </div>
+</aside>
+      <main class="main">
+        <div id="view" class="view scroll">
+          
+  <div class="pad">
+    <div class="wrap">
+      <article class="rise">
+        <header class="note-head">
+          <div class="note-kicker">
+            <a href="/Notes/">全部笔记</a>　/　光学
+          </div>
+          <h1 class="note-title">理论控也能记住的光学公式</h1>
+          
+          
+          <div class="note-meta">
+            <span title="按原稿创建日期估算">发布于 2025.11.22</span>
+            <span class="sep"></span>
+            <span>更新于 2026.07.21</span>
+            <span class="sep"></span>
+            <span>11,889 字符</span>
+            <a class="note-category" href="/Notes/#/tag/%E5%85%AC%E5%BC%8F%E9%9B%86">
+              公式集
+            </a>
+          </div>
+        </header>
+        
+            <div class="pdf-panel">
+              <div class="pdf-ico">PDF</div>
+              <div class="pdf-txt">
+                <b>理论控也能记住的光学公式 v1.3.pdf</b>
+              </div>
+              <button class="btn btn-ghost" id="pdfToggle" type="button">
+                预览
+              </button>
+              <a class="btn btn-primary" href="/Notes/files/理论控也能记住的光学公式 v1.3.pdf" download data-pdf-download>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"></path>
+                </svg>
+                下载
+              </a>
+            </div>
+            <div class="pdf-frame" id="pdfFrame" hidden></div>
+          
+        <div class="md" id="mdBody" data-headings="[{&quot;id&quot;:&quot;1-几何光学&quot;,&quot;level&quot;:2,&quot;text&quot;:&quot;1 几何光学&quot;},{&quot;id&quot;:&quot;11-基本原理&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;1.1 基本原理&quot;},{&quot;id&quot;:&quot;12-成像&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;1.2 成像&quot;},{&quot;id&quot;:&quot;13-光学仪器&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;1.3 光学仪器&quot;},{&quot;id&quot;:&quot;2-波动光学&quot;,&quot;level&quot;:2,&quot;text&quot;:&quot;2 波动光学&quot;},{&quot;id&quot;:&quot;21-波的表达&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;2.1 波的表达&quot;},{&quot;id&quot;:&quot;22-干涉原理&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;2.2 干涉原理&quot;},{&quot;id&quot;:&quot;23-干涉仪器&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;2.3 干涉仪器&quot;},{&quot;id&quot;:&quot;24-衍射&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;2.4 衍射&quot;},{&quot;id&quot;:&quot;25-光学仪器-续&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;2.5 光学仪器 (续)&quot;},{&quot;id&quot;:&quot;26-光栅&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;2.6 光栅&quot;},{&quot;id&quot;:&quot;3-光的偏振&quot;,&quot;level&quot;:2,&quot;text&quot;:&quot;3 光的偏振&quot;},{&quot;id&quot;:&quot;31-基本概念&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;3.1 基本概念&quot;},{&quot;id&quot;:&quot;32-晶体双折射&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;3.2 晶体双折射&quot;},{&quot;id&quot;:&quot;33-光学器件&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;3.3 光学器件&quot;},{&quot;id&quot;:&quot;4-光的其他性质&quot;,&quot;level&quot;:2,&quot;text&quot;:&quot;4 光的其他性质&quot;},{&quot;id&quot;:&quot;41-吸收&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;4.1 吸收&quot;},{&quot;id&quot;:&quot;42-色散&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;4.2 色散&quot;},{&quot;id&quot;:&quot;43-散射&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;4.3 散射&quot;},{&quot;id&quot;:&quot;44-光的量子性&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;4.4 光的量子性&quot;}]"><blockquote><p>**“I want to emphasize that light comes in this form—particles. It is very important to know that light behaves like particles, especially for those of you who have gone to <a class="ext" href="https://jw.ustc.edu.cn/" target="_blank" rel="noopener">school</a>, where you were probably told something about light behaving like waves. I’m telling you the way it <em>does</em> behave—like particles.”** — R. P. Feynman, <em>QED: The Strange Theory of Light and Matter</em> (1985)</p></blockquote>
+<div class="math-block" data-tex="\begin{gather} 
+\textbf{因 果 交 流 电 灯}\\
+\because \quad \therefore \quad \sim \quad \otimes
+\end{gather}" data-display="1">\begin{gather} 
+\textbf{因 果 交 流 电 灯}\\
+\because \quad \therefore \quad \sim \quad \otimes
+\end{gather}</div>
+<p>本笔记中大部分公式来源于 syw 的光学笔记. 后续可能的更新以及其他笔记会放在我的个人网站 https://sulcop5.github.io/ 上, 欢迎各位同学阅读.</p>
+<hr>
+<h2 id="1-几何光学">1 几何光学<a class="anchor" href="#1-几何光学" aria-label="Link to section">#</a></h2>
+<h3 id="11-基本原理">1.1 基本原理<a class="anchor" href="#11-基本原理" aria-label="Link to section">#</a></h3>
+<ol><li>折射定律: <span class="math" data-tex="n_{1}\sin i_{1}=n_{2}\sin i_{2}">n_{1}\sin i_{1}=n_{2}\sin i_{2}</span>.</li><li>棱镜折射: <span class="math" data-tex="n=\dfrac{\sin\frac{\delta+\alpha}{2}}{\sin\frac{\alpha}{2}}">n=\dfrac{\sin\frac{\delta+\alpha}{2}}{\sin\frac{\alpha}{2}}</span>. 其中 <span class="math" data-tex="\delta">\delta</span> 是最小偏转角.</li><li>费曼原理: 光程取极值 (一节变分为 <span class="math" data-tex="0">0</span>).</li></ol>
+<h3 id="12-成像">1.2 成像<a class="anchor" href="#12-成像" aria-label="Link to section">#</a></h3>
+<ol><li>单球面等效焦距: 物方 <span class="math" data-tex="f=\dfrac{n}{n'-n}r">f=\dfrac{n}{n'-n}r</span>, 像方 <span class="math" data-tex="f=\dfrac{n'}{n'-n}r">f=\dfrac{n'}{n'-n}r</span>.</li><li>高斯公式: <span class="math" data-tex="\dfrac{f'}{s'}+\dfrac{f}{s}=1">\dfrac{f'}{s'}+\dfrac{f}{s}=1</span>.</li><li>牛顿公式 (等价高斯): <span class="math" data-tex="xx'=ff'">xx'=ff'</span>, <span class="math" data-tex="x^{(')}=s^{(')}-f^{(')}">x^{(')}=s^{(')}-f^{(')}</span>.</li><li>横向放大率: <span class="math" data-tex="V=\dfrac{y'}{y}=-\dfrac{ns'}{n's}">V=\dfrac{y'}{y}=-\dfrac{ns'}{n's}</span>, 负号表示倒立的像.</li><li>Helmholtz 不变量:</li></ol>
+<div class="math-block" data-tex="H=ynu=y'n'u'=y''n''u''=\cdots" data-display="1">H=ynu=y'n'u'=y''n''u''=\cdots</div>
+<ol start="6"><li>磨镜者公式 (空气中):</li></ol>
+<div class="math-block" data-tex="f=f'=\dfrac{1}{(n_{L}-1)(\frac{1}{r_{1}}-\frac{1}{r_{2}})},\quad\Phi=(n_{L}-1)(\dfrac{1}{r_{1}}-\dfrac{1}{r_{2}})" data-display="1">f=f'=\dfrac{1}{(n_{L}-1)(\frac{1}{r_{1}}-\frac{1}{r_{2}})},\quad\Phi=(n_{L}-1)(\dfrac{1}{r_{1}}-\dfrac{1}{r_{2}})</div>
+<ol start="7"><li>单球面折射: <span class="math" data-tex="\dfrac{n}{s}+\dfrac{n'}{s'}=\dfrac{{n-n'}}{r}">\dfrac{n}{s}+\dfrac{n'}{s'}=\dfrac{{n-n'}}{r}</span>.</li><li>单球面反射: 可以认为是折射率为 <span class="math" data-tex="-1">-1</span> 的折射. <span class="math" data-tex="\dfrac{1}{s'}+\dfrac{1}{s}=-\dfrac{2}{r}">\dfrac{1}{s'}+\dfrac{1}{s}=-\dfrac{2}{r}</span>, 焦距 <span class="math" data-tex="f=f'=-\dfrac{r}{2}">f=f'=-\dfrac{r}{2}</span>.</li><li>薄透镜光焦度: 定义 <span class="math" data-tex="\Phi_{1}=(n_{L}-n_{1})\dfrac{1}{r_{1}}">\Phi_{1}=(n_{L}-n_{1})\dfrac{1}{r_{1}}</span>, <span class="math" data-tex="\Phi_{2}=(n_{2}-n_{L})\dfrac{1}{r_{2}}">\Phi_{2}=(n_{2}-n_{L})\dfrac{1}{r_{2}}</span>, 则有 <span class="math" data-tex="\Phi=\Phi_{1}+\Phi_{2}">\Phi=\Phi_{1}+\Phi_{2}</span>, 且 <span class="math" data-tex="f_{i}=\dfrac{n_{i}}{\Phi}">f_{i}=\dfrac{n_{i}}{\Phi}</span>.</li><li>厚透镜光焦度: <span class="math" data-tex="\Phi=\Phi_{1}+\Phi_{2}-\dfrac{d}{n_{L}}\Phi_{1}\Phi_{2}">\Phi=\Phi_{1}+\Phi_{2}-\dfrac{d}{n_{L}}\Phi_{1}\Phi_{2}</span>.</li><li>主面: <span class="math" data-tex="h=-\dfrac{(n_L-1)}{n_L} \dfrac{f_{i}}{r_{i}}d">h=-\dfrac{(n_L-1)}{n_L} \dfrac{f_{i}}{r_{i}}d</span>.</li><li>密接透镜组: <span class="math" data-tex="P=P_{1}+P_{2}">P=P_{1}+P_{2}</span>. <span class="math" data-tex="P">P</span> 称为焦度, 也即焦距的倒数.</li></ol>
+<h3 id="13-光学仪器">1.3 光学仪器<a class="anchor" href="#13-光学仪器" aria-label="Link to section">#</a></h3>
+<ol><li>眼睛:</li><li>明视距离 <span class="math" data-tex="S_{0}=25 \,\mathrm{cm}">S_{0}=25 \,\mathrm{cm}</span>;</li><li>最小分辨角 <span class="math" data-tex="\delta \theta_{e}=1'=2.91\times 10^{-4}\,\mathrm{rad}">\delta \theta_{e}=1'=2.91\times 10^{-4}\,\mathrm{rad}</span>.</li><li>最小分辨距离: <span class="math" data-tex="d_{\mathrm{eye}}\approx 72.6\,\mathrm{\mu m}">d_{\mathrm{eye}}\approx 72.6\,\mathrm{\mu m}</span></li><li>放大镜: 视角放大率 <span class="math" data-tex="M=\dfrac{S_{0}}{f}">M=\dfrac{S_{0}}{f}</span>.</li><li>望远镜: 视角放大率 <span class="math" data-tex="M=-\dfrac{f_{0}}{f_{E}}">M=-\dfrac{f_{0}}{f_{E}}</span>.</li><li>显微镜: 视角放大率 <span class="math" data-tex="M=-\dfrac{S_{0}\Delta}{f_{0}f_{E}}">M=-\dfrac{S_{0}\Delta}{f_{0}f_{E}}</span>.</li></ol>
+<p>其中 <span class="math" data-tex="f_{0}">f_{0}</span>, <span class="math" data-tex="f_{E}">f_{E}</span> 分别为物镜焦距和目镜焦距. <span class="math" data-tex="\Delta">\Delta</span> 为光学筒长, 指物镜后焦平面到目镜前焦平面的距离.</p>
+<hr>
+<h2 id="2-波动光学">2 波动光学<a class="anchor" href="#2-波动光学" aria-label="Link to section">#</a></h2>
+<h3 id="21-波的表达">2.1 波的表达<a class="anchor" href="#21-波的表达" aria-label="Link to section">#</a></h3>
+<ol><li>平面波: <span class="math" data-tex="\tilde{U}(P)=A\exp[i(\boldsymbol{k}\cdot \boldsymbol{r}+\varphi_{0})]">\tilde{U}(P)=A\exp[i(\boldsymbol{k}\cdot \boldsymbol{r}+\varphi_{0})]</span>.</li><li>球面波: <span class="math" data-tex="\tilde{U}(P)=\dfrac{a}{r}\exp[i(kr+\varphi_{0})]">\tilde{U}(P)=\dfrac{a}{r}\exp[i(kr+\varphi_{0})]</span>.</li><li>傍轴条件下, 场点接受到的球面波:</li></ol>
+<div class="math-block" data-tex="\widetilde{U}(x', y') \approx \dfrac{a}{z}\exp\left[ik\left(z + \dfrac{x'^2 + y'^2}{2z}\right)\right]" data-display="1">\widetilde{U}(x', y') \approx \dfrac{a}{z}\exp\left[ik\left(z + \dfrac{x'^2 + y'^2}{2z}\right)\right]</div>
+<h3 id="22-干涉原理">2.2 干涉原理<a class="anchor" href="#22-干涉原理" aria-label="Link to section">#</a></h3>
+<ol><li>强度: <span class="math" data-tex="I(P)=I_{1}(P)+I_{2}(P)+2\sqrt{I_{1}I_{2}}\cos \delta">I(P)=I_{1}(P)+I_{2}(P)+2\sqrt{I_{1}I_{2}}\cos \delta</span>.</li><li>衬比度: <span class="math" data-tex="\gamma=\dfrac{I_{M}-I_{m}}{I_{M}+I_{m}}">\gamma=\dfrac{I_{M}-I_{m}}{I_{M}+I_{m}}</span>.</li><li>双缝干涉: <span class="math" data-tex="\Delta x'=\dfrac{\lambda D}{d}">\Delta x'=\dfrac{\lambda D}{d}</span>.</li><li>平行光干涉: <span class="math" data-tex="\Delta x=\dfrac{\lambda}{|c_{i1}-c_{i2}|}">\Delta x=\dfrac{\lambda}{|c_{i1}-c_{i2}|}</span>. 其中 <span class="math" data-tex="c_{i1}">c_{i1}</span> 是指第一束光在 <span class="math" data-tex="e_{i}">e_{i}</span> 方向 (例如 <span class="math" data-tex="\hat{\boldsymbol{x}}">\hat{\boldsymbol{x}}</span>) 的方向余弦.</li><li>菲涅尔透镜:</li><li>焦距: <span class="math" data-tex="f=\dfrac{\rho_{1}^2}{\lambda}=\dfrac{\rho_{k}^{2}}{k\lambda}">f=\dfrac{\rho_{1}^2}{\lambda}=\dfrac{\rho_{k}^{2}}{k\lambda}</span>.</li><li>高斯公式 (仮): <span class="math" data-tex="\dfrac{1}{R}+\dfrac{1}{b}=\dfrac{1}{f}=\dfrac{k\lambda}{\rho ^{2}}">\dfrac{1}{R}+\dfrac{1}{b}=\dfrac{1}{f}=\dfrac{k\lambda}{\rho ^{2}}</span>. 其中 <span class="math" data-tex="R">R</span>, <span class="math" data-tex="b">b</span>, <span class="math" data-tex="\rho">\rho</span> 分别指物距, 像距和孔径.</li><li>楔形干涉: 只需记住相邻条纹之间走过 <span class="math" data-tex="\lambda">\lambda</span>.</li><li>薄膜干涉: <span class="math" data-tex="\Delta L=2nh\cos i+\delta">\Delta L=2nh\cos i+\delta</span>, 其中 <span class="math" data-tex="i">i</span> 是介质中的折射角.</li><li><span class="math" data-tex="\delta">\delta</span> 用于描述半波损 (疏→密; 反射) 带来的相位差, 通常是 <span class="math" data-tex="\dfrac{\lambda}{2}">\dfrac{\lambda}{2}</span>.</li><li>注意 <span class="math" data-tex="\cos i">\cos i</span> 是乘不是除. 原因我也不知道.</li><li>牛顿环: <span class="math" data-tex="h\approx \dfrac{r^{2}}{2R}">h\approx \dfrac{r^{2}}{2R}</span>, 这是因为 <span class="math" data-tex="h=R^{2}-\sqrt{R^2-r^{2}}">h=R^{2}-\sqrt{R^2-r^{2}}</span> 的泰勒展开. 中心由于半波损为暗环<sup class="footnote" id="fnref-1"><a href="#fn-1">1</a></sup>, 相邻环之间光程差改变 <span class="math" data-tex="2n\Delta h=\lambda">2n\Delta h=\lambda</span>, 由此自己计算别的公式.</li></ol>
+<h3 id="23-干涉仪器">2.3 干涉仪器<a class="anchor" href="#23-干涉仪器" aria-label="Link to section">#</a></h3>
+<ol><li>等倾干涉和等厚干涉: 前者的光程差只依赖于角度 <span class="math" data-tex="\theta">\theta</span>, 后者只依赖于厚度 <span class="math" data-tex="h(x,y)">h(x,y)</span>.</li><li>迈克尔逊干涉仪: 只需记住相邻吞吐条纹之间改变 <span class="math" data-tex="\lambda">\lambda</span>.</li><li>等厚干涉: <span class="math" data-tex="\Delta=2d\cos \theta">\Delta=2d\cos \theta</span>.</li><li>量程: <span class="math" data-tex="2d\leq L_{c}=\dfrac{\lambda ^{2}}{\Delta \lambda}">2d\leq L_{c}=\dfrac{\lambda ^{2}}{\Delta \lambda}</span>.</li><li>多光束干涉:</li><li>透射光强: <span class="math" data-tex="I_{T}=\dfrac{I_{0}}{1+\frac{4R\sin ^{2}(\delta/2)}{(1-R)^{2}}}=\dfrac{I_{0}}{1+F\sin ^{2}(\delta/2)}">I_{T}=\dfrac{I_{0}}{1+\frac{4R\sin ^{2}(\delta/2)}{(1-R)^{2}}}=\dfrac{I_{0}}{1+F\sin ^{2}(\delta/2)}</span>. 其中 <span class="math" data-tex="R=r^{2}">R=r^{2}</span> 为光强反射率, <span class="math" data-tex="\delta">\delta</span> 为相位差.</li><li>反射光强: <span class="math" data-tex="I_{0}-I_{T}">I_{0}-I_{T}</span>.</li><li>光程差: <span class="math" data-tex="\delta=\dfrac{2\pi}{\lambda}\cdot \Delta_{\mathrm{optical}} =\dfrac{4\pi nh\cos i}{\lambda}">\delta=\dfrac{2\pi}{\lambda}\cdot \Delta_{\mathrm{optical}} =\dfrac{4\pi nh\cos i}{\lambda}</span>.</li><li>F-P 干涉仪:</li><li>色分辨本领: <span class="math" data-tex="\dfrac{\lambda}{\delta \lambda}=\pi k\dfrac{\sqrt{R}}{1-R}=\mathcal{F}k">\dfrac{\lambda}{\delta \lambda}=\pi k\dfrac{\sqrt{R}}{1-R}=\mathcal{F}k</span>. 两个巨大的东西相乘.</li><li>精细度<sup class="footnote" id="fnref-2"><a href="#fn-2">2</a></sup>: <span class="math" data-tex="\mathcal{F}=\pi\dfrac{\sqrt{R}}{1-R}">\mathcal{F}=\pi\dfrac{\sqrt{R}}{1-R}</span>. 记住 <span class="math" data-tex="R">R</span> 大 <span class="math" data-tex="\mathcal{F}">\mathcal{F}</span> 巨大就行.</li><li>单模线宽: <span class="math" data-tex="\Delta \lambda_{k}=\dfrac{\lambda}{\pi k}\dfrac{1-R}{\sqrt{R}}">\Delta \lambda_{k}=\dfrac{\lambda}{\pi k}\dfrac{1-R}{\sqrt{R}}</span>. 实际上就是 <span class="math" data-tex="\delta \lambda">\delta \lambda</span>.</li><li>频率差: <span class="math" data-tex="\Delta\nu=\nu_{0}\cdot \dfrac {{\delta\nu}} {\nu_{0}}=\dfrac{c}{\lambda}\cdot\dfrac{\Delta \lambda}{\lambda}">\Delta\nu=\nu_{0}\cdot \dfrac {{\delta\nu}} {\nu_{0}}=\dfrac{c}{\lambda}\cdot\dfrac{\Delta \lambda}{\lambda}</span>.</li><li>模式频率: <span class="math" data-tex="\nu_{k}=k \dfrac{c}{2nd}">\nu_{k}=k \dfrac{c}{2nd}</span>.</li><li><span class="math" data-tex="\theta_{k}">\theta_{k}</span> 处角宽度: <span class="math" data-tex="\Delta \theta_{\mathrm{FWHM}}=\dfrac{\lambda}{2nd\sin \theta_{k}\mathcal{F}}=\dfrac{1}{k\sin \theta_{k}\mathcal{F}}">\Delta \theta_{\mathrm{FWHM}}=\dfrac{\lambda}{2nd\sin \theta_{k}\mathcal{F}}=\dfrac{1}{k\sin \theta_{k}\mathcal{F}}</span>.<sup class="footnote" id="fnref-3"><a href="#fn-3">3</a></sup></li><li>条纹对比度: <span class="math" data-tex="\mathcal{V}=\dfrac{I_{\mathrm{max}}-I_{\mathrm{min}}}{I_{\mathrm{max}}+I_{\mathrm{min}}}=\dfrac{2R}{1+R^{2}}">\mathcal{V}=\dfrac{I_{\mathrm{max}}-I_{\mathrm{min}}}{I_{\mathrm{max}}+I_{\mathrm{min}}}=\dfrac{2R}{1+R^{2}}</span>.</li><li>时空相干性: <span class="math" data-tex="L_{c}\sim\dfrac{\lambda^{2}}{\Delta \lambda}=c\tau">L_{c}\sim\dfrac{\lambda^{2}}{\Delta \lambda}=c\tau</span>. 其中 <span class="math" data-tex="L_{c}">L_{c}</span> 为相干长度. 根据不确定性 <span class="math" data-tex="\tau \approx \dfrac{1}{\Delta \nu}">\tau \approx \dfrac{1}{\Delta \nu}</span>.</li></ol>
+<h3 id="24-衍射">2.4 衍射<a class="anchor" href="#24-衍射" aria-label="Link to section">#</a></h3>
+<ol><li>圆孔衍射:</li><li>第一菲涅尔区, 即主焦距: <span class="math" data-tex="f=\dfrac{a^2}{\lambda}">f=\dfrac{a^2}{\lambda}</span>;</li><li>次焦距 (极亮) <span class="math" data-tex="f_{k}=\dfrac{f}{2k+1}">f_{k}=\dfrac{f}{2k+1}</span>, 极暗 <span class="math" data-tex="b=\dfrac{f}{2k}">b=\dfrac{f}{2k}</span>.</li><li>菲涅耳数: <span class="math" data-tex="N_{F}=\dfrac{a^{2}}{\lambda z}">N_{F}=\dfrac{a^{2}}{\lambda z}</span>, <span class="math" data-tex="I=I_{0}\sin^{2}\left(\dfrac{\pi N_{F}}{2}\right)">I=I_{0}\sin^{2}\left(\dfrac{\pi N_{F}}{2}\right)</span>. 可以推导出上面两个公式.</li><li>菲涅尔透镜: 画圈圈.</li><li>菲涅尔波带片: <span class="math" data-tex="r\approx \sqrt{n \lambda f}">r\approx \sqrt{n \lambda f}</span>.</li><li>单缝衍射: <span class="math" data-tex="I_{\theta}=I_{0}\left(\dfrac{\sin\alpha}{\alpha}\right)^{2}">I_{\theta}=I_{0}\left(\dfrac{\sin\alpha}{\alpha}\right)^{2}</span>. 其中 <span class="math" data-tex="\alpha=\dfrac{\pi a\sin \theta}{\lambda}">\alpha=\dfrac{\pi a\sin \theta}{\lambda}</span>.</li><li>单缝衍射的半角宽度: <span class="math" data-tex="\theta_{1/2}=\arcsin\dfrac{\lambda}{a}\approx \dfrac{\lambda}{a}">\theta_{1/2}=\arcsin\dfrac{\lambda}{a}\approx \dfrac{\lambda}{a}</span>.<sup class="footnote" id="fnref-4"><a href="#fn-4">4</a></sup></li><li>矩孔衍射: <span class="math" data-tex="I\left(\theta_{1},\theta_{2}\right)=I_{0}\left(\dfrac{\sin\alpha_{1}}{\alpha_{1}}\right)^{2}\left(\dfrac{\sin\alpha_{2}}{\alpha_{2}}\right)^{2}">I\left(\theta_{1},\theta_{2}\right)=I_{0}\left(\dfrac{\sin\alpha_{1}}{\alpha_{1}}\right)^{2}\left(\dfrac{\sin\alpha_{2}}{\alpha_{2}}\right)^{2}</span>.</li><li>多缝衍射:</li><li>光强公式 <span class="math" data-tex="I_\theta = I_0 \left(\dfrac{\sin\beta}{\beta} \right)^2 \left( \dfrac{\sin N\alpha}{\sin \alpha} \right)^2">I_\theta = I_0 \left(\dfrac{\sin\beta}{\beta} \right)^2 \left( \dfrac{\sin N\alpha}{\sin \alpha} \right)^2</span>;</li><li>其中 <span class="math" data-tex="\alpha=\dfrac{\pi d\sin \theta}{\lambda}">\alpha=\dfrac{\pi d\sin \theta}{\lambda}</span>, 影响多缝衍射; <span class="math" data-tex="\beta=\dfrac{\pi a\sin \theta}{\lambda}">\beta=\dfrac{\pi a\sin \theta}{\lambda}</span>, 影响单缝衍射;</li><li><span class="math" data-tex="a">a</span> 为缝宽, <span class="math" data-tex="d">d</span> 为光栅常数;</li><li>缺级 <span class="math" data-tex="k=\dfrac{d}{a}\mathbb{Z}">k=\dfrac{d}{a}\mathbb{Z}</span>.</li></ol>
+<h3 id="25-光学仪器-续">2.5 光学仪器 (续)<a class="anchor" href="#25-光学仪器-续" aria-label="Link to section">#</a></h3>
+<ol><li>艾里斑角半径 (中心到第一暗环): <span class="math" data-tex="\Delta \theta=1.22 \dfrac{\lambda}{D}">\Delta \theta=1.22 \dfrac{\lambda}{D}</span>.</li><li>数值孔径: <span class="math" data-tex="\mathrm{N.A.}=n\sin \theta_{\mathrm{max}}">\mathrm{N.A.}=n\sin \theta_{\mathrm{max}}</span>.</li><li>瑞利判据: <span class="math" data-tex="d=0.61 \dfrac{\lambda}{\text{N.A.}}">d=0.61 \dfrac{\lambda}{\text{N.A.}}</span>.</li><li>阿贝成像极限: <span class="math" data-tex="f_{\mathrm{Max}}=\dfrac{2\,\text{N.A.}}{\lambda}=\dfrac{1}{d_{\mathrm{Abbe}}}">f_{\mathrm{Max}}=\dfrac{2\,\text{N.A.}}{\lambda}=\dfrac{1}{d_{\mathrm{Abbe}}}</span>.</li><li>有效放大率: <span class="math" data-tex="M_{\mathrm{total}}\geq \dfrac{d_{\mathrm{eye}}}{d}">M_{\mathrm{total}}\geq \dfrac{d_{\mathrm{eye}}}{d}</span>, 经验范围在 <span class="math" data-tex="500">500</span> (分辨极限) 到 <span class="math" data-tex="1000">1000</span> (空采样) 倍数值孔径之间.<sup class="footnote" id="fnref-5"><a href="#fn-5">5</a></sup></li><li>物方焦深: <span class="math" data-tex="\delta_{z}\approx \dfrac{\lambda}{(\mathrm{N.A. })^{2}}">\delta_{z}\approx \dfrac{\lambda}{(\mathrm{N.A. })^{2}}</span>, 表明系统对于轴向位置误差的容忍度. 在此范围内模糊不超过艾里斑.</li></ol>
+<h3 id="26-光栅">2.6 光栅<a class="anchor" href="#26-光栅" aria-label="Link to section">#</a></h3>
+<ol><li>相邻缝相位差: <span class="math" data-tex="\delta=\dfrac{2\pi d}{\lambda}\sin \theta">\delta=\dfrac{2\pi d}{\lambda}\sin \theta</span>.</li><li>光栅方程: <span class="math" data-tex="k\lambda=d(\sin\theta_{i}+\sin{\theta_{k}})">k\lambda=d(\sin\theta_{i}+\sin{\theta_{k}})</span>, 其中 <span class="math" data-tex="\theta_{i}">\theta_{i}</span> 是入射角, <span class="math" data-tex="\theta_k">\theta_k</span> 是第 <span class="math" data-tex="k">k</span> 级衍射角.</li><li>光瞳函数:</li><li>黑白光栅: 只在 <span class="math" data-tex="\left[-a,a \right]">\left[-a,a \right]</span> 内为常数.</li><li>正弦光栅: <span class="math" data-tex="\tilde{U}_{0}(x)\propto 1+\cos \dfrac{2\pi x}{d}">\tilde{U}_{0}(x)\propto 1+\cos \dfrac{2\pi x}{d}</span>. 其中 <span class="math" data-tex="-\dfrac{d}{2}\leq x\leq\dfrac{d}{2}">-\dfrac{d}{2}\leq x\leq\dfrac{d}{2}</span>.</li><li>单元衍射因子:</li><li>黑白光栅: <span class="math" data-tex="\tilde{u}(\theta)\propto \dfrac{{\sin \alpha}}{\alpha}">\tilde{u}(\theta)\propto \dfrac{{\sin \alpha}}{\alpha}</span>. 其中 <span class="math" data-tex="\alpha=\dfrac{\pi a\sin \theta}{\lambda}">\alpha=\dfrac{\pi a\sin \theta}{\lambda}</span>.</li><li>正弦光栅: <span class="math" data-tex="\tilde{u}(\theta)\propto \dfrac{{\sin \beta}}{\beta}+\dfrac{1}{2} \dfrac{{\sin (\beta-\pi)}}{\beta-\pi}+\dfrac{1}{2} \dfrac{{\sin (\beta+\pi)}}{\beta+\pi}">\tilde{u}(\theta)\propto \dfrac{{\sin \beta}}{\beta}+\dfrac{1}{2} \dfrac{{\sin (\beta-\pi)}}{\beta-\pi}+\dfrac{1}{2} \dfrac{{\sin (\beta+\pi)}}{\beta+\pi}</span>.</li><li><span class="math" data-tex="N">N</span> 元衍射因子:</li><li><span class="math" data-tex="N">N</span> 个连续缝: <span class="math" data-tex="{N}(\theta)=\dfrac{\sin{N\beta}}{\sin \beta}">{N}(\theta)=\dfrac{\sin{N\beta}}{\sin \beta}</span>.</li><li>离散的缝: 绘制矢量图, 然后用勾股定理. 注意严格以 <span class="math" data-tex="d">d</span> 为单位, 每个单位一画, 每增加一个 <span class="math" data-tex="d">d</span> 增加 <span class="math" data-tex="2\beta">2\beta</span> 的角度.</li><li>色散本领:</li><li>角色散本领 <span class="math" data-tex="\dfrac{\delta \theta}{\delta \lambda}">\dfrac{\delta \theta}{\delta \lambda}</span>: <span class="math" data-tex="D_{\theta}=\dfrac{k}{d\cdot \cos \theta_{k}}">D_{\theta}=\dfrac{k}{d\cdot \cos \theta_{k}}</span>.<sup class="footnote" id="fnref-6"><a href="#fn-6">6</a></sup></li><li>线色散本领 <span class="math" data-tex="\dfrac{\delta l}{\delta \lambda}">\dfrac{\delta l}{\delta \lambda}</span>: <span class="math" data-tex="D_{l}={D_{\theta}f}">D_{l}={D_{\theta}f}</span>.</li><li>光程差: <span class="math" data-tex="\Delta L=d\sin \theta=k\lambda">\Delta L=d\sin \theta=k\lambda</span>. (对于一般光栅而言)</li><li>半角宽度: <span class="math" data-tex="\delta \theta=\dfrac{\lambda}{Nd\cos \theta}">\delta \theta=\dfrac{\lambda}{Nd\cos \theta}</span>.</li><li>最小波长差: <span class="math" data-tex="\delta \lambda=\dfrac{\lambda}{kN}">\delta \lambda=\dfrac{\lambda}{kN}</span>.</li><li>色分辨本领: <span class="math" data-tex="R\equiv \dfrac{\lambda}{\delta \lambda}=kN">R\equiv \dfrac{\lambda}{\delta \lambda}=kN</span>. 可以认为这里的 <span class="math" data-tex="N">N</span> 就是 F-P 干涉仪中的精细度 <span class="math" data-tex="F">F</span>.</li><li>闪耀光栅:</li><li>垂直于刻槽面入射 (<span class="math" data-tex="\theta_{i}=\theta_{b}">\theta_{i}=\theta_{b}</span>) 光程差: <span class="math" data-tex="\Delta L=2d\sin \theta_{b}">\Delta L=2d\sin \theta_{b}</span>.</li><li>垂直于光栅平面入射 (<span class="math" data-tex="\theta_{i}=0">\theta_{i}=0</span>) 光程差: <span class="math" data-tex="\Delta L=d\sin (2\theta_{b})">\Delta L=d\sin (2\theta_{b})</span>.</li><li>一般情况: <span class="math" data-tex="\Delta L=d\left[\sin \theta_{i}+\sin(2\theta_{b}-\theta_{i})\right]">\Delta L=d\left[\sin \theta_{i}+\sin(2\theta_{b}-\theta_{i})\right]</span>.</li><li>半角宽度: <span class="math" data-tex="\Delta \theta_{j}=\dfrac{\lambda}{Nd\cos \theta_{j}}">\Delta \theta_{j}=\dfrac{\lambda}{Nd\cos \theta_{j}}</span>.</li><li><span class="math" data-tex="1">1</span> 级闪耀波长: <span class="math" data-tex="\lambda_{1b}=\Delta L">\lambda_{1b}=\Delta L</span>.</li></ol>
+<hr>
+<h2 id="3-光的偏振">3 光的偏振<a class="anchor" href="#3-光的偏振" aria-label="Link to section">#</a></h2>
+<h3 id="31-基本概念">3.1 基本概念<a class="anchor" href="#31-基本概念" aria-label="Link to section">#</a></h3>
+<ol><li>s 光与入射反射平面垂直, 画作 × 或 ⊙; p 光与入射反射平面平行, 画作 ↑ 或 ↓.</li><li>振幅反射率和光强反射率:</li></ol>
+<div class="math-block" data-tex="\begin{cases}
+r_{s}=-\dfrac{\sin(i_{1}-i_{2})}{\sin(i_{1}+i_{2})} \\
+r_{p}=-\dfrac{\tan(i_{1}-i_{2})}{\tan(i_{1}+i_{2})} \\
+\end{cases}" data-display="1">\begin{cases}
+r_{s}=-\dfrac{\sin(i_{1}-i_{2})}{\sin(i_{1}+i_{2})} \\
+r_{p}=-\dfrac{\tan(i_{1}-i_{2})}{\tan(i_{1}+i_{2})} \\
+\end{cases}</div>
+<p>以及:</p>
+<div class="math-block" data-tex="\begin{cases}
+\mathscr{R}_{s}=r_{s}^{2} \\
+\mathscr{R}_{p}=r_{p}^{2}
+\end{cases}" data-display="1">\begin{cases}
+\mathscr{R}_{s}=r_{s}^{2} \\
+\mathscr{R}_{p}=r_{p}^{2}
+\end{cases}</div>
+<p>对于折射:</p>
+<div class="math-block" data-tex="\begin{cases} 
+|r|^{2}+\dfrac{n_{2}}{n_{1}}|t|^{2}=1 \\
+\mathscr{T}^{2}+\mathscr{R}^{2}=1
+\end{cases}" data-display="1">\begin{cases} 
+|r|^{2}+\dfrac{n_{2}}{n_{1}}|t|^{2}=1 \\
+\mathscr{T}^{2}+\mathscr{R}^{2}=1
+\end{cases}</div>
+<ol start="3"><li>单次垂直反射: <span class="math" data-tex="r_{p}=-r_{s}=\dfrac{{n_{2}-n_{1}}}{n_{2}+n_{1}}">r_{p}=-r_{s}=\dfrac{{n_{2}-n_{1}}}{n_{2}+n_{1}}</span>, <span class="math" data-tex="t_{p}=t_{s}=\dfrac{2n_{1}}{n_{1}+n_{2}}">t_{p}=t_{s}=\dfrac{2n_{1}}{n_{1}+n_{2}}</span>.</li><li>射振幅: <span class="math" data-tex="A=r_{A}A_{0}=\dfrac{{n'-n}}{n'+n}A_{0}">A=r_{A}A_{0}=\dfrac{{n'-n}}{n'+n}A_{0}</span>.</li><li>Stokes 倒逆关系, 对于 s 和 p 分量分别适用:<sup class="footnote" id="fnref-7"><a href="#fn-7">7</a></sup></li></ol>
+<div class="math-block" data-tex="\begin{cases}
+r^{2}+tt'=1 \\
+r'+r=0
+\end{cases}" data-display="1">\begin{cases}
+r^{2}+tt'=1 \\
+r'+r=0
+\end{cases}</div>
+<ol start="6"><li>布儒斯特角: <span class="math" data-tex="i_{B}=i_{1}=\arctan{\dfrac{n_{2}}{n_{1}}}">i_{B}=i_{1}=\arctan{\dfrac{n_{2}}{n_{1}}}</span>. 此时 <span class="math" data-tex="i_{1}+i_{2}=\dfrac{\pi}{2}">i_{1}+i_{2}=\dfrac{\pi}{2}</span>, 即 <span class="math" data-tex="r_{p}=0">r_{p}=0</span>.</li><li>马吕斯定律: <span class="math" data-tex="I=I_{0}\cos^{2}\alpha">I=I_{0}\cos^{2}\alpha</span>.</li></ol>
+<h3 id="32-晶体双折射">3.2 晶体双折射<a class="anchor" href="#32-晶体双折射" aria-label="Link to section">#</a></h3>
+<ol><li>光轴: 光沿该方向传播时不发生双折射.</li><li>主截面: 由光线传播方向 <span class="math" data-tex="\hat{\boldsymbol{k}}">\hat{\boldsymbol{k}}</span> 与晶体光轴 <span class="math" data-tex="\hat{\boldsymbol{c}}">\hat{\boldsymbol{c}}</span> 张成的平面.</li><li>o 光与 e 光:<ul><li>o 光 (Ordinary Ray): 振动方向与主平面垂直, 即偏振方向和晶体光轴垂直.<sup class="footnote" id="fnref-8"><a href="#fn-8">8</a></sup> 遵循一般折射定律.</li><li>e 光 (Extraordinary Ray): 振动方向位于主平面内, 即偏振方向和晶体光轴"平行".<sup class="footnote" id="fnref-9"><a href="#fn-9">9</a></sup> 其光速与 o 光不同.</li></ul></li><li>一般情况下的双折射 (<span class="math" data-tex="\theta">\theta</span> 是和光轴的夹角):</li></ol>
+<div class="math-block" data-tex="\dfrac{{\cot\theta_{\mathrm{o}}}}{n_\mathrm{o}^2}=\frac{\cot\theta_{\mathrm{e}}}{n_\mathrm{e}^2}" data-display="1">\dfrac{{\cot\theta_{\mathrm{o}}}}{n_\mathrm{o}^2}=\frac{\cot\theta_{\mathrm{e}}}{n_\mathrm{e}^2}</div>
+<ol start="5"><li>e 光的折射率:</li></ol>
+<div class="math-block" data-tex="n(\theta) = \sqrt{\frac{n_\mathrm{o}^2 n_\mathrm{e}^2}{n_\mathrm{e}^2 \sin^2 \theta + n_\mathrm{o}^2 \cos^2 \theta}}" data-display="1">n(\theta) = \sqrt{\frac{n_\mathrm{o}^2 n_\mathrm{e}^2}{n_\mathrm{e}^2 \sin^2 \theta + n_\mathrm{o}^2 \cos^2 \theta}}</div>
+<p>可以验证在这个式子中, 角度为 <span class="math" data-tex="0">0</span> 或者 <span class="math" data-tex="\dfrac{\pi}{2}">\dfrac{\pi}{2}</span> 时分别对应 o 光和 e 光.</p>
+<ol start="6"><li>应力光学定律: <span class="math" data-tex="n_o - n_e = KP">n_o - n_e = KP</span>. 其中, <span class="math" data-tex="K">K</span> 为应力光学常数, <span class="math" data-tex="P">P</span> 为作用应力.</li><li>克尔效应 (电致双折射): <span class="math" data-tex="\Delta n = \lambda_0 K_r E^2">\Delta n = \lambda_0 K_r E^2</span>. 其中 <span class="math" data-tex="K_r">K_r</span> 为克尔系数, 半波电压 <span class="math" data-tex="V_{\lambda/2} = \dfrac{h}{\sqrt{2lK_r}}">V_{\lambda/2} = \dfrac{h}{\sqrt{2lK_r}}</span>, <span class="math" data-tex="l">l</span> 是光程长度.</li><li>泡克尔斯效应: <span class="math" data-tex="\Delta n=\dfrac{\lambda_{0}}{2n^3}rE">\Delta n=\dfrac{\lambda_{0}}{2n^3}rE</span>, 其中 <span class="math" data-tex="r">r</span> 为泡尔系数.</li><li>科顿 - 穆顿效应 (磁致双折射): <span class="math" data-tex="\Delta n = \lambda_0 C H^2">\Delta n = \lambda_0 C H^2</span>. 其中, <span class="math" data-tex="C">C</span> 为磁光系数.</li><li>晶体旋光: <span class="math" data-tex="\theta = \alpha d = \dfrac{\pi}{\lambda}(n_L - n_R) d">\theta = \alpha d = \dfrac{\pi}{\lambda}(n_L - n_R) d</span>. 其中 <span class="math" data-tex="\theta">\theta</span> 为偏振旋转角度, <span class="math" data-tex="\alpha">\alpha</span> 为晶体旋光率.</li></ol>
+<h3 id="33-光学器件">3.3 光学器件<a class="anchor" href="#33-光学器件" aria-label="Link to section">#</a></h3>
+<ol><li>棱镜:</li><li>罗雄棱镜 (<span class="math" data-tex="\angle">\angle</span> 分光): <span class="math" data-tex="\Delta \theta=(\dfrac{n_{e}}{n_{o}}-1)\alpha">\Delta \theta=(\dfrac{n_{e}}{n_{o}}-1)\alpha</span></li><li>渥拉斯顿棱镜 (<span class="math" data-tex="&lt;">&lt;</span> 分光): <span class="math" data-tex="\Delta \theta=2(n_{o}-n_{e})\alpha">\Delta \theta=2(n_{o}-n_{e})\alpha</span>.</li><li>劈尖 (<span class="math" data-tex="\wedge">\wedge</span> 形): <span class="math" data-tex="\Delta \theta=(n_{o}-n_{e})\alpha">\Delta \theta=(n_{o}-n_{e})\alpha</span>.</li><li>波晶片:</li><li>相位差: <span class="math" data-tex="\delta = \dfrac{2\pi}{\lambda}(n_o - n_e)d">\delta = \dfrac{2\pi}{\lambda}(n_o - n_e)d</span>.</li><li>1/4 波片: 将线偏振和椭圆偏振互相转化.</li><li>半波片: 将偏振方向绕着晶轴旋转 <span class="math" data-tex="2\theta">2\theta</span>.</li><li>显色偏振: <span class="math" data-tex="\Delta=\dfrac{2\pi}{\lambda}(n_{o}-n_{e})d">\Delta=\dfrac{2\pi}{\lambda}(n_{o}-n_{e})d</span>, 则:</li><li><span class="math" data-tex="P_{1}\perp P_{2}">P_{1}\perp P_{2}</span>: <span class="math" data-tex="\Delta=2k\pi">\Delta=2k\pi</span> 时消光;</li><li><span class="math" data-tex="P_{1}\parallel P_{2}">P_{1}\parallel P_{2}</span>: <span class="math" data-tex="\Delta=(2k+1)\pi">\Delta=(2k+1)\pi</span> 时消光.</li><li>法拉第效应: <span class="math" data-tex="\theta=VBl">\theta=VBl</span>. <span class="math" data-tex="V">V</span> 为韦尔代常数.</li><li>尼克尔棱镜: 消去 o 光, 只通 e 光. 和偏振片的区别在于消光比极高以及损伤阈值高.</li><li>巴比涅补偿器: <span class="math" data-tex="\Delta \varphi=\dfrac{2\pi}{\lambda}\cdot \Delta n\cdot 2k x">\Delta \varphi=\dfrac{2\pi}{\lambda}\cdot \Delta n\cdot 2k x</span>, 其中 <span class="math" data-tex="k">k</span> 为斜率, 无量纲.</li><li>双正交偏振<sup class="footnote" id="fnref-10"><a href="#fn-10">10</a></sup>, 中间加光学仪器: 光强 <span class="math" data-tex="I\propto \sin ^{2}\dfrac{\Delta \varphi}{2}">I\propto \sin ^{2}\dfrac{\Delta \varphi}{2}</span>.</li><li>菲涅耳复合棱镜: 左旋石英和右旋石英三棱镜, 光轴平行依次组合.</li></ol>
+<hr>
+<h2 id="4-光的其他性质">4 光的其他性质<a class="anchor" href="#4-光的其他性质" aria-label="Link to section">#</a></h2>
+<h3 id="41-吸收">4.1 吸收<a class="anchor" href="#41-吸收" aria-label="Link to section">#</a></h3>
+<ol><li>Beer - Lambert 定律:</li><li>光的吸收: <span class="math" data-tex="I=I_{0}e^{-\alpha_{\mathrm{abs}} t}">I=I_{0}e^{-\alpha_{\mathrm{abs}} t}</span>;</li><li>衰减系数: <span class="math" data-tex="I=I_{0}e^{-\alpha_{\mathrm{total}} t}">I=I_{0}e^{-\alpha_{\mathrm{total}} t}</span>;</li><li>其中 <span class="math" data-tex="\alpha_{\mathrm{total}}=\alpha_{\mathrm{abs}}+\alpha_{\mathrm{sca}}">\alpha_{\mathrm{total}}=\alpha_{\mathrm{abs}}+\alpha_{\mathrm{sca}}</span>. 前一部分来自于吸收, 后一部分来自于散射.</li><li>复折射率: <span class="math" data-tex="\tilde{n}=n+i\kappa">\tilde{n}=n+i\kappa</span>. 上方的 <span class="math" data-tex="\alpha_{\mathrm{abs}}=\dfrac{4\pi \kappa}{\lambda_{0}}">\alpha_{\mathrm{abs}}=\dfrac{4\pi \kappa}{\lambda_{0}}</span>.</li></ol>
+<h3 id="42-色散">4.2 色散<a class="anchor" href="#42-色散" aria-label="Link to section">#</a></h3>
+<ol><li>柯西色散公式: <span class="math" data-tex="n=A+\dfrac{B}{\lambda^{2}}+\dfrac{C}{\lambda^{4}}">n=A+\dfrac{B}{\lambda^{2}}+\dfrac{C}{\lambda^{4}}</span>.</li><li>色散率: <span class="math" data-tex="\dfrac{\mathrm{d}n}{\mathrm{d}\lambda}&lt;0">\dfrac{\mathrm{d}n}{\mathrm{d}\lambda}&lt;0</span> 为正常色散, <span class="math" data-tex="\dfrac{\mathrm{d}n}{\mathrm{d}\lambda}&gt;0">\dfrac{\mathrm{d}n}{\mathrm{d}\lambda}&gt;0</span> 为反常色散.</li><li>群速度与相速度</li><li>群速度: <span class="math" data-tex="v_{g}=\bar{v}+\bar{k} \dfrac{\Delta v}{\Delta k}">v_{g}=\bar{v}+\bar{k} \dfrac{\Delta v}{\Delta k}</span><sup class="footnote" id="fnref-11"><a href="#fn-11">11</a></sup>, 对于正常色散而言会偏小, 探测器探测到的是群速度;</li><li>平均相速度: <span class="math" data-tex="\bar{v}">\bar{v}</span>;</li><li>通过信号法测定的光速, 都是群速度;</li><li>通过折射法测定的光速, 都是相速度.</li></ol>
+<h3 id="43-散射">4.3 散射<a class="anchor" href="#43-散射" aria-label="Link to section">#</a></h3>
+<ol><li>瑞利散射: <span class="math" data-tex="I_{s}(\lambda)\propto\dfrac{f(\lambda)}{\lambda^{4}}">I_{s}(\lambda)\propto\dfrac{f(\lambda)}{\lambda^{4}}</span>, 微粒尺度 <span class="math" data-tex="a&lt; \dfrac{\lambda}{10}">a&lt; \dfrac{\lambda}{10}</span>.</li><li>正方向, 红色长波透射居多;</li><li>可使非偏振光变为部分偏振光;</li><li>前后对称.</li><li>米氏散射: 微粒尺度 <span class="math" data-tex="a&gt;10\lambda">a&gt;10\lambda</span>, 反射对波长依赖性弱.</li><li>和瑞利散射一样不改变频率;</li><li>前向集中.</li><li>拉曼散射: 在某些介质中观察到频率改变.</li><li>长波方向为斯托克斯线 (红伴线), 表示分子吸收能量;</li><li>短波方向反斯托克斯线 (紫伴线), 表示分子释放能量;</li><li>斯托克斯线强度大于反斯托克斯线.</li></ol>
+<h3 id="44-光的量子性">4.4 光的量子性<a class="anchor" href="#44-光的量子性" aria-label="Link to section">#</a></h3>
+<ol><li>基尔霍夫定律: 物体的辐射本领与吸收本领为正比例关系.</li><li>普朗克能量子: <span class="math" data-tex="\epsilon_{0}=h\nu">\epsilon_{0}=h\nu</span>.</li><li>光电效应: <span class="math" data-tex="\dfrac{1}{2}mv_{m}^{2}=eV_{0}=eK(\nu-\nu_{0})=h\nu-A">\dfrac{1}{2}mv_{m}^{2}=eV_{0}=eK(\nu-\nu_{0})=h\nu-A</span>, 截止频率 <span class="math" data-tex="\nu_{0}=\dfrac{A}{h}">\nu_{0}=\dfrac{A}{h}</span>.</li><li>康普顿散射: 波长变长 <span class="math" data-tex="\Delta\lambda=\lambda_{c}(1-\cos \theta)">\Delta\lambda=\lambda_{c}(1-\cos \theta)</span>, 其中 <span class="math" data-tex="\lambda_{c}=\dfrac{h}{m_{0}c}\approx 2.426\times 10^{-12}\; \mathrm{m}">\lambda_{c}=\dfrac{h}{m_{0}c}\approx 2.426\times 10^{-12}\; \mathrm{m}</span> 被称为康普顿波长.<sup class="footnote" id="fnref-12"><a href="#fn-12">12</a></sup></li><li>光的波粒二象性: <span class="math" data-tex="E=h\nu">E=h\nu</span>, <span class="math" data-tex="p=\dfrac{h\nu}{c}=\dfrac{h}{\lambda}">p=\dfrac{h\nu}{c}=\dfrac{h}{\lambda}</span>.</li><li>斯特藩 - 玻尔兹曼定律: <span class="math" data-tex="R_{T}=\sigma T^{4}">R_{T}=\sigma T^{4}</span>, <span class="math" data-tex="R_{T}">R_{T}</span> 代表辐射总能量或者曲线面积.</li><li>维恩位移定律: <span class="math" data-tex="\lambda_{M}T=b">\lambda_{M}T=b</span>, 其中 <span class="math" data-tex="b=0.288\,\mathrm{cm\cdot K}">b=0.288\,\mathrm{cm\cdot K}</span>.<sup class="footnote" id="fnref-13"><a href="#fn-13">13</a></sup></li><li>普朗克公式: <span class="math" data-tex="r_{0}(\nu,T)=\dfrac{2\pi h}{c^{2}}\dfrac{\nu^{3}}{e^{\frac{h\nu}{kT}}-1}">r_{0}(\nu,T)=\dfrac{2\pi h}{c^{2}}\dfrac{\nu^{3}}{e^{\frac{h\nu}{kT}}-1}</span>. 这里指向上半空间辐射的总能量.</li><li>惠勒延迟选择实验: 波粒二象性.</li><li>氢原子光谱: <span class="math" data-tex="\tilde{\nu}=\dfrac{1}{R}(\dfrac{1}{k^{2}}-\dfrac{1}{n^{2}})">\tilde{\nu}=\dfrac{1}{R}(\dfrac{1}{k^{2}}-\dfrac{1}{n^{2}})</span>. 从 <span class="math" data-tex="1">1</span> 到 <span class="math" data-tex="4">4</span> 分别叫莱曼, 巴尔末, 帕邢, 布莱开系.</li><li>玻尔模型: 稳定态假设, 跃迁假设, 角动量量子化.</li><li>德布罗意波: <span class="math" data-tex="\lambda=\dfrac{h}{p}=\dfrac{h}{mv}\sqrt{1- \dfrac{v^{2}}{c^{2}}}">\lambda=\dfrac{h}{p}=\dfrac{h}{mv}\sqrt{1- \dfrac{v^{2}}{c^{2}}}</span>.</li></ol>
+<hr>
+<p><img src="/Notes/assets/理论控也能记住的光学公式 v1.3/Hikari.jpg" alt="Hikari.jpg" loading="lazy"> （完）</p>
+<hr><section class="footnotes"><ol><li id="fn-1"><a href="#fnref-1" class="footnote-backref">↩</a> 仅当平凸透镜与平板玻璃间为空气层, 且上表面反射有半波损失, 下表面无时成立. 浸入液体中心可能为亮环斑.</li><li id="fn-2"><a href="#fnref-2" class="footnote-backref">↩</a> 注意, <span class="math" data-tex="F">F</span> (精密度系数) 和 <span class="math" data-tex="\mathcal{F}">\mathcal{F}</span> (精密度) 在不同文献中可能指不同的东西. 它们之间的关系是 <span class="math" data-tex="\mathcal{F}=\dfrac{\pi}{2}\sqrt{F}">\mathcal{F}=\dfrac{\pi}{2}\sqrt{F}</span>，<span class="math" data-tex="F=\dfrac{4R}{(1-R)^{2}}">F=\dfrac{4R}{(1-R)^{2}}</span>.</li><li id="fn-3"><a href="#fnref-3" class="footnote-backref">↩</a> 可以对比上方的"色分辨本领", 得到"角分辨本领".</li><li id="fn-4"><a href="#fnref-4" class="footnote-backref">↩</a> 半高全宽 <span class="math" data-tex="\Delta \theta_{\mathrm{FWHM}}\approx 0.886 \theta_{1/2}">\Delta \theta_{\mathrm{FWHM}}\approx 0.886 \theta_{1/2}</span>, 不等于上面这个. 上面的式子一般用于描述中心到第一极小的距离.</li><li id="fn-5"><a href="#fnref-5" class="footnote-backref">↩</a> 对于手机等, <span class="math" data-tex="d_{\mathrm{eye}}">d_{\mathrm{eye}}</span> 改为像素大小.</li><li id="fn-6"><a href="#fnref-6" class="footnote-backref">↩</a> 这里以及本小节下面的 <span class="math" data-tex="k">k</span> 均指条纹级数.</li><li id="fn-7"><a href="#fnref-7" class="footnote-backref">↩</a> <span class="math" data-tex="r">r</span>, <span class="math" data-tex="r'">r'</span> 分别指正向反射率和逆向反射率; <span class="math" data-tex="l">l</span>, <span class="math" data-tex="l'">l'</span> 分别指正向折射率和逆向折射率.</li><li id="fn-8"><a href="#fnref-8" class="footnote-backref">↩</a> 确切来说, 是指电位移矢量 <span class="math" data-tex="\boldsymbol{D}_{\mathrm{o}}\perp \mathrm{Span}(\hat{\boldsymbol{k}},\hat{\boldsymbol{c}})">\boldsymbol{D}_{\mathrm{o}}\perp \mathrm{Span}(\hat{\boldsymbol{k}},\hat{\boldsymbol{c}})</span></li><li id="fn-9"><a href="#fnref-9" class="footnote-backref">↩</a> 确切来说, 是指电位移矢量 <span class="math" data-tex="\boldsymbol{D}_{\mathrm{e}}\in \mathrm{Span}(\hat{\boldsymbol{k}},\hat{\boldsymbol{c}})">\boldsymbol{D}_{\mathrm{e}}\in \mathrm{Span}(\hat{\boldsymbol{k}},\hat{\boldsymbol{c}})</span>.</li><li id="fn-10"><a href="#fnref-10" class="footnote-backref">↩</a> 这里也可以用尼科尔棱镜.</li><li id="fn-11"><a href="#fnref-11" class="footnote-backref">↩</a> <span class="math" data-tex="k">k</span> 是波数, 定义为 <span class="math" data-tex="k=\dfrac{\omega}{v}">k=\dfrac{\omega}{v}</span>.</li><li id="fn-12"><a href="#fnref-12" class="footnote-backref">↩</a> <span class="math" data-tex="m_{0}">m_{0}</span> 一般指的是电子静质量, <span class="math" data-tex="\theta">\theta</span> 指的光的偏移角.</li><li id="fn-13"><a href="#fnref-13" class="footnote-backref">↩</a> 有趣的是, 这里的 <span class="math" data-tex="\lambda_{M}">\lambda_{M}</span> 可以用来定义我们常说的"色温".</li></ol></section></div>
+        <div class="pager">
+          <a class="pg" href="/Notes/n/mathematical-statistics/">
+              <small>← 上一篇</small>
+              <b>Q 酱的概统笔记（数理统计）</b>
+            </a>
+          <a class="pg next" href="/Notes/n/lagrangian-mechanics/">
+              <small>下一篇 →</small>
+              <b>拝啓、送るよリリィ</b>
+            </a>
+        </div>
+      </article>
+    </div>
+  </div>
+
+        </div>
+      </main>
+      <aside class="side side-r" aria-label="笔记详情">
+        <div class="pane-tabs">
+          <button id="tocTab">大纲</button>
+          <button id="inTab">入链</button>
+          <button id="outTab">出链</button>
+          <button id="closeOutline" class="rib" type="button" title="收起右侧栏" aria-label="收起右侧栏">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 6 12 12M6 18 18 6"></path>
+            </svg>
+          </button>
+        </div>
+        <div class="side-body scroll" id="rightBody"></div>
+        <div class="side-body scroll" id="relations" hidden></div>
+      </aside>
+    </div>
+    <div class="scrim-side" id="sideScrim"></div>
+
+    <!-- Theme picker -->
+<div class="scrim" id="themeScrim" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div class="theme-pop">
+    <div class="theme-pop-head">
+      <span id="settingsTitle"></span> 
+      <button id="closeSettings" aria-label="关闭外观设置">
+        ×
+      </button>
+    </div>
+    <div id="typeSettings">
+      <div class="settings-row">
+        正文字号<div id="sizeOptions"></div>
+      </div>
+      <div class="settings-row">
+        正文字间距<div id="spacingOptions" role="group" aria-label="正文字间距"></div>
+      </div>
+      <div class="settings-row">
+        正文行距<div id="leadingOptions" role="group" aria-label="正文行距"></div>
+      </div>
+      <div class="settings-row">
+        阅读宽度<div id="widthOptions" role="group" aria-label="阅读宽度"></div>
+      </div>
+    </div>
+    <div id="toneSettings">
+      <div class="mode-options" role="group" aria-label="明暗模式">
+        <button data-mode="light">日间</button>
+        <button data-mode="dark">夜间</button>
+        <button data-mode="system" title="跟随浏览器的明暗偏好">
+          跟随系统
+        </button>
+      </div>
+      <h3 id="toneLabel">颜色主题</h3>
+      <div class="theme-grid" role="group" aria-labelledby="toneLabel"></div>
+    </div>
+  </div>
+</div>
+<div class="peek" id="peek" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

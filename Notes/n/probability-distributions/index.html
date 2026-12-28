@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-palette="topaz" data-tone="jade">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-BFw4HC/K3dAAvi2wAjasWU86bFukHYEH1hAUo9OH6oI='">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+    <title>概率论分布速查表 · 因果交流电灯</title>
+    <meta name="description" content="对照常见离散分布和连续分布的参数、概率公式、期望与方差，附正态分布的线性变换性质。">
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-6ZPNG4BVK1"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-6ZPNG4BVK1");
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/logo.svg?v=6">
+
+    <script type="module" src="/_astro/NotesLayout.astro_astro_type_script_index_0_lang.BU96-iER.js"></script>
+  <link rel="stylesheet" href="/_astro/NotesLayout.CetMRR11.css"></head>
+  <body class="reading" data-left="off" data-right="off" data-width="normal" data-active="probability-distributions" data-notes="[{&quot;slug&quot;:&quot;atomic-physics&quot;,&quot;title&quot;:&quot;理论控也能记住的量子物理公式&quot;,&quot;folder&quot;:&quot;原子物理&quot;,&quot;order&quot;:9,&quot;tags&quot;:[&quot;原子物理&quot;,&quot;公式集&quot;],&quot;created&quot;:&quot;2026-03-23&quot;,&quot;updated&quot;:&quot;2026-12-25&quot;,&quot;pdf&quot;:&quot;/Notes/files/理论控也能记住的原子物理公式.pdf&quot;,&quot;summary&quot;:&quot;从 Rutherford 散射、黑体辐射和 Bohr 模型讲起，整理原子能级、外磁场效应、X 射线与分子光谱公式。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:1108,&quot;chars&quot;:10261,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;linear-algebra-1&quot;,&quot;title&quot;:&quot;理论控也能看懂的线代笔记（上）&quot;,&quot;folder&quot;:&quot;线性代数&quot;,&quot;order&quot;:6,&quot;tags&quot;:[&quot;线性代数&quot;,&quot;课程笔记&quot;],&quot;created&quot;:&quot;2025-06-19&quot;,&quot;updated&quot;:&quot;2026-10-15&quot;,&quot;pdf&quot;:&quot;/Notes/files/理论控也能看懂的线代笔记 Ver 1.2.pdf&quot;,&quot;summary&quot;:&quot;从解线性方程组出发，依次引入向量组和线性空间，再回过头看矩阵怎样描述线性变换。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:1527,&quot;chars&quot;:12021,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;linear-algebra-2&quot;,&quot;title&quot;:&quot;理论控也能看懂的线代笔记（下）&quot;,&quot;folder&quot;:&quot;线性代数&quot;,&quot;order&quot;:7,&quot;tags&quot;:[&quot;线性代数&quot;,&quot;课程笔记&quot;],&quot;created&quot;:&quot;2025-06-19&quot;,&quot;updated&quot;:&quot;2026-10-15&quot;,&quot;pdf&quot;:&quot;/Notes/files/理论控也能看懂的线代笔记 Ver 1.2.pdf&quot;,&quot;summary&quot;:&quot;从迹、行列式与秩入手，讨论矩阵相似和 Jordan 标准形，再用内积空间理解实对称矩阵与二次型。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:3709,&quot;chars&quot;:32563,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;probability-distributions&quot;,&quot;title&quot;:&quot;概率论分布速查表&quot;,&quot;folder&quot;:&quot;概率统计&quot;,&quot;order&quot;:5,&quot;tags&quot;:[&quot;概率统计&quot;,&quot;速查表&quot;],&quot;created&quot;:&quot;2026-01-09&quot;,&quot;updated&quot;:&quot;2026-07-26&quot;,&quot;pdf&quot;:&quot;/Notes/files/概率论分布速查表.png&quot;,&quot;summary&quot;:&quot;对照常见离散分布和连续分布的参数、概率公式、期望与方差，附正态分布的线性变换性质。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:55,&quot;chars&quot;:397,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;probability-theory&quot;,&quot;title&quot;:&quot;Q 酱的概统笔记（概率论）&quot;,&quot;folder&quot;:&quot;概率统计&quot;,&quot;order&quot;:1,&quot;tags&quot;:[&quot;概率统计&quot;,&quot;课程笔记&quot;],&quot;created&quot;:&quot;2026-01-06&quot;,&quot;updated&quot;:&quot;2026-07-21&quot;,&quot;pdf&quot;:&quot;/Notes/files/Q 酱的概统笔记 v2.3.pdf&quot;,&quot;summary&quot;:&quot;从古典概率和条件概率出发，介绍随机变量、常见分布与数字特征，最后讨论大数定律和中心极限定理。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:2641,&quot;chars&quot;:17371,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;mathematical-statistics&quot;,&quot;title&quot;:&quot;Q 酱的概统笔记（数理统计）&quot;,&quot;folder&quot;:&quot;概率统计&quot;,&quot;order&quot;:2,&quot;tags&quot;:[&quot;概率统计&quot;,&quot;课程笔记&quot;],&quot;created&quot;:&quot;2026-01-06&quot;,&quot;updated&quot;:&quot;2026-07-21&quot;,&quot;pdf&quot;:&quot;/Notes/files/Q 酱的概统笔记 v2.3.pdf&quot;,&quot;summary&quot;:&quot;怎样从样本推断总体？从抽样分布讲到点估计与区间估计，再比较参数检验和非参数检验。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:2814,&quot;chars&quot;:19210,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;optics-formulas&quot;,&quot;title&quot;:&quot;理论控也能记住的光学公式&quot;,&quot;folder&quot;:&quot;光学&quot;,&quot;order&quot;:8,&quot;tags&quot;:[&quot;光学&quot;,&quot;公式集&quot;],&quot;created&quot;:&quot;2025-11-22&quot;,&quot;updated&quot;:&quot;2026-07-21&quot;,&quot;pdf&quot;:&quot;/Notes/files/理论控也能记住的光学公式 v1.3.pdf&quot;,&quot;summary&quot;:&quot;从光线成像到干涉、衍射和偏振，按几何光学与波动光学的脉络整理常用公式。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:1198,&quot;chars&quot;:11889,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;lagrangian-mechanics&quot;,&quot;title&quot;:&quot;拝啓、送るよリリィ&quot;,&quot;folder&quot;:&quot;理论力学&quot;,&quot;order&quot;:4,&quot;tags&quot;:[&quot;理论力学&quot;,&quot;课程笔记&quot;],&quot;created&quot;:&quot;2025-09-22&quot;,&quot;updated&quot;:&quot;2026-07-15&quot;,&quot;pdf&quot;:&quot;&quot;,&quot;summary&quot;:&quot;一份从变分法讲起的经典力学笔记。沿着最小作用量原理，讨论位形空间、对称性与守恒律。&quot;,&quot;unfinished&quot;:&quot;9 General Relativity&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:1553,&quot;chars&quot;:20243,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;thermodynamics-formulas&quot;,&quot;title&quot;:&quot;理论控也能记住的热学公式&quot;,&quot;folder&quot;:&quot;热学&quot;,&quot;order&quot;:10,&quot;tags&quot;:[&quot;热学&quot;,&quot;公式集&quot;],&quot;created&quot;:&quot;2025-06-14&quot;,&quot;updated&quot;:&quot;2026-03-17&quot;,&quot;pdf&quot;:&quot;/Notes/files/理论控也能记住的热学公式 v1.0.pdf&quot;,&quot;summary&quot;:&quot;用热力学第一、第二定律描述宏观过程，再从分子速率分布出发，整理气体输运和相变的常用公式。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:485,&quot;chars&quot;:5119,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;laplace-transform&quot;,&quot;title&quot;:&quot;拉普拉斯变换速查表&quot;,&quot;folder&quot;:&quot;复变函数&quot;,&quot;order&quot;:3,&quot;tags&quot;:[&quot;复变函数&quot;,&quot;速查表&quot;],&quot;created&quot;:&quot;2025-12-24&quot;,&quot;updated&quot;:&quot;2025-12-31&quot;,&quot;pdf&quot;:&quot;/Notes/files/拉普拉斯.png&quot;,&quot;summary&quot;:&quot;按求导、积分和乘除运算整理变换规则，附常用函数与拉普拉斯变换的对照表。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:3,&quot;chars&quot;:24,&quot;mentions&quot;:[],&quot;snippets&quot;:{}}]">
+    <div class="app">
+      <nav class="ribbon scroll" aria-label="笔记工具">
+  <div class="ribbon-head">
+    <button type="button" class="mark" title="打开笔记目录" aria-label="打开笔记目录" aria-controls="fileTree">
+      <img src="/Notes/avatar.jpg" alt="" class="mark-img">
+    </button>
+    <button id="closeTree" type="button" aria-controls="fileTree" title="收起左侧栏" aria-label="收起左侧栏" inert>
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 12H4m7-7-7 7 7 7"></path>
+      </svg>
+    </button>
+  </div>
+  <button id="btnLeft" aria-controls="fileTree" class="rib" type="button" title="笔记目录" aria-label="笔记目录">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"></path>
+    </svg>
+  </button>
+  <button id="btnSearch" aria-controls="fileTree" class="rib" type="button" title="搜索笔记" aria-label="搜索笔记">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6"></path>
+    </svg>
+  </button>
+  <button id="btnOutline" class="rib" type="button" title="文章大纲" aria-label="文章大纲">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M8 6h13M8 12h13M8 18h13M3 6h.2M3 12h.2M3 18h.2"></path>
+    </svg>
+  </button>
+  <button id="btnLinks" class="rib" type="button" title="入链与出链" aria-label="入链与出链">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07L12 5M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07L12 19"></path>
+    </svg>
+  </button>
+  <button id="btnFriends" class="rib" type="button" title="友链" aria-label="友链">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M14 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM3 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1M17 5a3.5 3.5 0 0 1 0 7M20 15q2 1 2 5"></path>
+    </svg>
+  </button>
+  <div class="rib-sp"></div>
+  <button id="btnType" class="rib" type="button" title="正文字号与阅读宽度" aria-label="正文字号与阅读宽度" aria-haspopup="dialog">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M2 19 7.5 5 13 19M4 14h7M16 11q5-2 5 2v6m0-5c-8-1-6 8 0 4"></path>
+    </svg>
+  </button>
+  <button id="btnAppear" class="rib" type="button" title="切换主题" aria-label="切换主题" aria-haspopup="dialog">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 2a10 10 0 1 0 0 20c2 0 2.6-1.5 1.7-3-1.6-2.7.2-4 2.3-4h2a4 4 0 0 0 4-4c0-5-5-9-10-9Z"></path>
+      <path stroke-width="3" d="M6.5 12h.01M9 7.5h.01M14 6.5h.01M18 10h.01"></path>
+    </svg>
+  </button>
+  <a class="rib home-link" href="/" title="返回个人主页" aria-label="返回个人主页">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 10 12 3l9 7v10H15v-7H9v7H3Z"></path>
+    </svg>
+  </a>
+</nav>
+<aside class="side side-l" id="fileTree" aria-label="笔记导航">
+  <div id="navigator">
+    <div class="scroll" id="folders"></div>
+    <div class="list-head">
+      <strong id="folderName"></strong>
+      <select id="kind" aria-label="资料类型">
+        <option value="">全部类型</option>
+      </select>
+    </div>
+    <div class="scroll" id="files"></div>
+  </div>
+  <div id="searchPane" inert>
+    <input type="search" id="palInput" autocomplete="off" placeholder="搜索笔记、章节或正文" aria-label="搜索笔记、章节或正文">
+    <div id="resultCount" role="status"></div>
+    <div id="results" class="scroll"></div>
+  </div>
+</aside>
+      <main class="main">
+        <div id="view" class="view scroll">
+          
+  <div class="pad">
+    <div class="wrap">
+      <article class="rise">
+        <header class="note-head">
+          <div class="note-kicker">
+            <a href="/Notes/">全部笔记</a>　/　概率统计
+          </div>
+          <h1 class="note-title">概率论分布速查表</h1>
+          
+          
+          <div class="note-meta">
+            <span title="按原稿创建日期估算">发布于 2026.01.09</span>
+            <span class="sep"></span>
+            <span>更新于 2026.07.26</span>
+            <span class="sep"></span>
+            <span>397 字符</span>
+            <a class="note-category" href="/Notes/#/tag/%E9%80%9F%E6%9F%A5%E8%A1%A8">
+              速查表
+            </a>
+          </div>
+        </header>
+        
+            <div class="pdf-panel">
+              <div class="pdf-ico">PNG</div>
+              <div class="pdf-txt">
+                <b>概率论分布速查表.png</b>
+              </div>
+              <button class="btn btn-ghost" id="pdfToggle" type="button">
+                预览
+              </button>
+              <a class="btn btn-primary" href="/Notes/files/概率论分布速查表.png" download data-pdf-download>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"></path>
+                </svg>
+                下载
+              </a>
+            </div>
+            <div class="pdf-frame" id="pdfFrame" hidden></div>
+          
+        <div class="md" id="mdBody" data-headings="[{&quot;id&quot;:&quot;1-离散分布&quot;,&quot;level&quot;:2,&quot;text&quot;:&quot;1 离散分布&quot;},{&quot;id&quot;:&quot;2-连续分布&quot;,&quot;level&quot;:2,&quot;text&quot;:&quot;2 连续分布&quot;},{&quot;id&quot;:&quot;3-正态分布线性变换性质&quot;,&quot;level&quot;:2,&quot;text&quot;:&quot;3 正态分布线性变换性质&quot;},{&quot;id&quot;:&quot;31-参数化差异&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;3.1 参数化差异&quot;}]"><h2 id="1-离散分布">1 离散分布<a class="anchor" href="#1-离散分布" aria-label="Link to section">#</a></h2>
+<table><thead><tr><th>分布名称</th><th>简写</th><th>参数</th><th>概率质量函数 (PMF)</th><th>期望 <span class="math" data-tex="\mathbb{E}[X]">\mathbb{E}[X]</span></th><th>方差 <span class="math" data-tex="\operatorname{Var}(X)">\operatorname{Var}(X)</span></th></tr></thead><tbody><tr><td>伯努利分布<br><em>(Bernoulli)</em></td><td><span class="math" data-tex="B(1, p)">B(1, p)</span></td><td><span class="math" data-tex="p \in [0,1]">p \in [0,1]</span></td><td><span class="math" data-tex="P(X = k) = p^k (1 - p)^{1 - k}">P(X = k) = p^k (1 - p)^{1 - k}</span></td><td><span class="math" data-tex="p">p</span></td><td><span class="math" data-tex="p(1 - p)">p(1 - p)</span></td></tr><tr><td>二项分布<br><em>(Binomial)</em></td><td><span class="math" data-tex="B(n, p)">B(n, p)</span></td><td><span class="math" data-tex="n \in \mathbb{N}^+">n \in \mathbb{N}^+</span><br><span class="math" data-tex="p \in [0,1]">p \in [0,1]</span></td><td><span class="math" data-tex="P(X = k) = \binom{n}{k} p^k (1 - p)^{n - k}">P(X = k) = \binom{n}{k} p^k (1 - p)^{n - k}</span></td><td><span class="math" data-tex="np">np</span></td><td><span class="math" data-tex="np(1 - p)">np(1 - p)</span></td></tr><tr><td>泊松分布<br><em>(Poisson)</em></td><td><span class="math" data-tex="\operatorname{Poi}(\lambda)">\operatorname{Poi}(\lambda)</span></td><td><span class="math" data-tex="\lambda &gt; 0">\lambda &gt; 0</span> <br>(期望次数)</td><td><span class="math" data-tex="P(X = k) = \dfrac{\lambda^k e^{-\lambda}}{k!}">P(X = k) = \dfrac{\lambda^k e^{-\lambda}}{k!}</span></td><td><span class="math" data-tex="\lambda">\lambda</span></td><td><span class="math" data-tex="\lambda">\lambda</span></td></tr><tr><td>几何分布<sup class="footnote" id="fnref-1"><a href="#fn-1">1</a></sup><br><em>(Geometric)</em></td><td><span class="math" data-tex="\operatorname{Geom}(p)">\operatorname{Geom}(p)</span></td><td><span class="math" data-tex="p \in (0,1]">p \in (0,1]</span></td><td><span class="math" data-tex="P(X = k) = p (1 - p)^{k - 1}">P(X = k) = p (1 - p)^{k - 1}</span></td><td><span class="math" data-tex="\dfrac{1}{p}">\dfrac{1}{p}</span></td><td><span class="math" data-tex="\dfrac{1 - p}{p^2}">\dfrac{1 - p}{p^2}</span></td></tr><tr><td>离散均匀分布</td><td><span class="math" data-tex="U\{a,\dots,b\}">U\{a,\dots,b\}</span></td><td><span class="math" data-tex="a, b \in \mathbb{Z},\ a \leq b">a, b \in \mathbb{Z},\ a \leq b</span></td><td><span class="math" data-tex="P(X = k) = \dfrac{1}{b - a + 1}">P(X = k) = \dfrac{1}{b - a + 1}</span></td><td><span class="math" data-tex="\dfrac{a + b}{2}">\dfrac{a + b}{2}</span></td><td><span class="math" data-tex="\dfrac{(b - a + 1)^2 - 1}{12}">\dfrac{(b - a + 1)^2 - 1}{12}</span></td></tr></tbody></table>
+<h2 id="2-连续分布">2 连续分布<a class="anchor" href="#2-连续分布" aria-label="Link to section">#</a></h2>
+<table><thead><tr><th>分布名称</th><th>简写</th><th>参数</th><th>概率密度函数 (PDF)</th><th>期望 <span class="math" data-tex="\mathbb{E}[X]">\mathbb{E}[X]</span></th><th>方差 <span class="math" data-tex="\operatorname{Var}(X)">\operatorname{Var}(X)</span></th></tr></thead><tbody><tr><td>连续均匀分布<br><em>(Uniform)</em></td><td><span class="math" data-tex="U(a, b)">U(a, b)</span></td><td><span class="math" data-tex="a &lt; b \in \mathbb{R}">a &lt; b \in \mathbb{R}</span></td><td><span class="math" data-tex="f(x) = \dfrac{1}{b - a}">f(x) = \dfrac{1}{b - a}</span></td><td><span class="math" data-tex="\dfrac{a + b}{2}">\dfrac{a + b}{2}</span></td><td><span class="math" data-tex="\dfrac{(b - a)^2}{12}">\dfrac{(b - a)^2}{12}</span></td></tr><tr><td>指数分布<br><em>(Exponential)</em></td><td><span class="math" data-tex="\operatorname{Exp}(\lambda)">\operatorname{Exp}(\lambda)</span></td><td><span class="math" data-tex="\lambda &gt; 0">\lambda &gt; 0</span></td><td><span class="math" data-tex="f(x) = \lambda e^{-\lambda x}">f(x) = \lambda e^{-\lambda x}</span></td><td><span class="math" data-tex="\dfrac{1}{\lambda}">\dfrac{1}{\lambda}</span></td><td><span class="math" data-tex="\dfrac{1}{\lambda^2}">\dfrac{1}{\lambda^2}</span></td></tr><tr><td>Gamma 分布<br><em>(Gamma)</em></td><td><span class="math" data-tex="\operatorname{Gamma}(\alpha, \beta)">\operatorname{Gamma}(\alpha, \beta)</span></td><td><span class="math" data-tex="\alpha &gt; 0">\alpha &gt; 0</span><br>(形状)<br><span class="math" data-tex="\beta &gt; 0">\beta &gt; 0</span><br>(尺度)</td><td><span class="math" data-tex="f(x) = \dfrac{1}{\Gamma(\alpha)\beta^\alpha} x^{\alpha - 1} e^{-x / \beta}">f(x) = \dfrac{1}{\Gamma(\alpha)\beta^\alpha} x^{\alpha - 1} e^{-x / \beta}</span></td><td><span class="math" data-tex="\alpha\beta">\alpha\beta</span></td><td><span class="math" data-tex="\alpha\beta^2">\alpha\beta^2</span></td></tr><tr><td>正态分布<br><em>(Normal)</em></td><td><span class="math" data-tex="\mathcal{N}(\mu, \sigma^2)">\mathcal{N}(\mu, \sigma^2)</span></td><td><span class="math" data-tex="\mu \in \mathbb{R}">\mu \in \mathbb{R}</span><br>(均值)<br><span class="math" data-tex="\sigma &gt; 0">\sigma &gt; 0</span><br>(标准差)</td><td><span class="math" data-tex="f(x) = \dfrac{1}{\sqrt{2\pi}\sigma} \exp\!\left(-\dfrac{(x - \mu)^2}{2\sigma^2}\right)">f(x) = \dfrac{1}{\sqrt{2\pi}\sigma} \exp\!\left(-\dfrac{(x - \mu)^2}{2\sigma^2}\right)</span></td><td><span class="math" data-tex="\mu">\mu</span></td><td><span class="math" data-tex="\sigma^2">\sigma^2</span></td></tr></tbody></table>
+<h2 id="3-正态分布线性变换性质">3 正态分布线性变换性质<a class="anchor" href="#3-正态分布线性变换性质" aria-label="Link to section">#</a></h2>
+<table><thead><tr><th>变换类型</th><th>变换公式</th><th>参数变化</th><th>新分布</th></tr></thead><tbody><tr><td>纯平移</td><td><span class="math" data-tex="Y = X + c">Y = X + c</span></td><td><span class="math" data-tex="\mu \to \mu + c">\mu \to \mu + c</span><br><span class="math" data-tex="\sigma^2 \to \sigma^2">\sigma^2 \to \sigma^2</span></td><td><span class="math" data-tex="\mathcal{N}(\mu + c, \sigma^2)">\mathcal{N}(\mu + c, \sigma^2)</span></td></tr><tr><td>纯缩放</td><td><span class="math" data-tex="Z = aX">Z = aX</span></td><td><span class="math" data-tex="\mu \to a\mu">\mu \to a\mu</span><br><span class="math" data-tex="\sigma^2 \to a^2\sigma^2">\sigma^2 \to a^2\sigma^2</span></td><td><span class="math" data-tex="\mathcal{N}(a\mu, a^2\sigma^2)">\mathcal{N}(a\mu, a^2\sigma^2)</span></td></tr><tr><td>一般线性变换</td><td><span class="math" data-tex="W = aX + b">W = aX + b</span></td><td><span class="math" data-tex="\mu \to a\mu + b">\mu \to a\mu + b</span><br><span class="math" data-tex="\sigma^2 \to a^2\sigma^2">\sigma^2 \to a^2\sigma^2</span></td><td><span class="math" data-tex="\mathcal{N}(a\mu + b, a^2\sigma^2)">\mathcal{N}(a\mu + b, a^2\sigma^2)</span></td></tr><tr><td>标准化</td><td><span class="math" data-tex="U = \dfrac{X - \mu}{\sigma}">U = \dfrac{X - \mu}{\sigma}</span></td><td><span class="math" data-tex="\mu \to 0">\mu \to 0</span><br><span class="math" data-tex="\sigma^2 \to 1">\sigma^2 \to 1</span></td><td><span class="math" data-tex="\mathcal{N}(0, 1)">\mathcal{N}(0, 1)</span></td></tr></tbody></table>
+<h3 id="31-参数化差异">3.1 参数化差异<a class="anchor" href="#31-参数化差异" aria-label="Link to section">#</a></h3>
+<ol><li>指数分布：</li><li>率参数 <span class="math" data-tex="\lambda">\lambda</span>:  <span class="math" data-tex="f(x) = \lambda e^{-\lambda x}">f(x) = \lambda e^{-\lambda x}</span>,  <span class="math" data-tex="E[X] = \dfrac{1}{\lambda}">E[X] = \dfrac{1}{\lambda}</span>.</li><li>尺度参数 <span class="math" data-tex="\beta = \dfrac{1}{\lambda}">\beta = \dfrac{1}{\lambda}</span>:  <span class="math" data-tex="f(x) = \frac{1}{\beta} e^{-x/\beta}">f(x) = \frac{1}{\beta} e^{-x/\beta}</span>,  <span class="math" data-tex="E[X] = \beta">E[X] = \beta</span>.</li><li>Gamma 分布：</li><li>形状-尺度参数化 <span class="math" data-tex="(\alpha, \beta)">(\alpha, \beta)</span>: 如上表.</li><li>形状-率参数化 <span class="math" data-tex="(\alpha, \lambda)">(\alpha, \lambda)</span>:  <span class="math" data-tex="\lambda = \beta">\lambda = \beta</span>，<span class="math" data-tex="f(x) = \frac{\lambda^\alpha}{\Gamma(\alpha)} x^{\alpha-1} e^{-\lambda x}">f(x) = \frac{\lambda^\alpha}{\Gamma(\alpha)} x^{\alpha-1} e^{-\lambda x}</span>.</li></ol>
+<hr><section class="footnotes"><ol><li id="fn-1"><a href="#fnref-1" class="footnote-backref">↩</a> 几何分布此处的定义为<span style="color:#c00000">首次成功所需试验次数</span>.</li></ol></section></div>
+        <div class="pager">
+          <a class="pg" href="/Notes/n/linear-algebra-2/">
+              <small>← 上一篇</small>
+              <b>理论控也能看懂的线代笔记（下）</b>
+            </a>
+          <a class="pg next" href="/Notes/n/probability-theory/">
+              <small>下一篇 →</small>
+              <b>Q 酱的概统笔记（概率论）</b>
+            </a>
+        </div>
+      </article>
+    </div>
+  </div>
+
+        </div>
+      </main>
+      <aside class="side side-r" aria-label="笔记详情">
+        <div class="pane-tabs">
+          <button id="tocTab">大纲</button>
+          <button id="inTab">入链</button>
+          <button id="outTab">出链</button>
+          <button id="closeOutline" class="rib" type="button" title="收起右侧栏" aria-label="收起右侧栏">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 6 12 12M6 18 18 6"></path>
+            </svg>
+          </button>
+        </div>
+        <div class="side-body scroll" id="rightBody"></div>
+        <div class="side-body scroll" id="relations" hidden></div>
+      </aside>
+    </div>
+    <div class="scrim-side" id="sideScrim"></div>
+
+    <!-- Theme picker -->
+<div class="scrim" id="themeScrim" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div class="theme-pop">
+    <div class="theme-pop-head">
+      <span id="settingsTitle"></span> 
+      <button id="closeSettings" aria-label="关闭外观设置">
+        ×
+      </button>
+    </div>
+    <div id="typeSettings">
+      <div class="settings-row">
+        正文字号<div id="sizeOptions"></div>
+      </div>
+      <div class="settings-row">
+        正文字间距<div id="spacingOptions" role="group" aria-label="正文字间距"></div>
+      </div>
+      <div class="settings-row">
+        正文行距<div id="leadingOptions" role="group" aria-label="正文行距"></div>
+      </div>
+      <div class="settings-row">
+        阅读宽度<div id="widthOptions" role="group" aria-label="阅读宽度"></div>
+      </div>
+    </div>
+    <div id="toneSettings">
+      <div class="mode-options" role="group" aria-label="明暗模式">
+        <button data-mode="light">日间</button>
+        <button data-mode="dark">夜间</button>
+        <button data-mode="system" title="跟随浏览器的明暗偏好">
+          跟随系统
+        </button>
+      </div>
+      <h3 id="toneLabel">颜色主题</h3>
+      <div class="theme-grid" role="group" aria-labelledby="toneLabel"></div>
+    </div>
+  </div>
+</div>
+<div class="peek" id="peek" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

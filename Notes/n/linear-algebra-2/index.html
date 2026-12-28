@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-palette="topaz" data-tone="jade">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-BFw4HC/K3dAAvi2wAjasWU86bFukHYEH1hAUo9OH6oI='">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+    <title>理论控也能看懂的线代笔记（下） · 因果交流电灯</title>
+    <meta name="description" content="从迹、行列式与秩入手，讨论矩阵相似和 Jordan 标准形，再用内积空间理解实对称矩阵与二次型。">
+    <!-- Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-6ZPNG4BVK1"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-6ZPNG4BVK1");
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/logo.svg?v=6">
+
+    <script type="module" src="/_astro/NotesLayout.astro_astro_type_script_index_0_lang.BU96-iER.js"></script>
+  <link rel="stylesheet" href="/_astro/NotesLayout.CetMRR11.css"></head>
+  <body class="reading" data-left="off" data-right="off" data-width="normal" data-active="linear-algebra-2" data-notes="[{&quot;slug&quot;:&quot;atomic-physics&quot;,&quot;title&quot;:&quot;理论控也能记住的量子物理公式&quot;,&quot;folder&quot;:&quot;原子物理&quot;,&quot;order&quot;:9,&quot;tags&quot;:[&quot;原子物理&quot;,&quot;公式集&quot;],&quot;created&quot;:&quot;2026-03-23&quot;,&quot;updated&quot;:&quot;2026-12-25&quot;,&quot;pdf&quot;:&quot;/Notes/files/理论控也能记住的原子物理公式.pdf&quot;,&quot;summary&quot;:&quot;从 Rutherford 散射、黑体辐射和 Bohr 模型讲起，整理原子能级、外磁场效应、X 射线与分子光谱公式。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:1108,&quot;chars&quot;:10261,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;linear-algebra-1&quot;,&quot;title&quot;:&quot;理论控也能看懂的线代笔记（上）&quot;,&quot;folder&quot;:&quot;线性代数&quot;,&quot;order&quot;:6,&quot;tags&quot;:[&quot;线性代数&quot;,&quot;课程笔记&quot;],&quot;created&quot;:&quot;2025-06-19&quot;,&quot;updated&quot;:&quot;2026-10-15&quot;,&quot;pdf&quot;:&quot;/Notes/files/理论控也能看懂的线代笔记 Ver 1.2.pdf&quot;,&quot;summary&quot;:&quot;从解线性方程组出发，依次引入向量组和线性空间，再回过头看矩阵怎样描述线性变换。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:1527,&quot;chars&quot;:12021,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;linear-algebra-2&quot;,&quot;title&quot;:&quot;理论控也能看懂的线代笔记（下）&quot;,&quot;folder&quot;:&quot;线性代数&quot;,&quot;order&quot;:7,&quot;tags&quot;:[&quot;线性代数&quot;,&quot;课程笔记&quot;],&quot;created&quot;:&quot;2025-06-19&quot;,&quot;updated&quot;:&quot;2026-10-15&quot;,&quot;pdf&quot;:&quot;/Notes/files/理论控也能看懂的线代笔记 Ver 1.2.pdf&quot;,&quot;summary&quot;:&quot;从迹、行列式与秩入手，讨论矩阵相似和 Jordan 标准形，再用内积空间理解实对称矩阵与二次型。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:3709,&quot;chars&quot;:32563,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;probability-distributions&quot;,&quot;title&quot;:&quot;概率论分布速查表&quot;,&quot;folder&quot;:&quot;概率统计&quot;,&quot;order&quot;:5,&quot;tags&quot;:[&quot;概率统计&quot;,&quot;速查表&quot;],&quot;created&quot;:&quot;2026-01-09&quot;,&quot;updated&quot;:&quot;2026-07-26&quot;,&quot;pdf&quot;:&quot;/Notes/files/概率论分布速查表.png&quot;,&quot;summary&quot;:&quot;对照常见离散分布和连续分布的参数、概率公式、期望与方差，附正态分布的线性变换性质。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:55,&quot;chars&quot;:397,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;probability-theory&quot;,&quot;title&quot;:&quot;Q 酱的概统笔记（概率论）&quot;,&quot;folder&quot;:&quot;概率统计&quot;,&quot;order&quot;:1,&quot;tags&quot;:[&quot;概率统计&quot;,&quot;课程笔记&quot;],&quot;created&quot;:&quot;2026-01-06&quot;,&quot;updated&quot;:&quot;2026-07-21&quot;,&quot;pdf&quot;:&quot;/Notes/files/Q 酱的概统笔记 v2.3.pdf&quot;,&quot;summary&quot;:&quot;从古典概率和条件概率出发，介绍随机变量、常见分布与数字特征，最后讨论大数定律和中心极限定理。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:2641,&quot;chars&quot;:17371,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;mathematical-statistics&quot;,&quot;title&quot;:&quot;Q 酱的概统笔记（数理统计）&quot;,&quot;folder&quot;:&quot;概率统计&quot;,&quot;order&quot;:2,&quot;tags&quot;:[&quot;概率统计&quot;,&quot;课程笔记&quot;],&quot;created&quot;:&quot;2026-01-06&quot;,&quot;updated&quot;:&quot;2026-07-21&quot;,&quot;pdf&quot;:&quot;/Notes/files/Q 酱的概统笔记 v2.3.pdf&quot;,&quot;summary&quot;:&quot;怎样从样本推断总体？从抽样分布讲到点估计与区间估计，再比较参数检验和非参数检验。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:2814,&quot;chars&quot;:19210,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;optics-formulas&quot;,&quot;title&quot;:&quot;理论控也能记住的光学公式&quot;,&quot;folder&quot;:&quot;光学&quot;,&quot;order&quot;:8,&quot;tags&quot;:[&quot;光学&quot;,&quot;公式集&quot;],&quot;created&quot;:&quot;2025-11-22&quot;,&quot;updated&quot;:&quot;2026-07-21&quot;,&quot;pdf&quot;:&quot;/Notes/files/理论控也能记住的光学公式 v1.3.pdf&quot;,&quot;summary&quot;:&quot;从光线成像到干涉、衍射和偏振，按几何光学与波动光学的脉络整理常用公式。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:1198,&quot;chars&quot;:11889,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;lagrangian-mechanics&quot;,&quot;title&quot;:&quot;拝啓、送るよリリィ&quot;,&quot;folder&quot;:&quot;理论力学&quot;,&quot;order&quot;:4,&quot;tags&quot;:[&quot;理论力学&quot;,&quot;课程笔记&quot;],&quot;created&quot;:&quot;2025-09-22&quot;,&quot;updated&quot;:&quot;2026-07-15&quot;,&quot;pdf&quot;:&quot;&quot;,&quot;summary&quot;:&quot;一份从变分法讲起的经典力学笔记。沿着最小作用量原理，讨论位形空间、对称性与守恒律。&quot;,&quot;unfinished&quot;:&quot;9 General Relativity&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:1553,&quot;chars&quot;:20243,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;thermodynamics-formulas&quot;,&quot;title&quot;:&quot;理论控也能记住的热学公式&quot;,&quot;folder&quot;:&quot;热学&quot;,&quot;order&quot;:10,&quot;tags&quot;:[&quot;热学&quot;,&quot;公式集&quot;],&quot;created&quot;:&quot;2025-06-14&quot;,&quot;updated&quot;:&quot;2026-03-17&quot;,&quot;pdf&quot;:&quot;/Notes/files/理论控也能记住的热学公式 v1.0.pdf&quot;,&quot;summary&quot;:&quot;用热力学第一、第二定律描述宏观过程，再从分子速率分布出发，整理气体输运和相变的常用公式。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:485,&quot;chars&quot;:5119,&quot;mentions&quot;:[],&quot;snippets&quot;:{}},{&quot;slug&quot;:&quot;laplace-transform&quot;,&quot;title&quot;:&quot;拉普拉斯变换速查表&quot;,&quot;folder&quot;:&quot;复变函数&quot;,&quot;order&quot;:3,&quot;tags&quot;:[&quot;复变函数&quot;,&quot;速查表&quot;],&quot;created&quot;:&quot;2025-12-24&quot;,&quot;updated&quot;:&quot;2025-12-31&quot;,&quot;pdf&quot;:&quot;/Notes/files/拉普拉斯.png&quot;,&quot;summary&quot;:&quot;按求导、积分和乘除运算整理变换规则，附常用函数与拉普拉斯变换的对照表。&quot;,&quot;out&quot;:[],&quot;in&quot;:[],&quot;words&quot;:3,&quot;chars&quot;:24,&quot;mentions&quot;:[],&quot;snippets&quot;:{}}]">
+    <div class="app">
+      <nav class="ribbon scroll" aria-label="笔记工具">
+  <div class="ribbon-head">
+    <button type="button" class="mark" title="打开笔记目录" aria-label="打开笔记目录" aria-controls="fileTree">
+      <img src="/Notes/avatar.jpg" alt="" class="mark-img">
+    </button>
+    <button id="closeTree" type="button" aria-controls="fileTree" title="收起左侧栏" aria-label="收起左侧栏" inert>
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 12H4m7-7-7 7 7 7"></path>
+      </svg>
+    </button>
+  </div>
+  <button id="btnLeft" aria-controls="fileTree" class="rib" type="button" title="笔记目录" aria-label="笔记目录">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"></path>
+    </svg>
+  </button>
+  <button id="btnSearch" aria-controls="fileTree" class="rib" type="button" title="搜索笔记" aria-label="搜索笔记">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6"></path>
+    </svg>
+  </button>
+  <button id="btnOutline" class="rib" type="button" title="文章大纲" aria-label="文章大纲">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M8 6h13M8 12h13M8 18h13M3 6h.2M3 12h.2M3 18h.2"></path>
+    </svg>
+  </button>
+  <button id="btnLinks" class="rib" type="button" title="入链与出链" aria-label="入链与出链">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07L12 5M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07L12 19"></path>
+    </svg>
+  </button>
+  <button id="btnFriends" class="rib" type="button" title="友链" aria-label="友链">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M14 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM3 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1M17 5a3.5 3.5 0 0 1 0 7M20 15q2 1 2 5"></path>
+    </svg>
+  </button>
+  <div class="rib-sp"></div>
+  <button id="btnType" class="rib" type="button" title="正文字号与阅读宽度" aria-label="正文字号与阅读宽度" aria-haspopup="dialog">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M2 19 7.5 5 13 19M4 14h7M16 11q5-2 5 2v6m0-5c-8-1-6 8 0 4"></path>
+    </svg>
+  </button>
+  <button id="btnAppear" class="rib" type="button" title="切换主题" aria-label="切换主题" aria-haspopup="dialog">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 2a10 10 0 1 0 0 20c2 0 2.6-1.5 1.7-3-1.6-2.7.2-4 2.3-4h2a4 4 0 0 0 4-4c0-5-5-9-10-9Z"></path>
+      <path stroke-width="3" d="M6.5 12h.01M9 7.5h.01M14 6.5h.01M18 10h.01"></path>
+    </svg>
+  </button>
+  <a class="rib home-link" href="/" title="返回个人主页" aria-label="返回个人主页">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 10 12 3l9 7v10H15v-7H9v7H3Z"></path>
+    </svg>
+  </a>
+</nav>
+<aside class="side side-l" id="fileTree" aria-label="笔记导航">
+  <div id="navigator">
+    <div class="scroll" id="folders"></div>
+    <div class="list-head">
+      <strong id="folderName"></strong>
+      <select id="kind" aria-label="资料类型">
+        <option value="">全部类型</option>
+      </select>
+    </div>
+    <div class="scroll" id="files"></div>
+  </div>
+  <div id="searchPane" inert>
+    <input type="search" id="palInput" autocomplete="off" placeholder="搜索笔记、章节或正文" aria-label="搜索笔记、章节或正文">
+    <div id="resultCount" role="status"></div>
+    <div id="results" class="scroll"></div>
+  </div>
+</aside>
+      <main class="main">
+        <div id="view" class="view scroll">
+          
+  <div class="pad">
+    <div class="wrap">
+      <article class="rise">
+        <header class="note-head">
+          <div class="note-kicker">
+            <a href="/Notes/">全部笔记</a>　/　线性代数
+          </div>
+          <h1 class="note-title">理论控也能看懂的线代笔记（下）</h1>
+          
+          
+          <div class="note-meta">
+            <span title="按原稿创建日期估算">发布于 2025.06.19</span>
+            <span class="sep"></span>
+            <span>更新于 2026.10.15</span>
+            <span class="sep"></span>
+            <span>32,563 字符</span>
+            <a class="note-category" href="/Notes/#/tag/%E8%AF%BE%E7%A8%8B%E7%AC%94%E8%AE%B0">
+              课程笔记
+            </a>
+          </div>
+        </header>
+        
+            <div class="pdf-panel">
+              <div class="pdf-ico">PDF</div>
+              <div class="pdf-txt">
+                <b>理论控也能看懂的线代笔记 Ver 1.2.pdf</b>
+              </div>
+              <button class="btn btn-ghost" id="pdfToggle" type="button">
+                预览
+              </button>
+              <a class="btn btn-primary" href="/Notes/files/理论控也能看懂的线代笔记 Ver 1.2.pdf" download data-pdf-download>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16"></path>
+                </svg>
+                下载
+              </a>
+            </div>
+            <div class="pdf-frame" id="pdfFrame" hidden></div>
+          
+        <div class="md" id="mdBody" data-headings="[{&quot;id&quot;:&quot;下半部分&quot;,&quot;level&quot;:1,&quot;text&quot;:&quot;下半部分&quot;},{&quot;id&quot;:&quot;1-迹&quot;,&quot;level&quot;:2,&quot;text&quot;:&quot;1 迹&quot;},{&quot;id&quot;:&quot;11-迹的定义&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;1.1 迹的定义&quot;},{&quot;id&quot;:&quot;12-性质&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;1.2 性质&quot;},{&quot;id&quot;:&quot;2-行列式&quot;,&quot;level&quot;:2,&quot;text&quot;:&quot;2 行列式&quot;},{&quot;id&quot;:&quot;21-行列式的定义&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;2.1 行列式的定义&quot;},{&quot;id&quot;:&quot;211-递归定义&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;2.1.1 递归定义&quot;},{&quot;id&quot;:&quot;212-逆序数定义&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;2.1.2 逆序数定义&quot;},{&quot;id&quot;:&quot;22-行列式的意义&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;2.2 行列式的意义&quot;},{&quot;id&quot;:&quot;221-矩阵视角&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;2.2.1 矩阵视角&quot;},{&quot;id&quot;:&quot;222-向量视角&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;2.2.2 向量视角&quot;},{&quot;id&quot;:&quot;223-线性映射视角&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;2.2.3 线性映射视角&quot;},{&quot;id&quot;:&quot;23-行列式的性质&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;2.3 行列式的性质&quot;},{&quot;id&quot;:&quot;231-转置不变&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;2.3.1 转置不变&quot;},{&quot;id&quot;:&quot;232-乘积不变&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;2.3.2 乘积不变&quot;},{&quot;id&quot;:&quot;233-初等变换&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;2.3.3 初等变换&quot;},{&quot;id&quot;:&quot;234-可拆分性&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;2.3.4 可拆分性&quot;},{&quot;id&quot;:&quot;24-行列式的计算&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;2.4 行列式的计算&quot;},{&quot;id&quot;:&quot;241-代数余子式计算&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;2.4.1 代数余子式计算&quot;},{&quot;id&quot;:&quot;242-拆行拆列法&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;2.4.2 拆行拆列法&quot;},{&quot;id&quot;:&quot;243-加边法&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;2.4.3 加边法&quot;},{&quot;id&quot;:&quot;244-gauss-变换&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;2.4.4 Gauss 变换&quot;},{&quot;id&quot;:&quot;25-cramer-法则&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;2.5 Cramer 法则&quot;},{&quot;id&quot;:&quot;26-vandermonde-行列式&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;2.6 Vandermonde 行列式&quot;},{&quot;id&quot;:&quot;3-逆&quot;,&quot;level&quot;:2,&quot;text&quot;:&quot;3 逆&quot;},{&quot;id&quot;:&quot;31-逆矩阵的定义&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;3.1 逆矩阵的定义&quot;},{&quot;id&quot;:&quot;32-伴随矩阵&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;3.2 伴随矩阵&quot;},{&quot;id&quot;:&quot;321-伴随矩阵的定义&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;3.2.1 伴随矩阵的定义&quot;},{&quot;id&quot;:&quot;322-伴随矩阵的运算性质&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;3.2.2 伴随矩阵的运算性质&quot;},{&quot;id&quot;:&quot;323-伴随矩阵与逆&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;3.2.3 伴随矩阵与逆&quot;},{&quot;id&quot;:&quot;324-伴随矩阵与秩6&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;3.2.4 伴随矩阵与秩[^6]&quot;},{&quot;id&quot;:&quot;325-什么是伴随矩阵&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;3.2.5 什么是伴随矩阵?&quot;},{&quot;id&quot;:&quot;33-逆的运算性质&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;3.3 逆的运算性质&quot;},{&quot;id&quot;:&quot;34-一般求逆的方法&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;3.4 一般求逆的方法&quot;},{&quot;id&quot;:&quot;35-可逆矩阵的特征&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;3.5 可逆矩阵的特征&quot;},{&quot;id&quot;:&quot;36-逆与线性映射&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;3.6 逆与线性映射&quot;},{&quot;id&quot;:&quot;4-矩阵分块&quot;,&quot;level&quot;:2,&quot;text&quot;:&quot;4 矩阵分块&quot;},{&quot;id&quot;:&quot;41-分块矩阵的运算性质&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;4.1 分块矩阵的运算性质&quot;},{&quot;id&quot;:&quot;42-特殊分块矩阵&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;4.2 特殊分块矩阵&quot;},{&quot;id&quot;:&quot;43-分块矩阵的逆&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;4.3 分块矩阵的逆&quot;},{&quot;id&quot;:&quot;44-schur-补&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;4.4 Schur 补&quot;},{&quot;id&quot;:&quot;5-秩&quot;,&quot;level&quot;:2,&quot;text&quot;:&quot;5 秩&quot;},{&quot;id&quot;:&quot;51-秩的定义&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;5.1 秩的定义&quot;},{&quot;id&quot;:&quot;52-行秩与列秩&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;5.2 行秩与列秩&quot;},{&quot;id&quot;:&quot;53-秩的多重视角&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;5.3 秩的多重视角&quot;},{&quot;id&quot;:&quot;531-方程视角&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;5.3.1 方程视角&quot;},{&quot;id&quot;:&quot;532-向量组视角&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;5.3.2 向量组视角&quot;},{&quot;id&quot;:&quot;533-矩阵视角&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;5.3.3 矩阵视角&quot;},{&quot;id&quot;:&quot;534-几何视角&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;5.3.4 几何视角&quot;},{&quot;id&quot;:&quot;535-秩的意义&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;5.3.5 秩的意义&quot;},{&quot;id&quot;:&quot;54-秩-零化度定理&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;5.4 秩 - 零化度定理&quot;},{&quot;id&quot;:&quot;55-满秩与降秩&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;5.5 满秩与降秩&quot;},{&quot;id&quot;:&quot;56-秩的运算法则与不等式&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;5.6 秩的运算法则与不等式&quot;},{&quot;id&quot;:&quot;6-特征值&quot;,&quot;level&quot;:2,&quot;text&quot;:&quot;6 特征值&quot;},{&quot;id&quot;:&quot;61-特征值的定义&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;6.1 特征值的定义&quot;},{&quot;id&quot;:&quot;62-特征值的性质&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;6.2 特征值的性质&quot;},{&quot;id&quot;:&quot;63-特征多项式&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;6.3 特征多项式&quot;},{&quot;id&quot;:&quot;631-重数&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;6.3.1 重数&quot;},{&quot;id&quot;:&quot;632-重数不等式&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;6.3.2 重数不等式&quot;},{&quot;id&quot;:&quot;64-特征值的性质&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;6.4 特征值的性质&quot;},{&quot;id&quot;:&quot;65-线性无关定理&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;6.5 线性无关定理&quot;},{&quot;id&quot;:&quot;7-矩阵的相似&quot;,&quot;level&quot;:2,&quot;text&quot;:&quot;7 矩阵的相似&quot;},{&quot;id&quot;:&quot;711-相似的定义&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;7.1.1 相似的定义&quot;},{&quot;id&quot;:&quot;712-唯一性&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;7.1.2 唯一性?&quot;},{&quot;id&quot;:&quot;713-相似的理解&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;7.1.3 相似的理解&quot;},{&quot;id&quot;:&quot;714-相似的性质&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;7.1.4 相似的性质&quot;},{&quot;id&quot;:&quot;72-对角化&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;7.2 对角化&quot;},{&quot;id&quot;:&quot;721-对角化的概念&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;7.2.1 对角化的概念&quot;},{&quot;id&quot;:&quot;722-对角化的理解&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;7.2.2 对角化的理解&quot;},{&quot;id&quot;:&quot;723-对角化的性质&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;7.2.3 对角化的性质&quot;},{&quot;id&quot;:&quot;8-jordan-标准形&quot;,&quot;level&quot;:2,&quot;text&quot;:&quot;8 Jordan 标准形&quot;},{&quot;id&quot;:&quot;811-上三角矩阵分解&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;8.1.1 上三角矩阵分解&quot;},{&quot;id&quot;:&quot;82-jordan-块的定义&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;8.2 Jordan 块的定义&quot;},{&quot;id&quot;:&quot;83-jordan-块的性质&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;8.3 Jordan 块的性质&quot;},{&quot;id&quot;:&quot;831-特征向量唯一&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;8.3.1 特征向量唯一&quot;},{&quot;id&quot;:&quot;832-特征向量链&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;8.3.2 特征向量链&quot;},{&quot;id&quot;:&quot;833-jordan-块的幂次&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;8.3.3 Jordan 块的幂次:&quot;},{&quot;id&quot;:&quot;84-jordan-标准型&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;8.4 Jordan 标准型&quot;},{&quot;id&quot;:&quot;841-定义&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;8.4.1 定义&quot;},{&quot;id&quot;:&quot;842-性质&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;8.4.2 性质&quot;},{&quot;id&quot;:&quot;843-秩序列&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;8.4.3 秩序列&quot;},{&quot;id&quot;:&quot;844-根向量&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;8.4.4 根向量&quot;},{&quot;id&quot;:&quot;9-内积空间&quot;,&quot;level&quot;:2,&quot;text&quot;:&quot;9 内积空间&quot;},{&quot;id&quot;:&quot;91-内积的四公理&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;9.1 内积的四公理&quot;},{&quot;id&quot;:&quot;92-内积的定义&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;9.2 内积的定义&quot;},{&quot;id&quot;:&quot;93-内积相关量的定义&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;9.3 内积相关量的定义&quot;},{&quot;id&quot;:&quot;94-cauchy-schwarz-不等式&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;9.4 Cauchy - Schwarz 不等式&quot;},{&quot;id&quot;:&quot;95-正交&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;9.5 正交&quot;},{&quot;id&quot;:&quot;951-正交定义&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;9.5.1 正交定义&quot;},{&quot;id&quot;:&quot;952-正交补&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;9.5.2 正交补&quot;},{&quot;id&quot;:&quot;953-向量下的投影&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;9.5.3 向量下的投影&quot;},{&quot;id&quot;:&quot;954-子空间下的投影&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;9.5.4 子空间下的投影&quot;},{&quot;id&quot;:&quot;96-标准正交基&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;9.6 标准正交基&quot;},{&quot;id&quot;:&quot;961-kronecker-delta8&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;9.6.1 Kronecker Delta[^8]&quot;},{&quot;id&quot;:&quot;962-标准正交基的定义&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;9.6.2 标准正交基的定义&quot;},{&quot;id&quot;:&quot;963-标准正交基的优越性&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;9.6.3 标准正交基的优越性&quot;},{&quot;id&quot;:&quot;97-正交矩阵&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;9.7 正交矩阵&quot;},{&quot;id&quot;:&quot;971-正交矩阵定义&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;9.7.1 正交矩阵定义&quot;},{&quot;id&quot;:&quot;972-正交阵乘向量的性质&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;9.7.2 正交阵乘向量的性质&quot;},{&quot;id&quot;:&quot;98-gram-schmidt-正交化&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;9.8 Gram-Schmidt 正交化&quot;},{&quot;id&quot;:&quot;981-步骤&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;9.8.1 步骤:&quot;},{&quot;id&quot;:&quot;982-理解&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;9.8.2 理解&quot;},{&quot;id&quot;:&quot;99-最小二乘解&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;9.9 最小二乘解&quot;},{&quot;id&quot;:&quot;991-引理&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;9.9.1 引理&quot;},{&quot;id&quot;:&quot;992-推导&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;9.9.2 推导&quot;},{&quot;id&quot;:&quot;10-实对称矩阵&quot;,&quot;level&quot;:2,&quot;text&quot;:&quot;10 实对称矩阵&quot;},{&quot;id&quot;:&quot;101-正交变换&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;10.1 正交变换&quot;},{&quot;id&quot;:&quot;102-对称矩阵谱定理&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;10.2 对称矩阵谱定理&quot;},{&quot;id&quot;:&quot;1021-特征值均为实数&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;10.2.1 特征值均为实数&quot;},{&quot;id&quot;:&quot;1022-几何重数等于代数重数&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;10.2.2 几何重数等于代数重数&quot;},{&quot;id&quot;:&quot;1023-不同特征值对应的向量两两正交&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;10.2.3 不同特征值对应的向量两两正交&quot;},{&quot;id&quot;:&quot;103-正交对角化&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;10.3 正交对角化&quot;},{&quot;id&quot;:&quot;1031-定义&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;10.3.1 定义&quot;},{&quot;id&quot;:&quot;1032-理解&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;10.3.2 理解&quot;},{&quot;id&quot;:&quot;1033-谱分解&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;10.3.3 谱分解&quot;},{&quot;id&quot;:&quot;104-酉空间&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;10.4 酉空间&quot;},{&quot;id&quot;:&quot;1041-复数内积&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;10.4.1 复数内积&quot;},{&quot;id&quot;:&quot;1042-酉矩阵&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;10.4.2 酉矩阵&quot;},{&quot;id&quot;:&quot;1043-酉矩阵的性质&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;10.4.3 酉矩阵的性质&quot;},{&quot;id&quot;:&quot;1044-酉对角化&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;10.4.4 酉对角化&quot;},{&quot;id&quot;:&quot;11-实二次型&quot;,&quot;level&quot;:2,&quot;text&quot;:&quot;11 实二次型&quot;},{&quot;id&quot;:&quot;111-定义&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;11.1 定义&quot;},{&quot;id&quot;:&quot;112-相合变换&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;11.2 相合变换&quot;},{&quot;id&quot;:&quot;1121-定义&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;11.2.1 定义&quot;},{&quot;id&quot;:&quot;113-二次型化简&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;11.3 二次型化简&quot;},{&quot;id&quot;:&quot;1131-标准型&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;11.3.1 标准型&quot;},{&quot;id&quot;:&quot;1132-配平方法&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;11.3.2 配平方法&quot;},{&quot;id&quot;:&quot;1133-初等变换法&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;11.3.3 初等变换法&quot;},{&quot;id&quot;:&quot;114-主轴定理&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;11.4 主轴定理&quot;},{&quot;id&quot;:&quot;1141-对称阵的对角化&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;11.4.1 对称阵的对角化&quot;},{&quot;id&quot;:&quot;1142-主轴定理&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;11.4.2 主轴定理&quot;},{&quot;id&quot;:&quot;115-相合标准型&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;11.5 相合标准型&quot;},{&quot;id&quot;:&quot;1151-惯性定理&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;11.5.1 惯性定理&quot;},{&quot;id&quot;:&quot;1152-分类&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;11.5.2 分类&quot;},{&quot;id&quot;:&quot;116-正定二次型&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;11.6 正定二次型&quot;},{&quot;id&quot;:&quot;1161-二次型的分类&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;11.6.1 二次型的分类&quot;},{&quot;id&quot;:&quot;1162-正定性质&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;11.6.2 正定性质&quot;},{&quot;id&quot;:&quot;1163-sylvester-判据&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;11.6.3 Sylvester 判据&quot;},{&quot;id&quot;:&quot;1164-半正定性质&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;11.6.4 半正定性质&quot;},{&quot;id&quot;:&quot;117-条件约束极值&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;11.7 条件约束极值&quot;},{&quot;id&quot;:&quot;118-奇异值分解-svd&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;11.8 奇异值分解 (SVD)&quot;},{&quot;id&quot;:&quot;1181-svd-的定义&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;11.8.1 SVD 的定义&quot;},{&quot;id&quot;:&quot;1182-几何变换视角&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;11.8.2 几何变换视角&quot;},{&quot;id&quot;:&quot;1183-eckart-young-截断定理&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;11.8.3 Eckart - Young 截断定理&quot;},{&quot;id&quot;:&quot;1184-moore-penrose-伪逆&quot;,&quot;level&quot;:4,&quot;text&quot;:&quot;11.8.4 Moore - Penrose 伪逆&quot;},{&quot;id&quot;:&quot;119-一些之后的东西&quot;,&quot;level&quot;:3,&quot;text&quot;:&quot;11.9 一些之后的东西&quot;}]"><h1 id="下半部分">下半部分<a class="anchor" href="#下半部分" aria-label="Link to section">#</a></h1>
+<p>我们将从各种角度去解读上半部分中提到各种视角.</p>
+<hr>
+<h2 id="1-迹">1 迹<a class="anchor" href="#1-迹" aria-label="Link to section">#</a></h2>
+<p>这小节比较简单.<sup class="footnote" id="fnref-5"><a href="#fn-5">5</a></sup> 数学符号是: <span class="math" data-tex="\mathrm{t}(A)">\mathrm{t}(A)</span> 或 <span class="math" data-tex="\mathrm{tr}(A)">\mathrm{tr}(A)</span>或 <span class="math" data-tex="\mathrm{Tr}(A)">\mathrm{Tr}(A)</span> 或 <span class="math" data-tex="\mathrm{trace}(A)">\mathrm{trace}(A)</span>.</p>
+<h3 id="11-迹的定义">1.1 迹的定义<a class="anchor" href="#11-迹的定义" aria-label="Link to section">#</a></h3>
+<p>只有方阵有迹. 迹是方阵的对角线元素之和.</p>
+<h3 id="12-性质">1.2 性质<a class="anchor" href="#12-性质" aria-label="Link to section">#</a></h3>
+<ol><li><span class="math" data-tex="\mathrm{tr}(A)=\mathrm{tr}(A^T)">\mathrm{tr}(A)=\mathrm{tr}(A^T)</span>.</li><li><span class="math" data-tex="\mathrm{tr}(A)+\mathrm{tr}(B)=\mathrm{tr}(A+B)">\mathrm{tr}(A)+\mathrm{tr}(B)=\mathrm{tr}(A+B)</span>.</li><li><span class="math" data-tex="\mathrm{tr}(AB)=\mathrm{tr}(BA)">\mathrm{tr}(AB)=\mathrm{tr}(BA)</span>.</li><li>一般而言 <span class="math" data-tex="\mathrm{tr}(AB)\neq \mathrm{tr}(A)\cdot\mathrm{tr}(B)">\mathrm{tr}(AB)\neq \mathrm{tr}(A)\cdot\mathrm{tr}(B)</span>.</li><li><strong>Frobenius 范数</strong>: <span class="math math-block" data-tex="||A||_{F}=\sqrt{\mathrm{tr}(AA^H)}=\sum|a_{ij}|^2" data-display="1">||A||_{F}=\sqrt{\mathrm{tr}(AA^H)}=\sum|a_{ij}|^2</span> 其中, <span class="math" data-tex="A\in \mathbb{C}^{n\times n}">A\in \mathbb{C}^{n\times n}</span>, <span class="math" data-tex="H">H</span> 代表共轭转置. 对于实矩阵而言, 其就是转置.</li></ol>
+<hr>
+<h2 id="2-行列式">2 行列式<a class="anchor" href="#2-行列式" aria-label="Link to section">#</a></h2>
+<p>数学符号是: <span class="math" data-tex="\det{A}">\det{A}</span> 或 <code>\vmatrix</code>.<sup class="footnote" id="fnref-4"><a href="#fn-4">4</a></sup></p>
+<h3 id="21-行列式的定义">2.1 行列式的定义<a class="anchor" href="#21-行列式的定义" aria-label="Link to section">#</a></h3>
+<p>下述两个定义都是最基础的代数定义, 记住第一个, 了解第二个即可. 它们只是为了推出一些行列式的性质, 很少用于计算.</p>
+<h4 id="211-递归定义">2.1.1 递归定义<a class="anchor" href="#211-递归定义" aria-label="Link to section">#</a></h4>
+<div class="math-block" data-tex="\det{A}=\sum_{i=1}^n(-1)^{i+1}a_{i1}M_{i1}=\sum_{i=1}^na_{i1}A_{i1}" data-display="1">\det{A}=\sum_{i=1}^n(-1)^{i+1}a_{i1}M_{i1}=\sum_{i=1}^na_{i1}A_{i1}</div>
+<p>其中 <span class="math" data-tex="M_{ij}">M_{ij}</span> 是删除第 <span class="math" data-tex="i">i</span> 行和第 <span class="math" data-tex="j">j</span> 列所得到的方阵的行列式, 称为<strong>余子式</strong>. 而 <span class="math" data-tex="A_{i1}=(-1)^{i+1}M_{i1}">A_{i1}=(-1)^{i+1}M_{i1}</span> 是<strong>代数余子式</strong>.</p>
+<h4 id="212-逆序数定义">2.1.2 逆序数定义<a class="anchor" href="#212-逆序数定义" aria-label="Link to section">#</a></h4>
+<p>一般用来看清行列式的代数结构. 不要用这玩意去实际算, 除非太简单.</p>
+<h3 id="22-行列式的意义">2.2 行列式的意义<a class="anchor" href="#22-行列式的意义" aria-label="Link to section">#</a></h3>
+<h4 id="221-矩阵视角">2.2.1 矩阵视角<a class="anchor" href="#221-矩阵视角" aria-label="Link to section">#</a></h4>
+<p>行列式是通过余子式定义或逆序数定义所计算出的一个数值. 此条性质并没有良好的图像. 但是它给了我们计算行列式数值的严谨方法以及其递归性质.</p>
+<h4 id="222-向量视角">2.2.2 向量视角<a class="anchor" href="#222-向量视角" aria-label="Link to section">#</a></h4>
+<ul><li><strong>行列式就是体积.</strong></li></ul>
+<p>或者说, 以矩阵的列向量或行向量为各个边, 所获得的图形 (超平行多面体) 的定向体积. 特别地, 行列式为 <span class="math" data-tex="0">0</span> 的时候, 这些向量的终点和原点共一个超平面.</p>
+<h4 id="223-线性映射视角">2.2.3 线性映射视角<a class="anchor" href="#223-线性映射视角" aria-label="Link to section">#</a></h4>
+<ul><li><strong>行列式就是变换伸缩体积的能力.</strong></li></ul>
+<p>或者说, 行列式就是在矩阵所对应的线性映射下, 图形测度的伸缩因子. <em>实际上其含义是: 线性映射所对应的"体积伸缩"特性是可以叠加的. 这预示着后续行列式的可乘性.</em></p>
+<h3 id="23-行列式的性质">2.3 行列式的性质<a class="anchor" href="#23-行列式的性质" aria-label="Link to section">#</a></h3>
+<h4 id="231-转置不变">2.3.1 转置不变<a class="anchor" href="#231-转置不变" aria-label="Link to section">#</a></h4>
+<div class="math-block" data-tex="\det{A}=\det{A^T}" data-display="1">\det{A}=\det{A^T}</div>
+<h4 id="232-乘积不变">2.3.2 乘积不变<a class="anchor" href="#232-乘积不变" aria-label="Link to section">#</a></h4>
+<div class="math-block" data-tex="\det(AB)=\det (A)\cdot \det (B)" data-display="1">\det(AB)=\det (A)\cdot \det (B)</div>
+<h4 id="233-初等变换">2.3.3 初等变换<a class="anchor" href="#233-初等变换" aria-label="Link to section">#</a></h4>
+<ol><li>交换两行, 行列式相反.</li></ol>
+<p><em>swap 初等阵的行列式为 -1.</em></p>
+<ol start="2"><li>倍乘某行, 行列式变成原来的 <span class="math" data-tex="\lambda">\lambda</span> 倍.</li></ol>
+<p>推论: <span class="math" data-tex="n\times n">n\times n</span> 方阵数乘 <span class="math" data-tex="\lambda">\lambda</span>, 行列式变成原来的 <span class="math" data-tex="\lambda^n">\lambda^n</span> 倍.</p>
+<ol start="3"><li>倍加变换不改变行列式.</li></ol>
+<h4 id="234-可拆分性">2.3.4 可拆分性<a class="anchor" href="#234-可拆分性" aria-label="Link to section">#</a></h4>
+<p>若某一行或者列能写成向量和的形式, 则行列式也等于两个对应矩阵之和.</p>
+<h3 id="24-行列式的计算">2.4 行列式的计算<a class="anchor" href="#24-行列式的计算" aria-label="Link to section">#</a></h3>
+<p>通过逆序数的定义, 可以知道, 一个很好的性质是: 三角矩阵的行列式就等于其对角线上元素的乘积. 之后的做题也会大量的运用到这些东西</p>
+<h4 id="241-代数余子式计算">2.4.1 代数余子式计算<a class="anchor" href="#241-代数余子式计算" aria-label="Link to section">#</a></h4>
+<p>找个好算的行列剥蒜.</p>
+<h4 id="242-拆行拆列法">2.4.2 拆行拆列法<a class="anchor" href="#242-拆行拆列法" aria-label="Link to section">#</a></h4>
+<p>纯粹做题技巧.</p>
+<h4 id="243-加边法">2.4.3 加边法<a class="anchor" href="#243-加边法" aria-label="Link to section">#</a></h4>
+<p>纯粹做题技巧.</p>
+<h4 id="244-gauss-变换">2.4.4 Gauss 变换<a class="anchor" href="#244-gauss-变换" aria-label="Link to section">#</a></h4>
+<p>通过一系列初等变换, 化简为三角, 行列式即对角元素之积. 别忘了乘上变换过程中 swap 和 mult 造成的影响. <em>Gauss 老祖的威力.</em></p>
+<h3 id="25-cramer-法则">2.5 Cramer 法则<a class="anchor" href="#25-cramer-法则" aria-label="Link to section">#</a></h3>
+<p>系数矩阵行列式非 0 时, 线性方程组有唯一解, 解的表达式如下:</p>
+<div class="math-block" data-tex="(x_{1},x_{2}\dots,x_{n})=(\frac{\Delta_{1}}{\Delta}, \frac{\Delta_{2}}{\Delta}\dots \frac{\Delta_{n}}{\Delta})" data-display="1">(x_{1},x_{2}\dots,x_{n})=(\frac{\Delta_{1}}{\Delta}, \frac{\Delta_{2}}{\Delta}\dots \frac{\Delta_{n}}{\Delta})</div>
+<p>其中, <span class="math" data-tex="\Delta=\det(A)">\Delta=\det(A)</span>, <span class="math" data-tex="\Delta_{i}">\Delta_{i}</span> 是将 <span class="math" data-tex="A">A</span> 的第 <span class="math" data-tex="i">i</span> 列换成常数项后所得到的方阵的行列式, <span class="math" data-tex="i=1,2\dots n">i=1,2\dots n</span>. 这揭示了上文我们没有提及的视角: <strong>线性方程组的解和行列式之间也有定量的关系.</strong></p>
+<h3 id="26-vandermonde-行列式">2.6 Vandermonde 行列式<a class="anchor" href="#26-vandermonde-行列式" aria-label="Link to section">#</a></h3>
+<p>给定给定 <span class="math" data-tex="n">n</span> 个数 <span class="math" data-tex="x_1, x_2, \dots, x_n">x_1, x_2, \dots, x_n</span>，Vandermonde 行列式定义为：</p>
+<div class="math-block" data-tex="V(x_1, x_2, \dots, x_n) = 
+\begin{vmatrix}
+1      &amp; x_1      &amp; x_1^2      &amp; \cdots &amp; x_1^{n-1} \\
+1      &amp; x_2      &amp; x_2^2      &amp; \cdots &amp; x_2^{n-1} \\
+\vdots &amp; \vdots   &amp; \vdots     &amp; \ddots &amp; \vdots    \\
+1      &amp; x_n      &amp; x_n^2      &amp; \cdots &amp; x_n^{n-1}
+\end{vmatrix}" data-display="1">V(x_1, x_2, \dots, x_n) = 
+\begin{vmatrix}
+1      &amp; x_1      &amp; x_1^2      &amp; \cdots &amp; x_1^{n-1} \\
+1      &amp; x_2      &amp; x_2^2      &amp; \cdots &amp; x_2^{n-1} \\
+\vdots &amp; \vdots   &amp; \vdots     &amp; \ddots &amp; \vdots    \\
+1      &amp; x_n      &amp; x_n^2      &amp; \cdots &amp; x_n^{n-1}
+\end{vmatrix}</div>
+<p>可以化简为:</p>
+<div class="math-block" data-tex="V(x_1, x_2, \dots, x_n) = \prod_{1 \le i &lt; j \le n} (x_j - x_i)" data-display="1">V(x_1, x_2, \dots, x_n) = \prod_{1 \le i &lt; j \le n} (x_j - x_i)</div>
+<hr>
+<h2 id="3-逆">3 逆<a class="anchor" href="#3-逆" aria-label="Link to section">#</a></h2>
+<h3 id="31-逆矩阵的定义">3.1 逆矩阵的定义<a class="anchor" href="#31-逆矩阵的定义" aria-label="Link to section">#</a></h3>
+<p>若 <span class="math" data-tex="XA=AX=I_{n}">XA=AX=I_{n}</span>, 则称 <span class="math" data-tex="A">A</span> 可逆. 且称 <span class="math" data-tex="X">X</span> 为 <span class="math" data-tex="A">A</span> 的逆矩阵. 我们可以得知, 一个矩阵的逆矩阵若<strong>存在</strong>, 就一定是<strong>唯一</strong>的. 故可以用一个数学符号 <span class="math" data-tex="A^{-1}">A^{-1}</span> 去表示它.</p>
+<h3 id="32-伴随矩阵">3.2 伴随矩阵<a class="anchor" href="#32-伴随矩阵" aria-label="Link to section">#</a></h3>
+<p><strong>伴随矩阵 (adjugate matrix)</strong>, 符号表达为 <span class="math" data-tex="\mathrm{adj}(A)">\mathrm{adj}(A)</span> 或 <span class="math" data-tex="A^*">A^*</span>.</p>
+<h4 id="321-伴随矩阵的定义">3.2.1 伴随矩阵的定义<a class="anchor" href="#321-伴随矩阵的定义" aria-label="Link to section">#</a></h4>
+<p>设 <span class="math" data-tex="A">A</span> 是一个<span class="math" data-tex="n \times n">n \times n</span> 的方阵.</p>
+<ul><li>将 <span class="math" data-tex="A">A</span> 的每个元素 <span class="math" data-tex="a_{ij}">a_{ij}</span> 用其对应的代数余子式 <span class="math" data-tex="C_{ij}">C_{ij}</span> 替代，得到一个矩阵： <span class="math math-block" data-tex="\begin{aligned} \text{Cof}(A) = \begin{bmatrix} C_{11} &amp; C_{12} &amp; \cdots &amp; C_{1n} \\ C_{21} &amp; C_{22} &amp; \cdots &amp; C_{2n} \\ \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\ C_{n1} &amp; C_{n2} &amp; \cdots &amp; C_{nn} \end{bmatrix} \end{aligned}" data-display="1"> \begin{aligned} \text{Cof}(A) = \begin{bmatrix} C_{11} &amp; C_{12} &amp; \cdots &amp; C_{1n} \\ C_{21} &amp; C_{22} &amp; \cdots &amp; C_{2n} \\ \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\ C_{n1} &amp; C_{n2} &amp; \cdots &amp; C_{nn} \end{bmatrix} \end{aligned} </span></li><li>再进行<strong>转置</strong>，得到的矩阵就是 <span class="math" data-tex="\mathrm{adj}(A)">\mathrm{adj}(A)</span>.</li></ul>
+<p><em>可以发现: 上三角矩阵的伴随为上三角, 下三角矩阵的伴随为下三角.</em></p>
+<h4 id="322-伴随矩阵的运算性质">3.2.2 伴随矩阵的运算性质<a class="anchor" href="#322-伴随矩阵的运算性质" aria-label="Link to section">#</a></h4>
+<ol><li>乘积规则: <span class="math math-block" data-tex="(AB)^*=B^*A^*" data-display="1">(AB)^*=B^*A^*</span></li><li>转置规则: <span class="math math-block" data-tex="\mathrm{adj}(A^T)=(\mathrm{adj}(A))^T" data-display="1">\mathrm{adj}(A^T)=(\mathrm{adj}(A))^T</span></li><li>数乘规则: <span class="math math-block" data-tex="\mathrm{adj}(\lambda A)=\lambda^{n-1}\cdot\mathrm{adj}(A)" data-display="1">\mathrm{adj}(\lambda A)=\lambda^{n-1}\cdot\mathrm{adj}(A)</span></li><li><span class="math" data-tex="\mathrm{adj}(I)=I">\mathrm{adj}(I)=I</span></li></ol>
+<h4 id="323-伴随矩阵与逆">3.2.3 伴随矩阵与逆<a class="anchor" href="#323-伴随矩阵与逆" aria-label="Link to section">#</a></h4>
+<p>以下恒等式成立. 也即: 矩阵和自己的伴随矩阵可交换:</p>
+<div class="math-block" data-tex="AA^*=A^*A=\det (A)\cdot I" data-display="1">AA^*=A^*A=\det (A)\cdot I</div>
+<p>当 <span class="math" data-tex="A">A</span> 可逆时, 其逆可以表示为:</p>
+<div class="math-block" data-tex="A^{-1}=\frac{1}{\det(A)}\cdot A^*" data-display="1">A^{-1}=\frac{1}{\det(A)}\cdot A^*</div>
+<p><strong>推论:</strong><span class="math math-block" data-tex="\det(A^*)=\det(A)^{n-1}" data-display="1">\det(A^*)=\det(A)^{n-1}</span></p>
+<h4 id="324-伴随矩阵与秩6">3.2.4 伴随矩阵与秩<sup class="footnote" id="fnref-6"><a href="#fn-6">6</a></sup><a class="anchor" href="#324-伴随矩阵与秩6" aria-label="Link to section">#</a></h4>
+<ol><li><span class="math" data-tex="\mathrm{rank}(A)=n">\mathrm{rank}(A)=n</span>, 则 <span class="math" data-tex="\mathrm{rank}(A^*)=n">\mathrm{rank}(A^*)=n</span>.</li><li><span class="math" data-tex="\mathrm{rank}(A)=n-1">\mathrm{rank}(A)=n-1</span>, 则 <span class="math" data-tex="\mathrm{rank}(A^*)=1">\mathrm{rank}(A^*)=1</span>.</li><li><span class="math" data-tex="\mathrm{rank}(A)\leq n-2">\mathrm{rank}(A)\leq n-2</span>, 则 <span class="math" data-tex="\mathrm{rank}(A^*)=0">\mathrm{rank}(A^*)=0</span>.</li></ol>
+<h4 id="325-什么是伴随矩阵">3.2.5 什么是伴随矩阵?<a class="anchor" href="#325-什么是伴随矩阵" aria-label="Link to section">#</a></h4>
+<p>也许各位线性代数的初学者看到伴随矩阵往往会不知所云, 认为其没什么用. 不过实际上, 伴随矩阵所代表的是行列式之下的"面积". 我们以三维空间为例, 行列式代表的是体积缩放因子, 而伴随矩阵则分别对应三个面的面积, 它的第一行就是后两个矢量的叉乘. 同样的, <span class="math" data-tex="n">n</span> 维矩阵的伴随矩阵就代表了 <span class="math" data-tex="(n-1)">(n-1)</span> 维子空间的面积.</p>
+<p>这也就能够理解上述伴随矩阵与秩的关系了.<sup class="footnote" id="fnref-6"><a href="#fn-6">6</a></sup> 我们仍然以三维空间为例, 当秩为 <span class="math" data-tex="(3-1)">(3-1)</span> 也就是 <span class="math" data-tex="2">2</span> 时, 原矩阵对应一个平面, 因此只有一个平面面积非零, 秩为 <span class="math" data-tex="1">1</span>. 而当维数更少时, 所有"超平面"的"面积"全部是 <span class="math" data-tex="0">0</span>, 伴随矩阵零秩.</p>
+<h3 id="33-逆的运算性质">3.3 逆的运算性质<a class="anchor" href="#33-逆的运算性质" aria-label="Link to section">#</a></h3>
+<ol><li>自身的逆</li></ol>
+<div class="math-block" data-tex="(A^{-1})^{-1} = A" data-display="1">(A^{-1})^{-1} = A</div>
+<ol start="2"><li>转置的逆</li></ol>
+<div class="math-block" data-tex="(A^{\mathrm{T}})^{-1} = (A^{-1})^{\mathrm{T}}" data-display="1">(A^{\mathrm{T}})^{-1} = (A^{-1})^{\mathrm{T}}</div>
+<ol start="3"><li>数乘的逆</li></ol>
+<div class="math-block" data-tex="(\lambda A)^{-1} = \frac{1}{\lambda} A^{-1}, \quad \lambda \neq 0" data-display="1">(\lambda A)^{-1} = \frac{1}{\lambda} A^{-1}, \quad \lambda \neq 0</div>
+<ol start="4"><li>乘积的逆</li></ol>
+<div class="math-block" data-tex="(AB)^{-1} = B^{-1} A^{-1}" data-display="1">(AB)^{-1} = B^{-1} A^{-1}</div>
+<h3 id="34-一般求逆的方法">3.4 一般求逆的方法<a class="anchor" href="#34-一般求逆的方法" aria-label="Link to section">#</a></h3>
+<ol><li>伴随矩阵求逆</li></ol>
+<p>见上</p>
+<ol start="2"><li>Gauss 法求逆</li></ol>
+<p>初等行变换将增广矩阵 <span class="math" data-tex="[A,I]">[A,I]</span> 变成 <span class="math" data-tex="[I,A^{-1}]">[I,A^{-1}]</span>.</p>
+<h3 id="35-可逆矩阵的特征">3.5 可逆矩阵的特征<a class="anchor" href="#35-可逆矩阵的特征" aria-label="Link to section">#</a></h3>
+<p>接下来这些性质, 都和矩阵可逆相互等价, 且都对应着上面所说的矩阵的几种视角. <strong>矩阵视角:</strong></p>
+<ol><li>存在 <span class="math" data-tex="C\in \mathbb{R}^n">C\in \mathbb{R}^n</span> 使得 <span class="math" data-tex="CA=I">CA=I</span>.</li><li>存在 <span class="math" data-tex="D\in \mathbb{R}^n">D\in \mathbb{R}^n</span> 使得 <span class="math" data-tex="AD=I">AD=I</span>.</li><li>转置之后仍是可逆阵.</li></ol>
+<p><strong>方程视角:</strong></p>
+<ol start="4"><li>矩阵行等价或列等价于 <span class="math" data-tex="I_{n}">I_{n}</span>.</li></ol>
+<p>(事实上上面的 <span class="math" data-tex="C">C</span> 和 <span class="math" data-tex="D">D</span> 就可以看作是这一系列初等变换阵的连乘)</p>
+<ol start="5"><li>矩阵有 <span class="math" data-tex="n">n</span> 个主元位置.</li><li>方程 <span class="math" data-tex="A\boldsymbol{x}=0">A\boldsymbol{x}=0</span> 仅有平凡解.</li><li>方程 <span class="math" data-tex="A\boldsymbol{x}=\boldsymbol{b}">A\boldsymbol{x}=\boldsymbol{b}</span> 必定有解.</li></ol>
+<p><strong>向量组视角:</strong></p>
+<ol start="8"><li><span class="math" data-tex="A">A</span> 的各列线性无关.</li><li><span class="math" data-tex="A">A</span> 的各列张成全空间.</li><li><span class="math" data-tex="A">A</span> 的各行张成全空间.</li></ol>
+<p><strong>几何视角:</strong></p>
+<ol start="11"><li><span class="math" data-tex="A">A</span> 所对应的线性映射 <span class="math" data-tex="\mathscr{A}">\mathscr{A}</span> 是从 <span class="math" data-tex="\mathbb{R}^n">\mathbb{R}^n</span> 到 <span class="math" data-tex="\mathbb{R}^n">\mathbb{R}^n</span> 一一对应的.</li><li><span class="math" data-tex="\mathscr{A}">\mathscr{A}</span> 没有压扁任何维度.</li><li><span class="math" data-tex="\mathscr{A}">\mathscr{A}</span> 所对应的线性映射是可还原的.</li></ol>
+<p>实际上, 上述几条性质就是<strong>满秩阵</strong>的性质.</p>
+<h3 id="36-逆与线性映射">3.6 逆与线性映射<a class="anchor" href="#36-逆与线性映射" aria-label="Link to section">#</a></h3>
+<p>若矩阵 <span class="math" data-tex="A">A</span> 的各列为 <span class="math" data-tex="\alpha_{1},\alpha_{2}\dots ,\alpha_n">\alpha_{1},\alpha_{2}\dots ,\alpha_n</span>. 线性映射 <span class="math" data-tex="\mathscr{A}">\mathscr{A}</span> 将这组向量映射为 <span class="math" data-tex="\beta_{1}, \beta_{2}\dots ,\beta_{n}">\beta_{1}, \beta_{2}\dots ,\beta_{n}</span>. 那么:</p>
+<ol><li>求 <span class="math" data-tex="\mathscr{A}">\mathscr{A}</span> 在基 <span class="math" data-tex="e_{1},e_{2}\dots ,e_n">e_{1},e_{2}\dots ,e_n</span> 下的矩阵:</li></ol>
+<div class="math-block" data-tex="\begin{align}
+&amp;\begin{cases}
+B\stackrel{T_{I}}{\longleftarrow}A\stackrel{A}{\longleftarrow}I\\
+B\stackrel{B}{\longleftarrow}I
+\end{cases}\\
+&amp;T_{1}A=B\longrightarrow T_{I}=BA^{-1}
+\end{align}" data-display="1">\begin{align}
+&amp;\begin{cases}
+B\stackrel{T_{I}}{\longleftarrow}A\stackrel{A}{\longleftarrow}I\\
+B\stackrel{B}{\longleftarrow}I
+\end{cases}\\
+&amp;T_{1}A=B\longrightarrow T_{I}=BA^{-1}
+\end{align}</div>
+<ol start="2"><li>求 <span class="math" data-tex="\mathscr{A}">\mathscr{A}</span> 在基 <span class="math" data-tex="\alpha_{1},\alpha_{2}\dots ,\alpha_n">\alpha_{1},\alpha_{2}\dots ,\alpha_n</span> 下的矩阵:</li></ol>
+<div class="math-block" data-tex="\begin{align}
+B=AT_{A}&amp;\longrightarrow T_{A}=A^{-1}B
+\end{align}" data-display="1">\begin{align}
+B=AT_{A}&amp;\longrightarrow T_{A}=A^{-1}B
+\end{align}</div>
+<ol start="3"><li>求 <span class="math" data-tex="\mathscr{A}">\mathscr{A}</span> 在基 <span class="math" data-tex="c_{1},c_{2}\dots ,c_n">c_{1},c_{2}\dots ,c_n</span> 下的矩阵:</li></ol>
+<div class="math-block" data-tex="T_{C}=C^{-1}BA^{-1}C" data-display="1">T_{C}=C^{-1}BA^{-1}C</div>
+<p>特别地, 如果你的 <span class="math" data-tex="A">A</span> 是自然基构成的矩阵 <span class="math" data-tex="I">I</span>, 可以得到:</p>
+<div class="math-block" data-tex="T_{C}=C^{-1}BC" data-display="1">T_{C}=C^{-1}BC</div>
+<ol start="4"><li>求 <span class="math" data-tex="\mathscr{A}">\mathscr{A}</span> 在基 <span class="math" data-tex="\beta_{1},\beta_{2}\dots ,\beta_n">\beta_{1},\beta_{2}\dots ,\beta_n</span> 下的矩阵:</li></ol>
+<div class="math-block" data-tex="T_{B}=B^{-1}BA^{-1}B=A^{-1}B=T_{A}" data-display="1">T_{B}=B^{-1}BA^{-1}B=A^{-1}B=T_{A}</div>
+<hr>
+<h2 id="4-矩阵分块">4 矩阵分块<a class="anchor" href="#4-矩阵分块" aria-label="Link to section">#</a></h2>
+<p>事实上, 前面所表述的"将矩阵看作行向量和列向量"就是一种分块的思想.</p>
+<h3 id="41-分块矩阵的运算性质">4.1 分块矩阵的运算性质<a class="anchor" href="#41-分块矩阵的运算性质" aria-label="Link to section">#</a></h3>
+<ol><li>两个矩阵的分块方式相同, 则可相加.</li><li>两个矩阵分块的大小相匹配, 则可相乘.</li></ol>
+<h3 id="42-特殊分块矩阵">4.2 特殊分块矩阵<a class="anchor" href="#42-特殊分块矩阵" aria-label="Link to section">#</a></h3>
+<ol><li>准对角矩阵: <span class="math math-block" data-tex="\mathrm{diag}(A_{1},A_{2}\dots A_{n})" data-display="1">\mathrm{diag}(A_{1},A_{2}\dots A_{n})</span></li></ol>
+<p>行列式为各对角块行列式之积. 其逆为: <span class="math math-block" data-tex="\mathrm{diag}(A_{1}^{-1},A_{2}^{-1}\dots A_{n}^{-1})" data-display="1">\mathrm{diag}(A_{1}^{-1},A_{2}^{-1}\dots A_{n}^{-1})</span></p>
+<ol start="2"><li>准上 / 下三角矩阵:</li><li>块初等变换阵.</li></ol>
+<h3 id="43-分块矩阵的逆">4.3 分块矩阵的逆<a class="anchor" href="#43-分块矩阵的逆" aria-label="Link to section">#</a></h3>
+<p>准对角矩阵的逆见上文, 下讨论准三角矩阵:</p>
+<div class="math-block" data-tex="\begin{pmatrix}A&amp;C\\O&amp;B\end{pmatrix}^{-1}=\begin{pmatrix}A^{-1}&amp;-A^{-1}CB^{-1}\\O&amp;B^{-1}\end{pmatrix}" data-display="1">\begin{pmatrix}A&amp;C\\O&amp;B\end{pmatrix}^{-1}=\begin{pmatrix}A^{-1}&amp;-A^{-1}CB^{-1}\\O&amp;B^{-1}\end{pmatrix}</div>
+<p>类似 Gauss 化简法的方法能够得出结论. 注意是左乘还是右乘.</p>
+<h3 id="44-schur-补">4.4 Schur 补<a class="anchor" href="#44-schur-补" aria-label="Link to section">#</a></h3>
+<div class="math-block" data-tex="\begin{bmatrix}A&amp;B\\C &amp;D\end{bmatrix}\to \begin{bmatrix}A-BD^{-1}C&amp;B\\O&amp;D\end{bmatrix}" data-display="1">\begin{bmatrix}A&amp;B\\C &amp;D\end{bmatrix}\to \begin{bmatrix}A-BD^{-1}C&amp;B\\O&amp;D\end{bmatrix}</div>
+<div class="math-block" data-tex="\begin{bmatrix}A&amp;B\\C &amp;D\end{bmatrix}\to \begin{bmatrix}A&amp;B\\O&amp;D-CA^{-1}B\end{bmatrix}" data-display="1">\begin{bmatrix}A&amp;B\\C &amp;D\end{bmatrix}\to \begin{bmatrix}A&amp;B\\O&amp;D-CA^{-1}B\end{bmatrix}</div>
+<p>只需要进行两次分块矩阵的"倍加变换"即可. 由于是倍加变化, 不改变行列式, 我们可以得到:<span class="math math-block" data-tex="\det(A)\det(D-CA^{-1}B)=\det(D)\det(A-BD^{-1}C)" data-display="1">\det(A)\det(D-CA^{-1}B)=\det(D)\det(A-BD^{-1}C)</span> 在这里体现的, 实际上是分块矩阵的降维功能. 分块矩阵还能处理很多其他问题. 若遇到维数看上去可以放进分块矩阵中的题目, 需要注意.</p>
+<hr>
+<h2 id="5-秩">5 秩<a class="anchor" href="#5-秩" aria-label="Link to section">#</a></h2>
+<h3 id="51-秩的定义">5.1 秩的定义<a class="anchor" href="#51-秩的定义" aria-label="Link to section">#</a></h3>
+<p>在上述的笔记中, 我们已经引入了秩的定义. 再重温一遍. 向量组 <span class="math" data-tex="V">V</span> 的秩 <span class="math" data-tex="r">r</span> 是其最大线性无关向量的个数, 即:</p>
+<div class="math-block" data-tex="r=\operatorname{dim}\mathrm{Span}(V)" data-display="1">r=\operatorname{dim}\mathrm{Span}(V)</div>
+<p>这是对于一个向量组而言的. 而对于矩阵而言, 我们也需要借用向量组的定义. 自然地想到, 矩阵有其行向量组和列向量组. 于是我们可以做如下规定:</p>
+<ul><li><strong>行秩</strong>是矩阵行向量组的秩;</li><li><strong>列秩</strong>是矩阵列向量组的秩.</li></ul>
+<p>那么我们是否需要专门使用不同的术语去区分这两个量呢? 从下面的定理中可知.</p>
+<h3 id="52-行秩与列秩">5.2 行秩与列秩<a class="anchor" href="#52-行秩与列秩" aria-label="Link to section">#</a></h3>
+<p>我们可以得到:</p>
+<div class="math-block" data-tex="\textbf{行秩}=\textbf{列秩}" data-display="1">\textbf{行秩}=\textbf{列秩}</div>
+<p>详细的证明从略. 但令人惊叹的是: 对于一个 <span class="math" data-tex="m \times n">m \times n</span> 的矩阵, 虽然行向量存在于 <span class="math" data-tex="\mathbb{R}^n">\mathbb{R}^n</span> 中, 列向量存在于 <span class="math" data-tex="\mathbb{R}^m">\mathbb{R}^m</span> 中, 但行向量组与列向量组的秩相同. 因此, 我们统称其为矩阵的<strong>秩</strong>，记作 <span class="math" data-tex="\operatorname{rank}(A)">\operatorname{rank}(A)</span> 或 <span class="math" data-tex="r(A)">r(A)</span>.</p>
+<p>但目前大家对于这个结果的图像仍然一无所知, 因此, 我们需要从秩的不同理解来审视这一结果.</p>
+<h3 id="53-秩的多重视角">5.3 秩的多重视角<a class="anchor" href="#53-秩的多重视角" aria-label="Link to section">#</a></h3>
+<p>秩, 本质上就是用来衡量矩阵<strong>有效信息含量</strong>或<strong>空间维度</strong>的指标. 我们从四种视角来审视它:</p>
+<h4 id="531-方程视角">5.3.1 方程视角<a class="anchor" href="#531-方程视角" aria-label="Link to section">#</a></h4>
+<p><span class="math" data-tex="\operatorname{rank}(A)">\operatorname{rank}(A)</span> 是 Gauss 消元后，REF / RREF 中<strong>非零行的个数</strong>，或者是<strong>主元的个数</strong>. 它代表了方程组中"真正独立, 不相互矛盾且不冗余"的方程个数.</p>
+<p>从这个角度，我们很好理解行秩等于列秩的原因: Gauss 消元法不改变线性相关或无关的特性, 因此行秩也就是 REF 中非零行的个数, 而列秩即是 REF 中主元列的个数. 而由于非零行的个数就等于主元列的个数, 因此行秩等于列秩.</p>
+<h4 id="532-向量组视角">5.3.2 向量组视角<a class="anchor" href="#532-向量组视角" aria-label="Link to section">#</a></h4>
+<p><span class="math" data-tex="\operatorname{rank}(A)">\operatorname{rank}(A)</span> 是矩阵中<strong>极大线性无关组</strong>的大小. 即, 最多能挑出多少个列 (行) 向量, 使得它们谁也无法被别人表示.</p>
+<h4 id="533-矩阵视角">5.3.3 矩阵视角<a class="anchor" href="#533-矩阵视角" aria-label="Link to section">#</a></h4>
+<p>最高阶非零子式的阶数. 如果 <span class="math" data-tex="\operatorname{rank}(A)=r">\operatorname{rank}(A)=r</span>, 说明矩阵里至少能抠出一个 <span class="math" data-tex="r \times r">r \times r</span> 的方阵, 它的行列式不为零. 要注意的是, 这个视角虽然看上去不直观, 但却是许多线性代数证明题的关键, 大家一定要牢记.</p>
+<h4 id="534-几何视角">5.3.4 几何视角<a class="anchor" href="#534-几何视角" aria-label="Link to section">#</a></h4>
+<p>秩代表了<strong>像空间的维数</strong>, 即 <span class="math" data-tex="\operatorname{rank}(A) = \operatorname{dim}(\operatorname{Img}A)">\operatorname{rank}(A) = \operatorname{dim}(\operatorname{Img}A)</span>.</p>
+<p>几何视角是最为直观的视角. 秩就是在线性映射 <span class="math" data-tex="\mathscr{A}">\mathscr{A}</span> 的作用下, 整个定义域空间被投射过去后, 得到的新图形的维度. <em>例如: 一个 3D 空间被矩阵映射后, 如果变成了 2D 的平面, 那这个矩阵的秩就是 2; 如果压成了一条线, 秩就是 1; 变成了一个点, 秩就是 0. 更加有趣的是, 由于线性映射的性质, 映射之后的空间必定包含原点, 并且也是线性空间.</em></p>
+<h4 id="535-秩的意义">5.3.5 秩的意义<a class="anchor" href="#535-秩的意义" aria-label="Link to section">#</a></h4>
+<p>我们可以把矩阵的秩想象成一种矩阵内部的<strong>信息含量</strong>. 矩阵的秩越高, 它所描绘的信息就越复杂, 矩阵之间的元素就愈发不受到约束; 矩阵的秩越低, 它所描绘的信息就越简单, 矩阵之间的元素所受的约束就越多. <em>举一个简单的例子: 如果一个矩阵的大小为 3 ×10000, 其中第一行是一个随机的数列, 而第二行是第一行的 2 倍, 第三行是第一行的 3 倍. 那么我们根本可以不认为它是三个 1 万维的向量, 我们想要描述它所需的信息只有一个 10000 项的数组以及"第二行是第一行的 2 倍, 第三行是第一行的 3 倍"这样一句简单的话. 我们根本不需要用 3 万个数字去描述一个矩阵，而只需要 10002 个. </em><sup class="footnote" id="fnref-1"><a href="#fn-1">1</a></sup></p>
+<p>物理中, 自由度也是很重要的一个视角. 我们想象一下一个 3 × 3 矩阵, 分别对应着三维空间中的三个点. 当这个矩阵的秩为 3 的时候，整个矩阵的元素几乎不受限制, 9 个元素可以自由地取值, 只需注意三个点和原点不共一个平面.<sup class="footnote" id="fnref-2"><a href="#fn-2">2</a></sup> 一旦我们施加了一个约束, 比如说这三个点和原点组成平行四边形, 且原点和第三个点在对角线上, 那么它的秩就立刻削减为 2, 因为一旦确定了其中两个点, 那么第三个点的坐标就马上确定. 这种情况下, 物理视角上的自由度和线性代数视角上的秩是一样的.</p>
+<p>关于秩还有很多有趣的理解, 读者可以自行体会. 你所学习的知识与学科愈多, 就越是能够感受到这一概念的神奇性和重要性.</p>
+<h3 id="54-秩-零化度定理">5.4 秩 - 零化度定理<a class="anchor" href="#54-秩-零化度定理" aria-label="Link to section">#</a></h3>
+<p>既然提到了几何视角, 就不得不提线性代数的核心基本定理. 对于一个 <span class="math" data-tex="m \times n">m \times n</span> 的矩阵 <span class="math" data-tex="A">A</span> (对应映射 <span class="math" data-tex="\mathbb{R}^n \to \mathbb{R}^m">\mathbb{R}^n \to \mathbb{R}^m</span>, 分别记作空间 <span class="math" data-tex="N">N</span> 和 <span class="math" data-tex="M">M</span>)：</p>
+<div class="math-block" data-tex="\operatorname{rank}(A) + \operatorname{dim}(\operatorname{Nul}A) = n" data-display="1">\operatorname{rank}(A) + \operatorname{dim}(\operatorname{Nul}A) = n</div>
+<p>即：<strong>像空间的维数 + 零空间的维数 = 定义域的总维数</strong>.</p>
+<p>想象一个三维空间中垂直到 <span class="math" data-tex="xy">xy</span> 平面上的投影, 原点对应着 <span class="math" data-tex="z">z</span> 轴, 它和 <span class="math" data-tex="xy">xy</span> 平面刚好组成全三维空间<sup class="footnote" id="fnref-9"><a href="#fn-9">9</a></sup>. 换言之: 在空间 <span class="math" data-tex="N">N</span> 里, 有一个维数为 <span class="math" data-tex="n-\operatorname{rank}(A)">n-\operatorname{rank}(A)</span> 的子空间, 它和 <span class="math" data-tex="A">A</span> 相"垂直". 这个空间里的点经过线性映射后被投射到原点, 这正好就是零空间的定义.</p>
+<p>可以把线性映射想象成一台压路机: 在线性映射的过程中, 它会不可避免地压缩掉一些维度, 这些被压缩的维度就构成了核空间 <span class="math" data-tex="\operatorname{Ker}(A)">\operatorname{Ker}(A)</span>, 这个被压缩的维度的数量就是零化度; 那些保留下来的维度则变成了一个扁扁的像空间 <span class="math" data-tex="\mathrm{Im}(A)">\mathrm{Im}(A)</span>. 这两个维数加起来当然等于全空间的维数 <span class="math" data-tex="n">n</span>.</p>
+<p><img src="/Notes/excalidraw-svg/秩定理.svg" alt="秩定理" loading="lazy"></p>
+<p>因此我们也可以把这个定理写为:</p>
+<div class="math-block" data-tex="\operatorname{dim}(\operatorname{Im}A)+\operatorname{dim}(\operatorname{Ker}A)=\operatorname{dim}(\textrm{The Space})=n" data-display="1">\operatorname{dim}(\operatorname{Im}A)+\operatorname{dim}(\operatorname{Ker}A)=\operatorname{dim}(\textrm{The Space})=n</div>
+<p>其中根据定义 <span class="math" data-tex="\operatorname{dim}(\operatorname{Im}A)=\operatorname{rank}A">\operatorname{dim}(\operatorname{Im}A)=\operatorname{rank}A</span>, <span class="math" data-tex="\operatorname{dim}(\operatorname{Ker}A)=\operatorname{dim}(\operatorname{Nul}A)">\operatorname{dim}(\operatorname{Ker}A)=\operatorname{dim}(\operatorname{Nul}A)</span>.</p>
+<p>详细的证明涉及线性空间的基和同构, 用到基扩充定理. 在抽象代数中，这实际上是同态基本定理. 物理学中, 这对应着空间的自由度等于规范冗余自由度加上实际自由度.</p>
+<h3 id="55-满秩与降秩">5.5 满秩与降秩<a class="anchor" href="#55-满秩与降秩" aria-label="Link to section">#</a></h3>
+<p>从这个角度, 我们很好理解下面的结论:</p>
+<div class="math-block" data-tex="\textbf{满秩}=\textbf{行列式非 0}" data-display="1">\textbf{满秩}=\textbf{行列式非 0}</div>
+<p>若一个矩阵满秩, 那么它把三维物体映为三维物体, 不会使得体积变为零, 而行列式恰好对应着体积变换的比例. 而若一个矩阵把三维空间变为二维平面, 也就相当于它把体积非零的三维物体变换为了体积为零的二维平面, 而这恰好对应了行列式等于零.</p>
+<p>所以满秩刚好和我们在行列式这一章节所讲到的行列式非零的相关命题等价.</p>
+<h3 id="56-秩的运算法则与不等式">5.6 秩的运算法则与不等式<a class="anchor" href="#56-秩的运算法则与不等式" aria-label="Link to section">#</a></h3>
+<ol><li><span class="math" data-tex="\operatorname{rank}(A) = \operatorname{rank}(A^T) = \operatorname{rank}(A^TA) = \operatorname{rank}(AA^T)">\operatorname{rank}(A) = \operatorname{rank}(A^T) = \operatorname{rank}(A^TA) = \operatorname{rank}(AA^T)</span> .</li><li>可逆矩阵不改变秩: 若 <span class="math" data-tex="P, Q">P, Q</span> 可逆, 则 <span class="math" data-tex="\operatorname{rank}(PAQ) = \operatorname{rank}(A)">\operatorname{rank}(PAQ) = \operatorname{rank}(A)</span>. 对应着我们上述所说的满秩矩阵不改变信息.<sup class="footnote" id="fnref-3"><a href="#fn-3">3</a></sup></li><li><strong>加法不等式</strong>：<span class="math" data-tex="\operatorname{rank}(A+B) \leq \operatorname{rank}(A) + \operatorname{rank}(B)">\operatorname{rank}(A+B) \leq \operatorname{rank}(A) + \operatorname{rank}(B)</span>.</li><li><strong>乘法不等式</strong>：<span class="math" data-tex="\operatorname{rank}(AB) \leq \min(\operatorname{rank}(A), \operatorname{rank}(B))">\operatorname{rank}(AB) \leq \min(\operatorname{rank}(A), \operatorname{rank}(B))</span>.</li></ol>
+<p>我们可以把它理解为一道流水线. 物体先经过冲压机 A 压一遍, 再经过冲压机 B 压一遍, 那么它的维度肯定小于 A 和 B 中较小的那个.</p>
+<ol start="5"><li><strong>Sylvester 不等式</strong>: 对于 <span class="math" data-tex="m \times n">m \times n</span> 的矩阵 <span class="math" data-tex="A">A</span> 和 <span class="math" data-tex="n \times p">n \times p</span> 的矩阵 <span class="math" data-tex="B">B</span>, 有 <span class="math" data-tex="\operatorname{rank}(AB) \geq \operatorname{rank}(A) + \operatorname{rank}(B) - n">\operatorname{rank}(AB) \geq \operatorname{rank}(A) + \operatorname{rank}(B) - n</span>.</li></ol>
+<p>这需要用到秩 - 零化度定理. 对两边分别取零空间得到 <span class="math" data-tex="\operatorname{dim}(\operatorname{Ker}AB)\leq \operatorname{dim}(\operatorname{Ker}A)+\operatorname{dim}(\operatorname{Ker}B)">\operatorname{dim}(\operatorname{Ker}AB)\leq \operatorname{dim}(\operatorname{Ker}A)+\operatorname{dim}(\operatorname{Ker}B)</span>. 我们考虑到 <span class="math" data-tex="AB">AB</span> 的核空间是那些被 <span class="math" data-tex="AB">AB</span> 映射到 <span class="math" data-tex="0">0</span> 的向量的集合, 而作为一个复合映射, 它要么被 <span class="math" data-tex="B">B</span> 映射到 <span class="math" data-tex="0">0</span>, 要么转化一道之后被 <span class="math" data-tex="A">A</span> 映射到 <span class="math" data-tex="0">0</span>, 两种情况的总维数刚好就是 <span class="math" data-tex="\operatorname{dim}(\operatorname{Ker}A)+\operatorname{dim}(\operatorname{Ker}B)">\operatorname{dim}(\operatorname{Ker}A)+\operatorname{dim}(\operatorname{Ker}B)</span>.</p>
+<p>可以看到, 那些看起来复杂的不等式, 在我们掌握了秩相关的多个视角之后, 就变得轻而易举了.</p>
+<hr>
+<h2 id="6-特征值">6 特征值<a class="anchor" href="#6-特征值" aria-label="Link to section">#</a></h2>
+<p>有没有这样一些向量, 使得经过线性变换后的 <span class="math" data-tex="A\boldsymbol{x}">A\boldsymbol{x}</span> 仍然和 <span class="math" data-tex="\boldsymbol{x}">\boldsymbol{x}</span> 处于同一方向, 即 <span class="math" data-tex="A\boldsymbol{x}=\lambda\boldsymbol{x}">A\boldsymbol{x}=\lambda\boldsymbol{x}</span> 呢? 易知, 零向量满足这个条件. 我们称这个解为平凡解. 而我们显然并不关注平凡解, 因此下面我们将研究那些非平凡的解及其特性.</p>
+<h3 id="61-特征值的定义">6.1 特征值的定义<a class="anchor" href="#61-特征值的定义" aria-label="Link to section">#</a></h3>
+<p><span class="math" data-tex="A\in \mathbb{R}^{n\times n}">A\in \mathbb{R}^{n\times n}</span>, <span class="math" data-tex="\boldsymbol{x}">\boldsymbol{x}</span> 为非零向量, 若存在数 <span class="math" data-tex="\lambda">\lambda</span> 使得 <span class="math" data-tex="A\boldsymbol{x}=\lambda\boldsymbol{x}">A\boldsymbol{x}=\lambda\boldsymbol{x}</span> 有解, 则称 <span class="math" data-tex="\lambda">\lambda</span> 为 <span class="math" data-tex="A">A</span> 的一个特征值, <span class="math" data-tex="\boldsymbol{x}">\boldsymbol{x}</span> 为对应于特征值 <span class="math" data-tex="\lambda">\lambda</span> 的特征向量. <em>注意: 特征值不一定是实数 !</em></p>
+<ul><li><strong>矩阵视角</strong>:</li></ul>
+<p>特征值是这样一个数: 矩阵减去它 (实则 <span class="math" data-tex="\lambda I">\lambda I</span>) 后, 矩阵奇异 (不可逆).</p>
+<ul><li><strong>几何视角</strong>:</li></ul>
+<p>线性变换前后的线性空间都可以装进 <span class="math" data-tex="\mathbb{R}^n">\mathbb{R}^n</span> 里, 我们可以想象一堆 <span class="math" data-tex="\mathbb{R}^n">\mathbb{R}^n</span> 中的向量在线性变换下被拉伸, 移动等等. 而特征向量就代表了那些"方向不变"的向量. 特征值就代表了他们被拉伸的倍数.</p>
+<h3 id="62-特征值的性质">6.2 特征值的性质<a class="anchor" href="#62-特征值的性质" aria-label="Link to section">#</a></h3>
+<ol><li>原式等价于 <span class="math math-block" data-tex="(A-\lambda I)\boldsymbol{x}=0" data-display="1">(A-\lambda I)\boldsymbol{x}=0</span>这也是常见的求特征值的一种方法.</li><li>根据可逆矩阵定理我们可以知道, <span class="math" data-tex="A-\lambda I">A-\lambda I</span> 一定不可逆. 也即:<span class="math math-block" data-tex="\det(A-\lambda I)=0" data-display="1">\det(A-\lambda I)=0</span></li></ol>
+<p>我们称这样一个行列式为<strong>特征多项式</strong>.</p>
+<ol start="3"><li>一个特征值一定不只对应着一个特征向量. 因为如果 <span class="math" data-tex="\boldsymbol{x}">\boldsymbol{x}</span> 是特征向量, 那么, 所有形如 <span class="math" data-tex="k\boldsymbol{x}">k\boldsymbol{x}</span> 的向量都一定是其特征向量. 可以证明, 每个特征值所对应向量方程 <span class="math" data-tex="(A-\lambda I)\boldsymbol{x}=0">(A-\lambda I)\boldsymbol{x}=0</span> 的解的集合一定对应着一个 <span class="math" data-tex="\mathbb{R}^n">\mathbb{R}^n</span> 或 <span class="math" data-tex="\mathbb{C}^n">\mathbb{C}^n</span> 的子空间, 我们称这个空间为<strong>特征空间</strong>. 特征空间可以是一条"直线", 一个"平面", 等等.</li></ol>
+<h3 id="63-特征多项式">6.3 特征多项式<a class="anchor" href="#63-特征多项式" aria-label="Link to section">#</a></h3>
+<div class="math-block" data-tex="p_{A}(\lambda)=\det(A-\lambda I)=0=(\lambda-\lambda_{1})^{n_{1}}(\lambda-\lambda_{2})^{n_{2}}\dots (\lambda-\lambda_{s})^{n_{s}}" data-display="1">p_{A}(\lambda)=\det(A-\lambda I)=0=(\lambda-\lambda_{1})^{n_{1}}(\lambda-\lambda_{2})^{n_{2}}\dots (\lambda-\lambda_{s})^{n_{s}}</div>
+<p>其中 <span class="math" data-tex="\lambda_{i}\in \mathbb{C}">\lambda_{i}\in \mathbb{C}</span>, <span class="math" data-tex="n_{i}\geq 1">n_{i}\geq 1</span>, <span class="math" data-tex="\sum n_{i}=n">\sum n_{i}=n</span>. 通过求解特征多项式, 可以得到每个特征值的精确值. 根据代数知识:</p>
+<ul><li>奇数维实矩阵必有实特征值.</li><li>实矩阵的特征值一定以共轭复数的形式成对出现</li></ul>
+<h4 id="631-重数">6.3.1 重数<a class="anchor" href="#631-重数" aria-label="Link to section">#</a></h4>
+<p>由此我们引出两个极其重要的概念, 它们直接决定了矩阵能否被对角化:</p>
+<ol><li><strong>代数重数 (Algebraic Multiplicity, <span class="math" data-tex="m_a">m_a</span>)</strong>: 特征值 <span class="math" data-tex="\lambda_i">\lambda_i</span> 在特征多项式中作为根的重数, 即上面的 <span class="math" data-tex="n_i">n_i</span>.</li><li><strong>几何重数 (Geometric Multiplicity, <span class="math" data-tex="m_g">m_g</span>)</strong>: 特征值 <span class="math" data-tex="\lambda_i">\lambda_i</span> 对应的<strong>特征空间的维数</strong>, 即 <span class="math" data-tex="\operatorname{dim}\operatorname{Ker}(A-\lambda_i I)">\operatorname{dim}\operatorname{Ker}(A-\lambda_i I)</span>. 换句话说, 就是属于该特征值的极大线性无关特征向量的个数.</li></ol>
+<h4 id="632-重数不等式">6.3.2 重数不等式<a class="anchor" href="#632-重数不等式" aria-label="Link to section">#</a></h4>
+<p>对于任意矩阵的任意特征值, 必定满足如下关系:</p>
+<div class="math-block" data-tex="1 \le m_g \le m_a \le n" data-display="1"> 1 \le m_g \le m_a \le n </div>
+<p>几何重数永远不可能超过代数重数. 当两者相等时, 矩阵完美且可对角化; 当 <span class="math" data-tex="m_g &lt; m_a">m_g &lt; m_a</span> 时, 则说明特征空间存在一定的"缺陷", 我们只能退而求其次寻找 Jordan 标准形. 这将在之后提到.</p>
+<h3 id="64-特征值的性质">6.4 特征值的性质<a class="anchor" href="#64-特征值的性质" aria-label="Link to section">#</a></h3>
+<p>根据上述推导, 我们可以得到矩阵的一些普遍性质. 矩阵经过简单的代数运算后, 其特征值也会相应变化:</p>
+<ol><li><strong>平移</strong>: <span class="math" data-tex="A + cI">A + cI</span> 的特征值是 <span class="math" data-tex="\lambda + c">\lambda + c</span>.</li><li><strong>数乘</strong>: <span class="math" data-tex="cA">cA</span> 的特征值是 <span class="math" data-tex="c\lambda">c\lambda</span>.</li><li><strong>逆矩阵</strong>: <span class="math" data-tex="A^{-1}">A^{-1}</span> 的特征值为 <span class="math" data-tex="\lambda^{-1}">\lambda^{-1}</span>.</li><li><strong>矩阵的幂</strong>: <span class="math" data-tex="A^k">A^k</span> 的特征值为 <span class="math" data-tex="\lambda^k">\lambda^k</span>.</li><li><strong>矩阵多项式</strong>: 若 <span class="math" data-tex="f(x)">f(x)</span> 为一多项式, 则 <span class="math" data-tex="f(A)">f(A)</span> 的特征值为 <span class="math" data-tex="f(\lambda)">f(\lambda)</span>.</li><li>上述五条性质均不改变特征向量.</li><li><strong>转置矩阵</strong>: <span class="math" data-tex="A^T">A^T</span> 的特征值与 <span class="math" data-tex="A">A</span> 完全相同, 但特征向量不同.</li></ol>
+<p>下面是一些计算性质:</p>
+<ol><li><span class="math" data-tex="\mathrm{Tr}(A)=\sum \lambda _i">\mathrm{Tr}(A)=\sum \lambda _i</span></li><li><span class="math" data-tex="\det A=\prod\lambda_{i}">\det A=\prod\lambda_{i}</span></li><li>换言之, 只要有一个特征值为 <span class="math" data-tex="0">0</span>, 矩阵必定不可逆. 这个特征值所对应的特征空间也就是核空间.</li></ol>
+<h3 id="65-线性无关定理">6.5 线性无关定理<a class="anchor" href="#65-线性无关定理" aria-label="Link to section">#</a></h3>
+<p>属于不同特征值的特征向量, 必定线性无关. 这也提供了一个推论: 如果一个 <span class="math" data-tex="n">n</span> 维方阵具有 <span class="math" data-tex="n">n</span> 个互不相同的特征值, 那么它必定拥有 <span class="math" data-tex="n">n</span> 个线性无关的特征向量, 从而一定可以对角化. 至于什么是对角化? 请看下一小节矩阵的相似.</p>
+<hr>
+<h2 id="7-矩阵的相似">7 矩阵的相似<a class="anchor" href="#7-矩阵的相似" aria-label="Link to section">#</a></h2>
+<h4 id="711-相似的定义">7.1.1 相似的定义<a class="anchor" href="#711-相似的定义" aria-label="Link to section">#</a></h4>
+<p>两个 <span class="math" data-tex="n \times n">n \times n</span> 矩阵 <span class="math" data-tex="A">A</span> 和 <span class="math" data-tex="B">B</span> 相似, 指的是:</p>
+<div class="math-block" data-tex="B = P^{-1} A P" data-display="1">B = P^{-1} A P</div>
+<p>其中 <span class="math" data-tex="P">P</span> 是一个可逆矩阵. 这等价于 <span class="math" data-tex="PB=AP">PB=AP</span>. 容易验证, 相似是一个等价关系, 每个类称为一个相似类.</p>
+<h4 id="712-唯一性">7.1.2 唯一性?<a class="anchor" href="#712-唯一性" aria-label="Link to section">#</a></h4>
+<p><span class="math" data-tex="P">P</span> 不是唯一的. 若 <span class="math" data-tex="A">A</span> 与 <span class="math" data-tex="Q">Q</span> 可交换, 我们有:</p>
+<div class="math-block" data-tex="\begin{aligned}
+\because AQ&amp;=QA\\
+\therefore A&amp;=Q^{-1}AQ\\
+&amp;=Q^{-1}(P^{-1}BP)Q\\
+&amp;=(PQ)^{-1}B(PQ)
+\end{aligned}" data-display="1">\begin{aligned}
+\because AQ&amp;=QA\\
+\therefore A&amp;=Q^{-1}AQ\\
+&amp;=Q^{-1}(P^{-1}BP)Q\\
+&amp;=(PQ)^{-1}B(PQ)
+\end{aligned}</div>
+<p>总之我们证否了唯一性.</p>
+<h4 id="713-相似的理解">7.1.3 相似的理解<a class="anchor" href="#713-相似的理解" aria-label="Link to section">#</a></h4>
+<p>如何从不同视角去理解呢 ? <strong>基变换视角</strong> (这个有点抽象, 可以不记忆):</p>
+<ul><li><span class="math" data-tex="A">A</span> 是线性变换 <span class="math" data-tex="T">T</span> 在原始基底 <span class="math" data-tex="\mathfrak{B}">\mathfrak{B}</span> 下的表示;</li><li><span class="math" data-tex="B">B</span> 是同一个变换 <span class="math" data-tex="T">T</span> 在新基底 <span class="math" data-tex="\mathfrak{B}'">\mathfrak{B}'</span> 下的表示;</li><li><span class="math" data-tex="P">P</span> 是把 <span class="math" data-tex="\mathfrak{B}'">\mathfrak{B}'</span>-基坐标转换到 <span class="math" data-tex="\mathfrak{B}">\mathfrak{B}</span>-基的变换矩阵.</li></ul>
+<p><strong>线性映射视角</strong>:</p>
+<ul><li><span class="math" data-tex="A">A</span> 是线性变换 <span class="math" data-tex="T">T</span> 在自然基下的表示.</li><li><span class="math" data-tex="C">C</span> 的各个列向量构成一组基 <span class="math" data-tex="\mathfrak{{C}}">\mathfrak{{C}}</span>.</li><li>则: <span class="math" data-tex="B">B</span> 就是线性变换 <span class="math" data-tex="T">T</span> 在基 <span class="math" data-tex="\mathfrak{C}">\mathfrak{C}</span> 下的表示.</li></ul>
+<p>试举一例:</p>
+<div class="math-block" data-tex="A=\begin{bmatrix}
+2&amp;0 \\
+0&amp;2 
+\end{bmatrix},C=\begin{bmatrix}
+2 &amp;-2\\
+1 &amp;1
+\end{bmatrix},
+C^{-1}AC=\begin{bmatrix}
+2 &amp;0 \\
+0 &amp;2
+\end{bmatrix}" data-display="1">A=\begin{bmatrix}
+2&amp;0 \\
+0&amp;2 
+\end{bmatrix},C=\begin{bmatrix}
+2 &amp;-2\\
+1 &amp;1
+\end{bmatrix},
+C^{-1}AC=\begin{bmatrix}
+2 &amp;0 \\
+0 &amp;2
+\end{bmatrix}</div>
+<p>其中 <span class="math" data-tex="A">A</span> 是把 <span class="math" data-tex="x">x</span> 轴放大两倍, <span class="math" data-tex="y">y</span> 轴放大两倍的仿射变换. 而在 <span class="math" data-tex="C">C</span> 下看来, 也是对角线方向伸缩两倍, 故其和 <span class="math" data-tex="A">A</span> 一样.</p>
+<div class="math-block" data-tex="A=\begin{bmatrix}
+4&amp;0 \\
+0&amp;2 
+\end{bmatrix},C=\begin{bmatrix}
+2 &amp;-2\\
+1 &amp;1
+\end{bmatrix},
+C^{-1}AC=\begin{bmatrix}
+3 &amp;-1 \\
+-1 &amp;3
+\end{bmatrix}" data-display="1">A=\begin{bmatrix}
+4&amp;0 \\
+0&amp;2 
+\end{bmatrix},C=\begin{bmatrix}
+2 &amp;-2\\
+1 &amp;1
+\end{bmatrix},
+C^{-1}AC=\begin{bmatrix}
+3 &amp;-1 \\
+-1 &amp;3
+\end{bmatrix}</div>
+<p>此时, <span class="math" data-tex="A">A</span> 为沿着 <span class="math" data-tex="x">x</span> 轴方向放大四倍, 对 <span class="math" data-tex="C">C</span> 而言是副对角线方向增大四倍. 果然, 对于变换后的矩阵而言, 其效果相当于主对角线放大两倍, 副对角线放大四倍.</p>
+<h4 id="714-相似的性质">7.1.4 相似的性质<a class="anchor" href="#714-相似的性质" aria-label="Link to section">#</a></h4>
+<p><strong>谱性质</strong>:</p>
+<ol><li>相似的矩阵具有相同的<strong>特征多项式</strong>, 这是因为 <span class="math" data-tex="P^{-1}IP=I">P^{-1}IP=I</span>.</li><li>从而具有相同的<strong>特征值</strong>.</li><li>也即其<strong>代数重数</strong>相同.</li><li>可以证明其<strong>几何重数</strong>也相同.</li><li>对于<strong>特征向量</strong>而言, 如果 <span class="math" data-tex="v">v</span> 是 <span class="math" data-tex="A">A</span> 的特征向量, 那么: <span class="math" data-tex="\boldsymbol{w}=P^{-1}\boldsymbol{v}">\boldsymbol{w}=P^{-1}\boldsymbol{v}</span> 是 <span class="math" data-tex="B">B</span> 的特征向量.</li></ol>
+<div class="math-block" data-tex="B\boldsymbol{w}=P^{-1}AP(P^{-1}\boldsymbol{v})=P^{-1}A\boldsymbol{v}=P^{-1}(λ\boldsymbol{v})=λ(P^{-1}\boldsymbol{v})=λ\boldsymbol{w}" data-display="1">B\boldsymbol{w}=P^{-1}AP(P^{-1}\boldsymbol{v})=P^{-1}A\boldsymbol{v}=P^{-1}(λ\boldsymbol{v})=λ(P^{-1}\boldsymbol{v})=λ\boldsymbol{w}</div>
+<p><strong>代数量的性质</strong>:</p>
+<ol start="6"><li>从而, 相似的矩阵一定具有相同的<strong>迹</strong>.</li><li>具有相同的<strong>行列式</strong>.</li><li>具有相同的<strong>秩</strong>.</li><li>相同的 Jordan 标准形. <em>(这个神秘概念在后面才会出现)</em></li></ol>
+<p>本质上, 相似矩阵就是同一个线性变换在不同基视角下的体现.</p>
+<h3 id="72-对角化">7.2 对角化<a class="anchor" href="#72-对角化" aria-label="Link to section">#</a></h3>
+<p>既然, 相似的矩阵都在同一个相似类, 那我们可以推断, 相似类的矩阵中一定有某种矩阵的形式最简单. 很容易想到, 我们可以把对角矩阵当做这个最简矩阵. 这就叫做矩阵的对角化.</p>
+<h4 id="721-对角化的概念">7.2.1 对角化的概念<a class="anchor" href="#721-对角化的概念" aria-label="Link to section">#</a></h4>
+<p>若一个矩阵可以写成诸如 <span class="math" data-tex="A=P^{-1}DP">A=P^{-1}DP</span> 的形式, 其中 <span class="math" data-tex="D">D</span> 为对角阵, 那么我们就称矩阵是可以对角化的. 其中, <span class="math" data-tex="D=\mathrm{diag}(\lambda_{1},\lambda_{2}\dots ,\lambda_{n})">D=\mathrm{diag}(\lambda_{1},\lambda_{2}\dots ,\lambda_{n})</span>.</p>
+<h4 id="722-对角化的理解">7.2.2 对角化的理解<a class="anchor" href="#722-对角化的理解" aria-label="Link to section">#</a></h4>
+<p><strong>矩阵视角</strong>: 易知对角矩阵是最容易进行次幂运算的. 因此, 将矩阵对角化有利于我们进行次幂运算, 这是因为可逆矩阵在次幂运算中相互抵消, 只留下了对角化矩阵的 <span class="math" data-tex="n">n</span> 次方. <strong>基变换视角</strong>: 对角化就是: 在线性变换 <span class="math" data-tex="T">T</span> 下, 存在一些特殊的基底, 使得在这个基底下, T 的效果是:</p>
+<ol><li>把每个方向 <span class="math" data-tex="\boldsymbol{v_{i}}">\boldsymbol{v_{i}}</span> 直接拉伸为 <span class="math" data-tex="\lambda_i \boldsymbol{v_{i}}">\lambda_i \boldsymbol{v_{i}}</span>;</li><li>不改变其他方向.</li></ol>
+<p><strong>几何视角</strong>: 几何上, 对角化就是<strong>找到所有在线性变换中不被旋转的方向</strong>.</p>
+<h4 id="723-对角化的性质">7.2.3 对角化的性质<a class="anchor" href="#723-对角化的性质" aria-label="Link to section">#</a></h4>
+<ol><li>对角化中, 对角矩阵对角线上的元素 <span class="math" data-tex="\lambda_{i}">\lambda_{i}</span> 就是矩阵的特征值. 而其所对应的矩阵 <span class="math" data-tex="P">P</span> 的列向量, 就是所对应的特征向量.</li><li>我们可以知道, 矩阵能够对角化的充要条件是: <strong>矩阵有 <span class="math" data-tex="n">n</span> 个线性无关的特征向量</strong>. 而由于特征值代数重数为 <span class="math" data-tex="\lambda_{i}">\lambda_{i}</span>, 几何重数一定小于代数重数, 属于矩阵的不同特征值的向量也一定是线性无关的. 所以这句话也可改写为, <strong>每个特征值的代数重数和几何重数相同</strong>.</li><li>推论: 所有特征值各不相同的矩阵一定能够对角化. 这正是我们引入线性无关定理的作用.</li></ol>
+<hr>
+<h2 id="8-jordan-标准形">8 Jordan 标准形<a class="anchor" href="#8-jordan-标准形" aria-label="Link to section">#</a></h2>
+<p></p><div style="text-align:center"><span style="color:#ff0000">本部分通常不作为考点</span></div> <div style="text-align:center"><span style="color:#ff0000">本部分通常不作为考点</span></div> <div style="text-align:center"><span style="color:#ff0000">本部分通常不作为考点</span></div><p></p>
+<p>科大的教材中对这一部分的描述甚少, 故我将其单独开一小节.</p>
+<p>对角化是将矩阵相似于对角阵, 不过那些无法相似于对角阵的矩阵当然也能够对角化. 那我们该用什么"标准形"去描述它们呢? 当矩阵的特征值有重根, 且其对应的线几何重数小于代数重数, 矩阵不可对角化. 换言之, 其特征空间不够大, 无法塞满可逆矩阵. 美好的愿景, 终究无法实现. 最简化为对角矩阵的希冀已成泡影. 但是我们仍然期盼, 能够找到一个尽可能简单的矩阵类型. 这就是 <strong>Jordan 标准型</strong>.</p>
+<h4 id="811-上三角矩阵分解">8.1.1 上三角矩阵分解<a class="anchor" href="#811-上三角矩阵分解" aria-label="Link to section">#</a></h4>
+<p><em>(注意这不是 Schur 分解定理)</em> 任意一个 <span class="math" data-tex="n \times n">n \times n</span> 的复矩阵 <span class="math" data-tex="A">A</span>，都存在一个复矩阵 <span class="math" data-tex="Q">Q</span>, 使得:<span class="math math-block" data-tex="A=Q^{-1}TQ" data-display="1">A=Q^{-1}TQ</span>其中, <span class="math" data-tex="T">T</span> 是一个上三角矩阵, 其对角线上的元素是其特征值.</p>
+<h3 id="82-jordan-块的定义">8.2 Jordan 块的定义<a class="anchor" href="#82-jordan-块的定义" aria-label="Link to section">#</a></h3>
+<p>一个大小为 <span class="math" data-tex="n\times n">n\times n</span>, 对应的特征值为 <span class="math" data-tex="\lambda">\lambda</span> 的若当块如下:</p>
+<div class="math-block" data-tex="J_n(\lambda) =
+\begin{bmatrix}
+\lambda &amp; 1 &amp; 0 &amp; \cdots &amp; 0 \\
+0 &amp; \lambda &amp; 1 &amp; \cdots &amp; 0 \\
+0 &amp; 0 &amp; \lambda &amp; \cdots &amp; 0 \\
+\vdots &amp; \vdots &amp; \vdots &amp; \ddots &amp; 1 \\
+0 &amp; 0 &amp; 0 &amp; \cdots &amp; \lambda \\
+\end{bmatrix}" data-display="1">J_n(\lambda) =
+\begin{bmatrix}
+\lambda &amp; 1 &amp; 0 &amp; \cdots &amp; 0 \\
+0 &amp; \lambda &amp; 1 &amp; \cdots &amp; 0 \\
+0 &amp; 0 &amp; \lambda &amp; \cdots &amp; 0 \\
+\vdots &amp; \vdots &amp; \vdots &amp; \ddots &amp; 1 \\
+0 &amp; 0 &amp; 0 &amp; \cdots &amp; \lambda \\
+\end{bmatrix}</div>
+<p>可以称为特征值 <span class="math" data-tex="\lambda">\lambda</span> 的 <span class="math" data-tex="n">n</span> 阶 Jordan 块. 可知, 当阶数为 <span class="math" data-tex="i">i</span> 时, Jordan 块退化为一个 <span class="math" data-tex="1\times 1">1\times 1</span> 矩阵也就是一个数. 这就是我们上文所提到的理想化矩阵的情况.</p>
+<h3 id="83-jordan-块的性质">8.3 Jordan 块的性质<a class="anchor" href="#83-jordan-块的性质" aria-label="Link to section">#</a></h3>
+<p>Jordan 块并非我们随意定义的, 它实际上蕴含着许多优雅的性质:</p>
+<h4 id="831-特征向量唯一">8.3.1 特征向量唯一<a class="anchor" href="#831-特征向量唯一" aria-label="Link to section">#</a></h4>
+<p>Jordan 块只有一个特征向量, 其几何重数为 <span class="math" data-tex="1">1</span>, 那就是 <span class="math" data-tex="\boldsymbol{v_{1}}=(1,0\dots ,0)^T">\boldsymbol{v_{1}}=(1,0\dots ,0)^T</span>. 它对应的特征值就是 <span class="math" data-tex="\lambda">\lambda</span>.</p>
+<h4 id="832-特征向量链">8.3.2 特征向量链<a class="anchor" href="#832-特征向量链" aria-label="Link to section">#</a></h4>
+<p>考虑 <span class="math" data-tex="\boldsymbol{v_{2}}=(0,1\dots ,0)^T">\boldsymbol{v_{2}}=(0,1\dots ,0)^T</span>, 我们可以得到:<span class="math math-block" data-tex="(J_{n}(\lambda)-\lambda I)\boldsymbol{v_{2}}=\boldsymbol{v_{1}}" data-display="1">(J_{n}(\lambda)-\lambda I)\boldsymbol{v_{2}}=\boldsymbol{v_{1}}</span> 这也描绘了特征空间的重数不足时, Jordan 块如何在"某种程度上"去补足特征空间.</p>
+<h4 id="833-jordan-块的幂次">8.3.3 Jordan 块的幂次:<a class="anchor" href="#833-jordan-块的幂次" aria-label="Link to section">#</a></h4>
+<p>我们考虑 <span class="math" data-tex="J_{n}(\lambda)-kI">J_{n}(\lambda)-kI</span>:</p>
+<ol><li><span class="math" data-tex="k\neq \lambda">k\neq \lambda</span>:</li></ol>
+<p>很明显, 其为满秩阵, 不管幂次是多少次, 都满秩.</p>
+<ol start="2"><li><span class="math" data-tex="k=\lambda">k=\lambda</span>:</li></ol>
+<p>考虑一个偏离主对角线 <span class="math" data-tex="p">p</span> 格且这一行上全部是一的矩阵. 它对另一个类似矩阵的作用就是让其向上平移 <span class="math" data-tex="p">p</span> 格. 对于 <span class="math" data-tex="(J_{n}(\lambda)-\lambda I)">(J_{n}(\lambda)-\lambda I)</span> 而言, <span class="math" data-tex="p=1">p=1</span>. 原本其秩为 <span class="math" data-tex="n-1">n-1</span>, 每自乘一次秩减一, 直到 <span class="math" data-tex="\operatorname{rank}(J_{n}(\lambda)-\lambda I)^{n}=0">\operatorname{rank}(J_{n}(\lambda)-\lambda I)^{n}=0</span>. 对于对角矩阵而言, 其幂次就是各对角块分别取幂次, 这提示了我们 Jordan 标准型的构造.</p>
+<h3 id="84-jordan-标准型">8.4 Jordan 标准型<a class="anchor" href="#84-jordan-标准型" aria-label="Link to section">#</a></h3>
+<h4 id="841-定义">8.4.1 定义<a class="anchor" href="#841-定义" aria-label="Link to section">#</a></h4>
+<p>Jordan 标准型是一个块对角矩阵 <span class="math" data-tex="J">J</span>, 其对角线上的每一个块, 都是一个关于 <span class="math" data-tex="A">A</span> 的某个特征值 <span class="math" data-tex="\lambda_{i}">\lambda_{i}</span> 的 Jordan 块 <span class="math" data-tex="J_{n_{ij}}(\lambda_{i})">J_{n_{ij}}(\lambda_{i})</span>. 并且, 任何一个复方阵 <span class="math" data-tex="A">A</span> 都相似于一个 Jordan 标准形.</p>
+<h4 id="842-性质">8.4.2 性质<a class="anchor" href="#842-性质" aria-label="Link to section">#</a></h4>
+<p>其中:</p>
+<ul><li>每个特征值的代数重数 <span class="math" data-tex="m_{a}">m_{a}</span>, 对应了其 Jordan 块的阶数之和.</li><li>每个特征值的几何重数 <span class="math" data-tex="m_{g}">m_{g}</span>, 对应了其 Jordan 块的个数.</li></ul>
+<p>但是这仍然无法唯一确定一个 Jordan 块, 所以我们还需要高阶技巧 (特征向量链或高阶秩分析).</p>
+<h4 id="843-秩序列">8.4.3 秩序列<a class="anchor" href="#843-秩序列" aria-label="Link to section">#</a></h4>
+<p>首先, 根据相似的原理我们可知, <span class="math" data-tex="\operatorname{rank}(J-\lambda I)^{k}=\operatorname{rank}(A-\lambda I)^{k}">\operatorname{rank}(J-\lambda I)^{k}=\operatorname{rank}(A-\lambda I)^{k}</span> 我们可以反复计算 <span class="math" data-tex="\operatorname{rank}(J-\lambda I^{k})">\operatorname{rank}(J-\lambda I^{k})</span> 的值, 假设一个特征值的代数重数为 <span class="math" data-tex="4">4</span>, 几何重数为 <span class="math" data-tex="2">2</span>, 其秩序列结构为如下这样:</p>
+<div class="math-block" data-tex="\left \{
+\begin{aligned}
+\operatorname{dim}\operatorname{Nul}N^1=2&amp;\\
+\operatorname{dim}\operatorname{Nul}N^2=3&amp;\\
+\operatorname{dim}\operatorname{Nul}N^3=4&amp;\\
+\end{aligned}
+\right." data-display="1">\left \{
+\begin{aligned}
+\operatorname{dim}\operatorname{Nul}N^1=2&amp;\\
+\operatorname{dim}\operatorname{Nul}N^2=3&amp;\\
+\operatorname{dim}\operatorname{Nul}N^3=4&amp;\\
+\end{aligned}
+\right.</div>
+<p>那么我们顺着构造:</p>
+<div class="math-block" data-tex="\begin{aligned}
+\blacksquare\blacksquare
+\end{aligned}
+\to
+\begin{aligned}
+\blacksquare\square\\
+\blacksquare\blacksquare
+\end{aligned}
+\Rightarrow
+\begin{aligned}
+\blacksquare\square\\
+\blacksquare\square\\
+\blacksquare\blacksquare
+\end{aligned}" data-display="1">\begin{aligned}
+\blacksquare\blacksquare
+\end{aligned}
+\to
+\begin{aligned}
+\blacksquare\square\\
+\blacksquare\blacksquare
+\end{aligned}
+\Rightarrow
+\begin{aligned}
+\blacksquare\square\\
+\blacksquare\square\\
+\blacksquare\blacksquare
+\end{aligned}</div>
+<p>其中, 横着的格子数 (列数) 代表了几何重数, 也就是 Jordan 块的个数. 竖直方向上黑色格子的个数代表了 Jordan 块的阶数. 由于 Jordan 块每自乘一次秩减一. 根据秩定理, 零空间的维数加一. 我们可以从顺推, 何时零空间的秩加一, 就说明这个时候, 有一个 Jordan 块. 当然你也可以通过对这样一个序列求两次公差来判断何时出现了几个 Jordan 块, 但我们显然不需要用这种复杂的技巧.</p>
+<h4 id="844-根向量">8.4.4 根向量<a class="anchor" href="#844-根向量" aria-label="Link to section">#</a></h4>
+<p>若满足 <span class="math" data-tex="(A-\lambda I)^kv=0">(A-\lambda I)^kv=0</span> 而 <span class="math" data-tex="(A-\lambda I)^{k-1}v\neq 0">(A-\lambda I)^{k-1}v\neq 0</span>, 就称 <span class="math" data-tex="v">v</span> 是属于特征值 <span class="math" data-tex="\lambda">\lambda</span> 的 <span class="math" data-tex="k">k</span> 次根向量.</p>
+<hr>
+<h2 id="9-内积空间">9 内积空间<a class="anchor" href="#9-内积空间" aria-label="Link to section">#</a></h2>
+<h3 id="91-内积的四公理">9.1 内积的四公理<a class="anchor" href="#91-内积的四公理" aria-label="Link to section">#</a></h3>
+<p>对于实数<sup class="footnote" id="fnref-7"><a href="#fn-7">7</a></sup>来说:</p>
+<ol><li>正定性: <span class="math" data-tex="\langle a,a\rangle\in R^{\geq 0}">\langle a,a\rangle\in R^{\geq 0}</span>.</li><li>共轭对称性 (对于实数来说就是对称性).</li><li>第一变元的齐次性.</li><li>第一变元的可加性.</li></ol>
+<p>因此我们在这个笔记中只讨论实数.<sup class="footnote" id="fnref-10"><a href="#fn-10">10</a></sup> 上述内容只是指出, 内积的"对称性""齐次性"无法想当然直接推广到复数域.</p>
+<p>欧式空间中的内积满足: <strong>正定性</strong>, <strong>线性性</strong>, <strong>对称性</strong>.</p>
+<h3 id="92-内积的定义">9.2 内积的定义<a class="anchor" href="#92-内积的定义" aria-label="Link to section">#</a></h3>
+<p>设列向量 <span class="math" data-tex="a,b\in \mathbb{R}^n">a,b\in \mathbb{R}^n</span>, 度量矩阵 <span class="math" data-tex="G\in \mathbb{R}^{n\times n}">G\in \mathbb{R}^{n\times n}</span>, 则定义其内积为:<span class="math math-block" data-tex="\langle a,b\rangle=a^TGb" data-display="1">\langle a,b\rangle=a^TGb</span> 其中 <span class="math" data-tex="G">G</span> 满足 <span class="math" data-tex="G^T=G">G^T=G</span>, <span class="math" data-tex="\boldsymbol{x}^TG\boldsymbol{x}&gt;0">\boldsymbol{x}^TG\boldsymbol{x}&gt;0</span>, 称这种方阵为实对称正定方阵, 具体概念在二次型中讲到.</p>
+<h3 id="93-内积相关量的定义">9.3 内积相关量的定义<a class="anchor" href="#93-内积相关量的定义" aria-label="Link to section">#</a></h3>
+<p>我们可以类比立体几何里的内容定义向量的长度和夹角.</p>
+<ol><li>长度 (模), 或称其为一种范数:<span class="math math-block" data-tex="|\boldsymbol{x}|=\sqrt{\langle x,x \rangle}" data-display="1">|\boldsymbol{x}|=\sqrt{\langle x,x \rangle} </span></li><li>夹角:<span class="math math-block" data-tex="\theta=\arccos \frac{\langle a, b \rangle }{ |a||b| }" data-display="1">\theta=\arccos \frac{\langle a, b \rangle }{ |a||b| }</span></li><li>单位化:<span class="math math-block" data-tex="\hat{a}=\dfrac{a}{|a|}" data-display="1">\hat{a}=\dfrac{a}{|a|}</span></li></ol>
+<h3 id="94-cauchy-schwarz-不等式">9.4 Cauchy - Schwarz 不等式<a class="anchor" href="#94-cauchy-schwarz-不等式" aria-label="Link to section">#</a></h3>
+<p>对于任意两个向量和任意内积, 都有:<span class="math math-block" data-tex="|\langle \boldsymbol{u}, \boldsymbol{v} \rangle |\leq |\boldsymbol{u}|\cdot|\boldsymbol{v}|" data-display="1">|\langle \boldsymbol{u}, \boldsymbol{v} \rangle |\leq |\boldsymbol{u}|\cdot|\boldsymbol{v}|</span></p>
+<ol><li>欧式空间:</li></ol>
+<div class="math-block" data-tex="\left (
+\sum_{i=1}^n u_{i}v_{i}
+\right )^2
+\leq 
+\left (
+\sum_{i=1}^n u_{i}^2
+\right )
+\left (
+\sum_{i=1}^n v_{i}^2
+\right )" data-display="1">\left (
+\sum_{i=1}^n u_{i}v_{i}
+\right )^2
+\leq 
+\left (
+\sum_{i=1}^n u_{i}^2
+\right )
+\left (
+\sum_{i=1}^n v_{i}^2
+\right )</div>
+<ol start="2"><li>复线性空间:</li></ol>
+<div class="math-block" data-tex="\left (
+\sum_{i=1}^n u_{i}\overline{v_{i}}
+\right )^2
+\leq 
+\left (
+\sum_{i=1}^n |u_{i}|^2
+\right )
+\left (
+\sum_{i=1}^n |v_{i}|^2
+\right )" data-display="1">\left (
+\sum_{i=1}^n u_{i}\overline{v_{i}}
+\right )^2
+\leq 
+\left (
+\sum_{i=1}^n |u_{i}|^2
+\right )
+\left (
+\sum_{i=1}^n |v_{i}|^2
+\right )</div>
+<ol start="3"><li>Hilbert space:</li></ol>
+<div class="math-block" data-tex="\left|\int_a^bf(x)\overline{g(x)}dx\right|^2\leq\left(\int_a^b|f(x)|^2dx\right)\left(\int_a^b|g(x)|^2dx\right)" data-display="1">\left|\int_a^bf(x)\overline{g(x)}dx\right|^2\leq\left(\int_a^b|f(x)|^2dx\right)\left(\int_a^b|g(x)|^2dx\right)</div>
+<ol start="4"><li>带权函数空间:</li></ol>
+<div class="math-block" data-tex="\left|\int_a^bf(x)\overline{g(x)}w(x)\right.dx\left|^2\right.\leq\left(\int_a^b|f(x)|^2w(x)\right.dx\left)\left(\int_a^b|g(x)|^2w(x)\right.dx\right)" data-display="1">\left|\int_a^bf(x)\overline{g(x)}w(x)\right.dx\left|^2\right.\leq\left(\int_a^b|f(x)|^2w(x)\right.dx\left)\left(\int_a^b|g(x)|^2w(x)\right.dx\right)</div>
+<h3 id="95-正交">9.5 正交<a class="anchor" href="#95-正交" aria-label="Link to section">#</a></h3>
+<p>类比二维空间和三维空间中垂直的概念, 我们能否定义一个高维线性空间甚至是抽象线性空间中的垂直呢 ?</p>
+<h4 id="951-正交定义">9.5.1 正交定义<a class="anchor" href="#951-正交定义" aria-label="Link to section">#</a></h4>
+<p>设 <span class="math" data-tex="a,b\in \mathbb{R}^n">a,b\in \mathbb{R}^n</span>, 则 <span class="math" data-tex="a\perp b">a\perp b</span> 当且仅当:<span class="math math-block" data-tex="\langle a, b \rangle =0" data-display="1">\langle a, b \rangle =0</span> 也即 (勾股定理):<span class="math math-block" data-tex="|a+b|^2=|a|^2+|b|^2" data-display="1">|a+b|^2=|a|^2+|b|^2</span></p>
+<h4 id="952-正交补">9.5.2 正交补<a class="anchor" href="#952-正交补" aria-label="Link to section">#</a></h4>
+<p>若向量 <span class="math" data-tex="\boldsymbol{z}">\boldsymbol{z}</span> 和 <span class="math" data-tex="\mathbb{R}^n">\mathbb{R}^n</span> 的子空间 <span class="math" data-tex="W">W</span> 内任意一个向量都正交, 我们称其正交于 <span class="math" data-tex="W">W</span>; 全体这种向量的集合称为 <span class="math" data-tex="W">W</span> 的<strong>正交补</strong>, 记作 <span class="math" data-tex="W^\perp">W^\perp</span>. <span class="math" data-tex="\to">\to</span> 我们可以得到:<span class="math math-block" data-tex="(\operatorname{Row}A)^\perp=\operatorname{Nul}A\quad \text{and} \quad(\operatorname{Col}A)^\perp=\operatorname{Nul}A^T" data-display="1">(\operatorname{Row}A)^\perp=\operatorname{Nul}A\quad \text{and} \quad(\operatorname{Col}A)^\perp=\operatorname{Nul}A^T</span></p>
+<h4 id="953-向量下的投影">9.5.3 向量下的投影<a class="anchor" href="#953-向量下的投影" aria-label="Link to section">#</a></h4>
+<p>考虑将一个向量分解成两个向量 <span class="math" data-tex="\boldsymbol{y}=\hat{\boldsymbol{y}}+\boldsymbol{\boldsymbol{z}}">\boldsymbol{y}=\hat{\boldsymbol{y}}+\boldsymbol{\boldsymbol{z}}</span>, 其中<span class="math" data-tex="\hat{y}">\hat{y}</span> 是 <span class="math" data-tex="\boldsymbol{u}">\boldsymbol{u}</span> 的倍数, <span class="math" data-tex="\boldsymbol{z}">\boldsymbol{z}</span> 与 <span class="math" data-tex="\boldsymbol{u}">\boldsymbol{u}</span> 正交. <em>(注意这里的 <span class="math" data-tex="\hat{\boldsymbol{y}}">\hat{\boldsymbol{y}}</span> 并不是单位向量的意思)</em>. 我们有:<span class="math math-block" data-tex="\hat{\boldsymbol{y}}=\operatorname{proj}_{\perp}\boldsymbol{y}=\frac{\boldsymbol{y}\cdot \boldsymbol{u}}{\boldsymbol{u}\cdot \boldsymbol{u}}\boldsymbol{u}" data-display="1">\hat{\boldsymbol{y}}=\operatorname{proj}_{\perp}\boldsymbol{y}=\frac{\boldsymbol{y}\cdot \boldsymbol{u}}{\boldsymbol{u}\cdot \boldsymbol{u}}\boldsymbol{u}</span> 称其为 <span class="math" data-tex="\boldsymbol{y}">\boldsymbol{y}</span> 在 <span class="math" data-tex="\boldsymbol{u}">\boldsymbol{u}</span> 上的正交投影.</p>
+<ul><li>向量角度:</li><li>几何角度:</li></ul>
+<p>过 <span class="math" data-tex="\boldsymbol{y}">\boldsymbol{y}</span> 作垂线, 或称作投影向量.</p>
+<h4 id="954-子空间下的投影">9.5.4 子空间下的投影<a class="anchor" href="#954-子空间下的投影" aria-label="Link to section">#</a></h4>
+<p>若 <span class="math" data-tex="W">W</span> 是 <span class="math" data-tex="\mathbb{R}^n">\mathbb{R}^n</span> 的一个子空间, <span class="math" data-tex="\left\{ u_{1},u_{2}\dots ,u_{n} \right\}">\left\{ u_{1},u_{2}\dots ,u_{n} \right\}</span> 是 <span class="math" data-tex="W">W</span> 的任意正交基, 那么 <span class="math" data-tex="\mathbb{R}^n">\mathbb{R}^n</span> 中的向量可以唯一分解为 <span class="math" data-tex="\boldsymbol{y}=\hat{\boldsymbol{y}}+\boldsymbol{z}">\boldsymbol{y}=\hat{\boldsymbol{y}}+\boldsymbol{z}</span>, 其中<span class="math" data-tex="y\in W,z\in W^\perp">y\in W,z\in W^\perp</span>. 且有:</p>
+<div class="math-block" data-tex="\begin{aligned}
+\hat{\boldsymbol{y}}=\operatorname{proj}_{W}\boldsymbol{y}&amp;=\frac{\boldsymbol{y}\cdot \boldsymbol{u_{1}}}{\boldsymbol{u_{1}}\cdot \boldsymbol{u_{1}}}\boldsymbol{u_{1}}+
+
+\frac{\boldsymbol{y}\cdot \boldsymbol{u_{2}}}{\boldsymbol{u_{2}}\cdot \boldsymbol{u_{2}}}\boldsymbol{u_{2}}\dots +
+
+\frac{\boldsymbol{y}\cdot \boldsymbol{u_{p}}}{\boldsymbol{u_{p}}\cdot \boldsymbol{u_{p}}}\boldsymbol{u_{p}}\\ \\
+&amp;=\operatorname{proj}_{\boldsymbol{u_{1}}}\boldsymbol{y}+\operatorname{proj}_{\boldsymbol{u_{2}}}\boldsymbol{y}\dots +\operatorname{proj}_{\boldsymbol{u_{p}}}\boldsymbol{y}\\ \\
+\boldsymbol{z}&amp;=\boldsymbol{y}-\boldsymbol{\hat{y}}
+\end{aligned}" data-display="1">\begin{aligned}
+\hat{\boldsymbol{y}}=\operatorname{proj}_{W}\boldsymbol{y}&amp;=\frac{\boldsymbol{y}\cdot \boldsymbol{u_{1}}}{\boldsymbol{u_{1}}\cdot \boldsymbol{u_{1}}}\boldsymbol{u_{1}}+
+
+\frac{\boldsymbol{y}\cdot \boldsymbol{u_{2}}}{\boldsymbol{u_{2}}\cdot \boldsymbol{u_{2}}}\boldsymbol{u_{2}}\dots +
+
+\frac{\boldsymbol{y}\cdot \boldsymbol{u_{p}}}{\boldsymbol{u_{p}}\cdot \boldsymbol{u_{p}}}\boldsymbol{u_{p}}\\ \\
+&amp;=\operatorname{proj}_{\boldsymbol{u_{1}}}\boldsymbol{y}+\operatorname{proj}_{\boldsymbol{u_{2}}}\boldsymbol{y}\dots +\operatorname{proj}_{\boldsymbol{u_{p}}}\boldsymbol{y}\\ \\
+\boldsymbol{z}&amp;=\boldsymbol{y}-\boldsymbol{\hat{y}}
+\end{aligned}</div>
+<p>此即为类比于"线面垂直"的正交投影. 实际上这个所谓"正交基"也可以是一些相互正交且直和为 <span class="math" data-tex="W">W</span> 的子空间, 公式带进去仍然是一样的:</p>
+<div class="math-block" data-tex="\hat{\boldsymbol{y}}=\operatorname{proj}_{W}\boldsymbol{y}=\operatorname{proj}_{\boldsymbol{W_{1}}}\boldsymbol{y}+\operatorname{proj}_{\boldsymbol{W_{2}}}\boldsymbol{y}\dots +\operatorname{proj}_{\boldsymbol{W_{q}}}\boldsymbol{y}" data-display="1">\hat{\boldsymbol{y}}=\operatorname{proj}_{W}\boldsymbol{y}=\operatorname{proj}_{\boldsymbol{W_{1}}}\boldsymbol{y}+\operatorname{proj}_{\boldsymbol{W_{2}}}\boldsymbol{y}\dots +\operatorname{proj}_{\boldsymbol{W_{q}}}\boldsymbol{y}</div>
+<h3 id="96-标准正交基">9.6 标准正交基<a class="anchor" href="#96-标准正交基" aria-label="Link to section">#</a></h3>
+<p>在二维和三维空间中, 我们使用的坐标系一般都是两两垂直的单位向量坐标系. 而在其他线性空间中, 又怎么定义它呢?</p>
+<h4 id="961-kronecker-delta8">9.6.1 Kronecker Delta<sup class="footnote" id="fnref-8"><a href="#fn-8">8</a></sup><a class="anchor" href="#961-kronecker-delta8" aria-label="Link to section">#</a></h4>
+<p>Kronecker 符号的定义是:</p>
+<div class="math-block" data-tex="\delta_{ij} =
+\begin{cases}
+1 &amp; \text{if } i = j \\\\
+0 &amp; \text{if } i \ne j
+\end{cases}" data-display="1">\delta_{ij} =
+\begin{cases}
+1 &amp; \text{if } i = j \\\\
+0 &amp; \text{if } i \ne j
+\end{cases}</div>
+<h4 id="962-标准正交基的定义">9.6.2 标准正交基的定义<a class="anchor" href="#962-标准正交基的定义" aria-label="Link to section">#</a></h4>
+<p>在 <span class="math" data-tex="\mathbb{R}^n">\mathbb{R}^n</span> 或 <span class="math" data-tex="\mathbb{C}^n">\mathbb{C}^n</span> 中, 向量组构成一组标准正交基 <span class="math" data-tex="\{ \boldsymbol{e}_1, \boldsymbol{e}_2, \dots, \boldsymbol{e}_n \}">\{ \boldsymbol{e}_1, \boldsymbol{e}_2, \dots, \boldsymbol{e}_n \}</span> 当且仅当 ：</p>
+<div class="math-block" data-tex="\langle \boldsymbol{e}_i, \boldsymbol{e}_j \rangle = \delta_{ij}" data-display="1">\langle \boldsymbol{e}_i, \boldsymbol{e}_j \rangle = \delta_{ij}</div>
+<p>且<span class="math math-block" data-tex="|\boldsymbol{e}_{i}|=1" data-display="1">|\boldsymbol{e}_{i}|=1</span></p>
+<h4 id="963-标准正交基的优越性">9.6.3 标准正交基的优越性<a class="anchor" href="#963-标准正交基的优越性" aria-label="Link to section">#</a></h4>
+<div class="math-block" data-tex="\textbf{標准正交基確有優越之處 !}" data-display="1">\textbf{標准正交基確有優越之處 !}</div>
+<ol><li>坐标计算简单, 系数 <span class="math" data-tex="c_i = \langle\boldsymbol{v}, \boldsymbol{e}_i\rangle">c_i = \langle\boldsymbol{v}, \boldsymbol{e}_i\rangle</span>, 即为 <span class="math" data-tex="\boldsymbol{v}">\boldsymbol{v}</span> 在 <span class="math" data-tex="\boldsymbol{e}_i">\boldsymbol{e}_i</span> 方向的投影长度. 无需像其他基一样计算复杂的线性方程组.</li><li>由此, 在坐标之下的各种内积定义量也简单. 比如, 模长和角度 (余弦相似度) 等.</li><li>便于求对应矩阵的逆.</li></ol>
+<h3 id="97-正交矩阵">9.7 正交矩阵<a class="anchor" href="#97-正交矩阵" aria-label="Link to section">#</a></h3>
+<h4 id="971-正交矩阵定义">9.7.1 正交矩阵定义<a class="anchor" href="#971-正交矩阵定义" aria-label="Link to section">#</a></h4>
+<p>若 <span class="math math-block" data-tex="A=A^T" data-display="1">A=A^T</span>则称 <span class="math" data-tex="A">A</span> 是一个正交阵.</p>
+<p>这样的矩阵有单位正交列, 且:</p>
+<ol><li>单位阵是正交方阵.</li><li>若 <span class="math" data-tex="A">A</span>, <span class="math" data-tex="B">B</span> 正交, 则 <span class="math" data-tex="AB">AB</span> 也正交.</li><li>若 <span class="math" data-tex="A">A</span> 正交, <span class="math" data-tex="A^T=A^{-1}">A^T=A^{-1}</span>, 也正交.</li><li><span class="math" data-tex="\det A=\pm 1">\det A=\pm 1</span>.</li><li>其特征值的复数模长为 <span class="math" data-tex="1">1</span>.</li></ol>
+<h4 id="972-正交阵乘向量的性质">9.7.2 正交阵乘向量的性质<a class="anchor" href="#972-正交阵乘向量的性质" aria-label="Link to section">#</a></h4>
+<ol><li>保模长:<span class="math math-block" data-tex="|U\boldsymbol{x}|=|\boldsymbol{x}|" data-display="1">|U\boldsymbol{x}|=|\boldsymbol{x}|</span></li><li>保内积:<span class="math math-block" data-tex="\langle Ux,Uy  \rangle =\langle x,y  \rangle" data-display="1">\langle Ux,Uy  \rangle =\langle x,y  \rangle </span></li></ol>
+<h3 id="98-gram-schmidt-正交化">9.8 Gram-Schmidt 正交化<a class="anchor" href="#98-gram-schmidt-正交化" aria-label="Link to section">#</a></h3>
+<p>既然正交基有如此好的性质, 那我们该如何从一个子空间的一般基里得到一个正交基呢? Gram-Schmidt 正交化正是一种在内积空间中, 将一组线性无关的向量转化为一组正交 (正交归一) 向量的过程.</p>
+<p>先给定初始条件: 有一组线性无关的向量组</p>
+<div class="math-block" data-tex="\{\boldsymbol{v}_1, \boldsymbol{v}_2, \dots, \boldsymbol{v}_n\} \subset \mathbb{R}^m" data-display="1">\{\boldsymbol{v}_1, \boldsymbol{v}_2, \dots, \boldsymbol{v}_n\} \subset \mathbb{R}^m</div>
+<p>我们希望从中构造出一组正交向量组, 并且保持其张成子空间不变.</p>
+<div class="math-block" data-tex="\{\boldsymbol{u}_1, \boldsymbol{u}_2, \dots, \boldsymbol{u}_n\}" data-display="1">\{\boldsymbol{u}_1, \boldsymbol{u}_2, \dots, \boldsymbol{u}_n\}</div>
+<h4 id="981-步骤">9.8.1 步骤:<a class="anchor" href="#981-步骤" aria-label="Link to section">#</a></h4>
+<ol><li>初始化第一个向量：<span class="math math-block" data-tex="\boldsymbol{u}_1 = \boldsymbol{v}_1" data-display="1">\boldsymbol{u}_1 = \boldsymbol{v}_1</span></li><li>对于第 <span class="math" data-tex="k">k</span> 个向量 (<span class="math" data-tex="k \ge 2">k \ge 2</span>), 从 <span class="math" data-tex="\boldsymbol{v}_k">\boldsymbol{v}_k</span> 中减去它在之前所有 <span class="math" data-tex="\boldsymbol{u}_i">\boldsymbol{u}_i</span> 上的投影:</li></ol>
+<div class="math-block" data-tex="\begin{aligned}
+\boldsymbol{u}_k = \boldsymbol{v}_k - \sum_{j=1}^{k-1} \mathrm{proj}_{\boldsymbol{u}_j} \boldsymbol{v}_k
+\\
+\mathrm{proj}_{\boldsymbol{u}_j} \boldsymbol{v}_k = \frac{\boldsymbol{v}_k\cdot \boldsymbol{u}_j }{\boldsymbol{u}_j\cdot \boldsymbol{u}_j} \boldsymbol{u}_j
+\end{aligned}" data-display="1">\begin{aligned}
+\boldsymbol{u}_k = \boldsymbol{v}_k - \sum_{j=1}^{k-1} \mathrm{proj}_{\boldsymbol{u}_j} \boldsymbol{v}_k
+\\
+\mathrm{proj}_{\boldsymbol{u}_j} \boldsymbol{v}_k = \frac{\boldsymbol{v}_k\cdot \boldsymbol{u}_j }{\boldsymbol{u}_j\cdot \boldsymbol{u}_j} \boldsymbol{u}_j
+\end{aligned}</div>
+<p>到此步骤已经完成正交化.</p>
+<ol start="3"><li>若要构造单位正交阵, 若需要, 可以将每个 <span class="math" data-tex="\boldsymbol{u}_k">\boldsymbol{u}_k</span> 单位化:<span class="math math-block" data-tex="\boldsymbol{e}_k = \frac{\boldsymbol{u}_k}{\|\boldsymbol{u}_k\|}" data-display="1">\boldsymbol{e}_k = \frac{\boldsymbol{u}_k}{\|\boldsymbol{u}_k\|}</span></li></ol>
+<h4 id="982-理解">9.8.2 理解<a class="anchor" href="#982-理解" aria-label="Link to section">#</a></h4>
+<p>每次处理一个新的向量时, 我们从它身上"剔除"掉它在已构造出的正交子空间中的部分. 因而, 最终保留下来的部分就是和已有向量正交的那一部分. 每次构造出的新向量都和"子子空间"正交, 其自己又和子子空间构成新的子子空间...</p>
+<h3 id="99-最小二乘解">9.9 最小二乘解<a class="anchor" href="#99-最小二乘解" aria-label="Link to section">#</a></h3>
+<p>我们常会遇到以下一个问题: 我们希望找出使得</p>
+<div class="math-block" data-tex="|\boldsymbol{b}-A\boldsymbol{x}|" data-display="1">|\boldsymbol{b}-A\boldsymbol{x}|</div>
+<p>尽量小的 <span class="math" data-tex="\boldsymbol{x}">\boldsymbol{x}</span>. 我们把这个解叫做 <span class="math" data-tex="\boldsymbol{\hat{x}}">\boldsymbol{\hat{x}}</span>, 即方程的最小二乘解.</p>
+<h4 id="991-引理">9.9.1 引理<a class="anchor" href="#991-引理" aria-label="Link to section">#</a></h4>
+<p><span class="math" data-tex="\boldsymbol{v}">\boldsymbol{v}</span> 与 <span class="math" data-tex="A">A</span> 的列空间正交的充要条件是:</p>
+<div class="math-block" data-tex="A^T \boldsymbol{x}=\boldsymbol{0}" data-display="1">A^T \boldsymbol{x}=\boldsymbol{0}</div>
+<h4 id="992-推导">9.9.2 推导<a class="anchor" href="#992-推导" aria-label="Link to section">#</a></h4>
+<p>取</p>
+<div class="math-block" data-tex="\boldsymbol{\hat{b}}=\operatorname{proj}_{\operatorname{Col}A}\boldsymbol{b}" data-display="1">\boldsymbol{\hat{b}}=\operatorname{proj}_{\operatorname{Col}A}\boldsymbol{b}</div>
+<p>可知, <span class="math" data-tex="\boldsymbol{\hat{b}}\in \operatorname{Col}A">\boldsymbol{\hat{b}}\in \operatorname{Col}A</span>, 下列方程一定有解:</p>
+<div class="math-block" data-tex="A\boldsymbol{\hat{x}}=\boldsymbol{\hat{b}}" data-display="1">A\boldsymbol{\hat{x}}=\boldsymbol{\hat{b}}</div>
+<p>故由于 <span class="math" data-tex="\boldsymbol{b}-\boldsymbol{\hat{b}}">\boldsymbol{b}-\boldsymbol{\hat{b}}</span> 和 <span class="math" data-tex="\operatorname{Col}A">\operatorname{Col}A</span> 正交, 可以知道:</p>
+<div class="math-block" data-tex="A^T(\boldsymbol{b}-A\boldsymbol{\boldsymbol{\hat{x}}})=0" data-display="1">A^T(\boldsymbol{b}-A\boldsymbol{\boldsymbol{\hat{x}}})=0</div>
+<p>也即:</p>
+<div class="math-block" data-tex="A^TA\boldsymbol{\hat{x}}=A^T\boldsymbol{b}" data-display="1">A^TA\boldsymbol{\hat{x}}=A^T\boldsymbol{b}</div>
+<p>这称作 <span class="math" data-tex="A\boldsymbol{x}=\boldsymbol{b}">A\boldsymbol{x}=\boldsymbol{b}</span> 的法方程.</p>
+<hr>
+<h2 id="10-实对称矩阵">10 实对称矩阵<a class="anchor" href="#10-实对称矩阵" aria-label="Link to section">#</a></h2>
+<p>我们知道, 相似矩阵实际上是相同线性变换在不同视角下的变化. 既然已经学了正交矩阵, 我们不禁要问, 正交矩阵所对应的线性变换是什么样的 ?</p>
+<h3 id="101-正交变换">10.1 正交变换<a class="anchor" href="#101-正交变换" aria-label="Link to section">#</a></h3>
+<p>正交矩阵对应的线性变换叫正交变换, 我们已经在上一章中学到了其对向量的作用. 但我们并未从线性变换的视角解读. 实际上, 我们留在了这里解读.</p>
+<ul><li><strong>矩阵视角</strong>:</li></ul>
+<p>满足 <span class="math" data-tex="Q^TQ = I">Q^TQ = I</span>.</p>
+<ul><li><strong>基变换视角</strong>:</li></ul>
+<p>对一组两两垂直的单位基进行加权.</p>
+<ul><li><strong>几何视角</strong>:</li></ul>
+<p>正交变换对应的是欧几里得空间中的旋转和反射. 正交变换保持了距离, 角度, 面积, 体积 (行列式) 等. 其他性质, 详见上一章.</p>
+<h3 id="102-对称矩阵谱定理">10.2 对称矩阵谱定理<a class="anchor" href="#102-对称矩阵谱定理" aria-label="Link to section">#</a></h3>
+<p>矩阵的特征值有时称为矩阵的<strong>谱</strong>.</p>
+<h4 id="1021-特征值均为实数">10.2.1 特征值均为实数<a class="anchor" href="#1021-特征值均为实数" aria-label="Link to section">#</a></h4>
+<p>设 <span class="math" data-tex="A">A</span> 是一个 <span class="math" data-tex="n \times n">n \times n</span> 的实对称矩阵，<span class="math" data-tex="\boldsymbol{v}">\boldsymbol{v}</span> 是其一个特征向量, 对应特征值 <span class="math" data-tex="\lambda">\lambda</span>, 即:</p>
+<div class="math-block" data-tex="A\boldsymbol{v} = \lambda \boldsymbol{v}" data-display="1">A\boldsymbol{v} = \lambda \boldsymbol{v}</div>
+<p>和共轭转置取内积, 得:</p>
+<div class="math-block" data-tex="\boldsymbol{v}^H A \boldsymbol{v} = \lambda \boldsymbol{v}^H \boldsymbol{v}" data-display="1">\boldsymbol{v}^H A \boldsymbol{v} = \lambda \boldsymbol{v}^H \boldsymbol{v}</div>
+<p>因为 <span class="math" data-tex="A">A</span> 是实对称矩阵, 满足 <span class="math" data-tex="A = A^T = A^H">A = A^T = A^H</span>, 所以有:</p>
+<div class="math-block" data-tex="\boldsymbol{v}^H A \boldsymbol{v} = (A \boldsymbol{v})^H \boldsymbol{v} = (\lambda \boldsymbol{v})^H \boldsymbol{v} = \bar{\lambda} \boldsymbol{v}^H \boldsymbol{v}" data-display="1">\boldsymbol{v}^H A \boldsymbol{v} = (A \boldsymbol{v})^H \boldsymbol{v} = (\lambda \boldsymbol{v})^H \boldsymbol{v} = \bar{\lambda} \boldsymbol{v}^H \boldsymbol{v}</div>
+<p>因此:</p>
+<div class="math-block" data-tex="\lambda \boldsymbol{v}^H \boldsymbol{v} = \bar{\lambda} \boldsymbol{v}^H \boldsymbol{v}" data-display="1">\lambda \boldsymbol{v}^H \boldsymbol{v} = \bar{\lambda} \boldsymbol{v}^H \boldsymbol{v}</div>
+<p>若 <span class="math" data-tex="\boldsymbol{v} \ne 0">\boldsymbol{v} \ne 0</span>, 则 <span class="math" data-tex="\boldsymbol{v}^H \boldsymbol{v} &gt; 0">\boldsymbol{v}^H \boldsymbol{v} &gt; 0</span>, 可得:</p>
+<div class="math-block" data-tex="\lambda = \bar{\lambda}" data-display="1">\lambda = \bar{\lambda}</div>
+<p>即: <span class="math" data-tex="\lambda">\lambda</span> 为实数.</p>
+<h4 id="1022-几何重数等于代数重数">10.2.2 几何重数等于代数重数<a class="anchor" href="#1022-几何重数等于代数重数" aria-label="Link to section">#</a></h4>
+<h4 id="1023-不同特征值对应的向量两两正交">10.2.3 不同特征值对应的向量两两正交<a class="anchor" href="#1023-不同特征值对应的向量两两正交" aria-label="Link to section">#</a></h4>
+<p>设 <span class="math" data-tex="A">A</span> 是实对称矩阵, <span class="math" data-tex="\boldsymbol{v}_1">\boldsymbol{v}_1</span>, <span class="math" data-tex="\boldsymbol{v}_2">\boldsymbol{v}_2</span> 是 <span class="math" data-tex="A">A</span> 的两个特征向量, 对应特征值 <span class="math" data-tex="\lambda_1 \ne \lambda_2">\lambda_1 \ne \lambda_2</span>, 则:</p>
+<div class="math-block" data-tex="A \boldsymbol{v}_1 = \lambda_1 \boldsymbol{v}_1,\quad A \boldsymbol{v}_2 = \lambda_2 \boldsymbol{v}_2" data-display="1">A \boldsymbol{v}_1 = \lambda_1 \boldsymbol{v}_1,\quad A \boldsymbol{v}_2 = \lambda_2 \boldsymbol{v}_2</div>
+<p>考虑对 <span class="math" data-tex="\boldsymbol{v_{2}}">\boldsymbol{v_{2}}</span> 取内积:</p>
+<div class="math-block" data-tex="\boldsymbol{v}_2^T A \boldsymbol{v}_1 = \boldsymbol{v}_2^T \lambda_1 \boldsymbol{v}_1 = \lambda_1 \boldsymbol{v}_2^T \boldsymbol{v}_1" data-display="1">\boldsymbol{v}_2^T A \boldsymbol{v}_1 = \boldsymbol{v}_2^T \lambda_1 \boldsymbol{v}_1 = \lambda_1 \boldsymbol{v}_2^T \boldsymbol{v}_1</div>
+<p>另一方面, 因 <span class="math" data-tex="A">A</span> 对称:</p>
+<div class="math-block" data-tex="\boldsymbol{v}_2^T A \boldsymbol{v}_1 = (A \boldsymbol{v}_2)^T \boldsymbol{v}_1 = (\lambda_2 \boldsymbol{v}_2)^T \boldsymbol{v}_1 = \lambda_2 \boldsymbol{v}_2^T \boldsymbol{v}_1" data-display="1">\boldsymbol{v}_2^T A \boldsymbol{v}_1 = (A \boldsymbol{v}_2)^T \boldsymbol{v}_1 = (\lambda_2 \boldsymbol{v}_2)^T \boldsymbol{v}_1 = \lambda_2 \boldsymbol{v}_2^T \boldsymbol{v}_1</div>
+<p>综上两式:</p>
+<div class="math-block" data-tex="\lambda_1 \boldsymbol{v}_2^T \boldsymbol{v}_1 = \lambda_2 \boldsymbol{v}_2^T \boldsymbol{v}_1" data-display="1">\lambda_1 \boldsymbol{v}_2^T \boldsymbol{v}_1 = \lambda_2 \boldsymbol{v}_2^T \boldsymbol{v}_1</div>
+<p>因 <span class="math" data-tex="\lambda_1 \ne \lambda_2">\lambda_1 \ne \lambda_2</span>, 可得:</p>
+<div class="math-block" data-tex="\boldsymbol{v}_2^T \boldsymbol{v}_1 = 0" data-display="1">\boldsymbol{v}_2^T \boldsymbol{v}_1 = 0</div>
+<p>即 <span class="math" data-tex="\boldsymbol{v}_1">\boldsymbol{v}_1</span> 与 <span class="math" data-tex="\boldsymbol{v}_2">\boldsymbol{v}_2</span> 正交. 由于任意性, 任意两个特征值不同的向量都正交.</p>
+<h3 id="103-正交对角化">10.3 正交对角化<a class="anchor" href="#103-正交对角化" aria-label="Link to section">#</a></h3>
+<p>由上可知: 任意阶实矩阵都可正交对角化.</p>
+<h4 id="1031-定义">10.3.1 定义<a class="anchor" href="#1031-定义" aria-label="Link to section">#</a></h4>
+<p>设 <span class="math" data-tex="A">A</span> 是一个 <span class="math" data-tex="n \times n">n \times n</span> 的实对称矩阵, 则 <span class="math" data-tex="A">A</span> 可以<strong>正交对角化</strong>, 即存在一个正交矩阵 <span class="math" data-tex="Q">Q</span> 和一个实对角矩阵 <span class="math" data-tex="\Lambda">\Lambda</span>, 使得:</p>
+<div class="math-block" data-tex="A = Q \Lambda Q^T" data-display="1">A = Q \Lambda Q^T</div>
+<p>其中:</p>
+<ul><li><span class="math" data-tex="Q">Q</span> 的列是 <span class="math" data-tex="A">A</span> 的一组单位正交特征向量;</li><li><span class="math" data-tex="\Lambda">\Lambda</span> 是对角矩阵, 其对角元是 <span class="math" data-tex="A">A</span> 的特征值们.</li></ul>
+<h4 id="1032-理解">10.3.2 理解<a class="anchor" href="#1032-理解" aria-label="Link to section">#</a></h4>
+<p>设 <span class="math" data-tex="A = Q \Lambda Q^T">A = Q \Lambda Q^T</span>, 其中 <span class="math" data-tex="A">A</span> 是实对称矩阵, <span class="math" data-tex="Q">Q</span> 是正交矩阵, <span class="math" data-tex="\Lambda">\Lambda</span> 是实对角矩阵.</p>
+<ul><li><span class="math" data-tex="Q^T">Q^T</span>：将原坐标系旋转到特征向量构成的新坐标系.</li><li><span class="math" data-tex="\Lambda">\Lambda</span>：在新坐标系中, 按特征值进行拉伸或压缩.</li><li><span class="math" data-tex="Q">Q</span>：将变换后的结果再旋转回原坐标系.</li></ul>
+<p>正交对角化相当于在适当的正交坐标系中, 对空间进行轴向缩放, 再转回原来的坐标系.</p>
+<h4 id="1033-谱分解">10.3.3 谱分解<a class="anchor" href="#1033-谱分解" aria-label="Link to section">#</a></h4>
+<p>设 <span class="math" data-tex="A">A</span> 是一个 <span class="math" data-tex="n \times n">n \times n</span> 的实对称矩阵, 具有如下特征分解:</p>
+<ul><li>特征值: <span class="math" data-tex="\lambda_1, \lambda_2, \dots, \lambda_n">\lambda_1, \lambda_2, \dots, \lambda_n</span>.</li><li>单位正交特征向量: <span class="math" data-tex="\boldsymbol{v}_1, \boldsymbol{v}_2, \dots, \boldsymbol{v}_n">\boldsymbol{v}_1, \boldsymbol{v}_2, \dots, \boldsymbol{v}_n</span>.</li></ul>
+<p>也即, <span class="math" data-tex="A">A</span> 可以正交分解为:</p>
+<div class="math-block" data-tex="A=PDP^T=
+\begin{bmatrix}
+\boldsymbol{u_{1}}&amp;\boldsymbol{u_{2}}&amp;\dots&amp;\boldsymbol{u_{n}}
+\end{bmatrix}
+\begin{bmatrix}
+\lambda_1 &amp; 0 &amp; \cdots &amp; 0 \\
+0 &amp; \lambda_2 &amp; \cdots &amp; 0 \\
+\vdots &amp; \vdots &amp; \ddots &amp; \vdots \\
+0 &amp; 0 &amp; \cdots &amp; \lambda_n
+\end{bmatrix}
+\begin{bmatrix}
+\boldsymbol{u_{1}}\\
+\boldsymbol{u_{2}} \\
+\vdots\\
+\boldsymbol{u_{n}}\\
+\end{bmatrix}" data-display="1">A=PDP^T=
+\begin{bmatrix}
+\boldsymbol{u_{1}}&amp;\boldsymbol{u_{2}}&amp;\dots&amp;\boldsymbol{u_{n}}
+\end{bmatrix}
+\begin{bmatrix}
+\lambda_1 &amp; 0 &amp; \cdots &amp; 0 \\
+0 &amp; \lambda_2 &amp; \cdots &amp; 0 \\
+\vdots &amp; \vdots &amp; \ddots &amp; \vdots \\
+0 &amp; 0 &amp; \cdots &amp; \lambda_n
+\end{bmatrix}
+\begin{bmatrix}
+\boldsymbol{u_{1}}\\
+\boldsymbol{u_{2}} \\
+\vdots\\
+\boldsymbol{u_{n}}\\
+\end{bmatrix}</div>
+<p>则 <span class="math" data-tex="A">A</span> 可以表示为：</p>
+<div class="math-block" data-tex="A = \lambda_1 \boldsymbol{v}_1 \boldsymbol{v}_1^T + \lambda_2 \boldsymbol{v}_2 \boldsymbol{v}_2^T + \cdots + \lambda_n \boldsymbol{v}_n \boldsymbol{v}_n^T" data-display="1">A = \lambda_1 \boldsymbol{v}_1 \boldsymbol{v}_1^T + \lambda_2 \boldsymbol{v}_2 \boldsymbol{v}_2^T + \cdots + \lambda_n \boldsymbol{v}_n \boldsymbol{v}_n^T</div>
+<p>这就是矩阵的谱分解.</p>
+<h3 id="104-酉空间">10.4 酉空间<a class="anchor" href="#104-酉空间" aria-label="Link to section">#</a></h3>
+<p>这是正交矩阵在复数空间的推广. 为了了解它, 我们必须先定义复数空间的内积.</p>
+<h4 id="1041-复数内积">10.4.1 复数内积<a class="anchor" href="#1041-复数内积" aria-label="Link to section">#</a></h4>
+<p>给定两个复向量, 其内积定义为:</p>
+<div class="math-block" data-tex="\langle \boldsymbol{x}, \boldsymbol{y} \rangle = \sum_{i=1}^{n} \overline{x_i} y_i = \boldsymbol{x}^H \boldsymbol{y}" data-display="1">\langle \boldsymbol{x}, \boldsymbol{y} \rangle = \sum_{i=1}^{n} \overline{x_i} y_i = \boldsymbol{x}^H \boldsymbol{y}</div>
+<p>复内积满足以下几个性质：</p>
+<ol><li><strong>共轭对称性</strong>: <span class="math" data-tex="\langle \boldsymbol{x}, \boldsymbol{y} \rangle = \overline{\langle \boldsymbol{y}, \boldsymbol{x} \rangle}">\langle \boldsymbol{x}, \boldsymbol{y} \rangle = \overline{\langle \boldsymbol{y}, \boldsymbol{x} \rangle}</span></li><li><strong>共轭线性性</strong>: 不举例.</li><li><strong>正定性</strong>: <span class="math" data-tex="\langle \boldsymbol{x}, \boldsymbol{x} \rangle \ge 0">\langle \boldsymbol{x}, \boldsymbol{x} \rangle \ge 0</span>, 等号成立当且仅当 <span class="math" data-tex="\boldsymbol{x} = \boldsymbol{0}">\boldsymbol{x} = \boldsymbol{0}</span>.</li></ol>
+<p>总之, 我们可以就此定义很多内积量</p>
+<h4 id="1042-酉矩阵">10.4.2 酉矩阵<a class="anchor" href="#1042-酉矩阵" aria-label="Link to section">#</a></h4>
+<p>一个复矩阵 <span class="math" data-tex="U \in \mathbb{C}^{n \times n}">U \in \mathbb{C}^{n \times n}</span> 是<strong>酉矩阵</strong>, 当且仅当:</p>
+<div class="math-block" data-tex="U^H U = UU^H = I" data-display="1">U^H U = UU^H = I</div>
+<h4 id="1043-酉矩阵的性质">10.4.3 酉矩阵的性质<a class="anchor" href="#1043-酉矩阵的性质" aria-label="Link to section">#</a></h4>
+<ul><li><span class="math" data-tex="\overline{A}">\overline{A}</span>, <span class="math" data-tex="A^T">A^T</span>, <span class="math" data-tex="A^{-1}">A^{-1}</span> 都是酉方阵.</li><li>保模长: 即 <span class="math" data-tex="|U\boldsymbol{x}| = |\boldsymbol{x}|">|U\boldsymbol{x}| = |\boldsymbol{x}|</span>.</li><li>保内积: <span class="math" data-tex="\langle U\boldsymbol{x}, U\boldsymbol{y} \rangle = \langle \boldsymbol{x}, \boldsymbol{y} \rangle">\langle U\boldsymbol{x}, U\boldsymbol{y} \rangle = \langle \boldsymbol{x}, \boldsymbol{y} \rangle</span>.</li><li>特征值模长为 <span class="math" data-tex="1">1</span>.</li><li>列 (或行) 向量两两正交且模长为 <span class="math" data-tex="1">1</span>.</li></ul>
+<h4 id="1044-酉对角化">10.4.4 酉对角化<a class="anchor" href="#1044-酉对角化" aria-label="Link to section">#</a></h4>
+<p>Hermitian 矩阵是形如 <span class="math" data-tex="A^H=A">A^H=A</span> 的矩阵. 存在酉矩阵 <span class="math" data-tex="U">U</span>, 使得</p>
+<div class="math-block" data-tex="U^HAU=\mathrm{diag}(\lambda_{1},\lambda_{2}\dots ,\lambda_{n})" data-display="1">U^HAU=\mathrm{diag}(\lambda_{1},\lambda_{2}\dots ,\lambda_{n})</div>
+<p>其中 <span class="math" data-tex="\lambda_i">\lambda_i</span> 为实数. 即:</p>
+<ul><li>Hermitian 矩阵的特征值均为实数.</li><li>可酉对角化.</li></ul>
+<hr>
+<h2 id="11-实二次型">11 实二次型<a class="anchor" href="#11-实二次型" aria-label="Link to section">#</a></h2>
+<h3 id="111-定义">11.1 定义<a class="anchor" href="#111-定义" aria-label="Link to section">#</a></h3>
+<p>设 <span class="math" data-tex="A \in \mathbb{R}^{n \times n}">A \in \mathbb{R}^{n \times n}</span> 是一个实对称矩阵, <span class="math" data-tex="\boldsymbol{x} \in \mathbb{R}^n">\boldsymbol{x} \in \mathbb{R}^n</span> 是列向量 ,则对应的实二次型定义为:</p>
+<div class="math-block" data-tex="Q(\boldsymbol{x}) = \boldsymbol{x}^T A \boldsymbol{x}" data-display="1">Q(\boldsymbol{x}) = \boldsymbol{x}^T A \boldsymbol{x}</div>
+<p>其中, 若 <span class="math" data-tex="\boldsymbol{x} = (\boldsymbol{x_{1}},\boldsymbol{x_{2}}\dots ,\boldsymbol{x_{n}})">\boldsymbol{x} = (\boldsymbol{x_{1}},\boldsymbol{x_{2}}\dots ,\boldsymbol{x_{n}})</span>, 则:</p>
+<div class="math-block" data-tex="Q(\boldsymbol{x}) = \sum_{i=1}^{n} \sum_{j=1}^{n} a_{ij} x_i x_j" data-display="1">Q(\boldsymbol{x}) = \sum_{i=1}^{n} \sum_{j=1}^{n} a_{ij} x_i x_j</div>
+<p>因为 <span class="math" data-tex="A">A</span> 是对称矩阵, 交叉项 (如 <span class="math" data-tex="x_i x_j">x_i x_j</span>) 可以合并成一项, 系数为 <span class="math" data-tex="2a_{ij}">2a_{ij}</span>. 矩阵的秩称为二次型的秩.</p>
+<p>直观理解二次型的方式就是, 如下想象:</p>
+<div class="math-block" data-tex="\begin{array}{c|ccccc}
+&amp; x_1 &amp; x_2 &amp; x_3 &amp; \cdots &amp; x_n \\
+\hline
+x_1 &amp; a_{11} &amp; a_{12} &amp; a_{13} &amp; \cdots &amp; a_{1n} \\
+x_2 &amp; a_{21} &amp; a_{22} &amp; a_{23} &amp; \cdots &amp; a_{2n} \\
+x_3 &amp; a_{31} &amp; a_{32} &amp; a_{33} &amp; \cdots &amp; a_{3n} \\
+\vdots &amp; \vdots &amp; \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\
+x_n &amp; a_{n1} &amp; a_{n2} &amp; a_{n3} &amp; \cdots &amp; a_{nn}
+\end{array}" data-display="1">\begin{array}{c|ccccc}
+&amp; x_1 &amp; x_2 &amp; x_3 &amp; \cdots &amp; x_n \\
+\hline
+x_1 &amp; a_{11} &amp; a_{12} &amp; a_{13} &amp; \cdots &amp; a_{1n} \\
+x_2 &amp; a_{21} &amp; a_{22} &amp; a_{23} &amp; \cdots &amp; a_{2n} \\
+x_3 &amp; a_{31} &amp; a_{32} &amp; a_{33} &amp; \cdots &amp; a_{3n} \\
+\vdots &amp; \vdots &amp; \vdots &amp; \vdots &amp; \ddots &amp; \vdots \\
+x_n &amp; a_{n1} &amp; a_{n2} &amp; a_{n3} &amp; \cdots &amp; a_{nn}
+\end{array}</div>
+<h3 id="112-相合变换">11.2 相合变换<a class="anchor" href="#112-相合变换" aria-label="Link to section">#</a></h3>
+<h4 id="1121-定义">11.2.1 定义<a class="anchor" href="#1121-定义" aria-label="Link to section">#</a></h4>
+<p>设 <span class="math" data-tex="A, B \in \mathbb{R}^{n \times n}">A, B \in \mathbb{R}^{n \times n}</span> 是两个实对称矩阵, 如果存在一个<strong>可逆矩阵</strong> <span class="math" data-tex="P">P</span>, 使得:</p>
+<div class="math-block" data-tex="B = P^T A P" data-display="1">B = P^T A P</div>
+<p>则称 <span class="math" data-tex="A">A</span> 与 <span class="math" data-tex="B">B</span> <strong>相合</strong>. 注意到, 相合关系具有自反性, 对称性, 传递性, 因此其为一种等价关系.</p>
+<h3 id="113-二次型化简">11.3 二次型化简<a class="anchor" href="#113-二次型化简" aria-label="Link to section">#</a></h3>
+<h4 id="1131-标准型">11.3.1 标准型<a class="anchor" href="#1131-标准型" aria-label="Link to section">#</a></h4>
+<p>设原始二次型为</p>
+<div class="math-block" data-tex="Q(\boldsymbol{x}) = \boldsymbol{x}^T A \boldsymbol{x}" data-display="1">Q(\boldsymbol{x}) = \boldsymbol{x}^T A \boldsymbol{x}</div>
+<p>我们作变量代换</p>
+<div class="math-block" data-tex="\boldsymbol{x} = P \boldsymbol{y}" data-display="1">\boldsymbol{x} = P \boldsymbol{y}</div>
+<p>将 <span class="math" data-tex="Q">Q</span> 化为</p>
+<div class="math-block" data-tex="\begin{aligned}
+Q(\boldsymbol{x}) &amp;= \boldsymbol{x}^T(P^TDP)\boldsymbol{x}\\
+&amp;=(P\boldsymbol{x})^TD(P\boldsymbol{x})\\
+&amp;=\boldsymbol{y}^T D \boldsymbol{y} \\
+&amp;= \lambda_1 y_1^2 + \lambda_2 y_2^2 + \cdots + \lambda_n y_n^2
+\end{aligned}" data-display="1">\begin{aligned}
+Q(\boldsymbol{x}) &amp;= \boldsymbol{x}^T(P^TDP)\boldsymbol{x}\\
+&amp;=(P\boldsymbol{x})^TD(P\boldsymbol{x})\\
+&amp;=\boldsymbol{y}^T D \boldsymbol{y} \\
+&amp;= \lambda_1 y_1^2 + \lambda_2 y_2^2 + \cdots + \lambda_n y_n^2
+\end{aligned}</div>
+<p>其中 <span class="math" data-tex="D">D</span> 是对角矩阵.</p>
+<h4 id="1132-配平方法">11.3.2 配平方法<a class="anchor" href="#1132-配平方法" aria-label="Link to section">#</a></h4>
+<p>通过配方法变换变量 <span class="math" data-tex="(x_1, \dots, x_n) \rightarrow (y_1, \dots, y_n)">(x_1, \dots, x_n) \rightarrow (y_1, \dots, y_n)</span>，使得：</p>
+<div class="math-block" data-tex="Q(x_1, \dots, x_n) = \lambda_1 y_1^2 + \lambda_2 y_2^2 + \cdots + \lambda_n y_n^2" data-display="1">Q(x_1, \dots, x_n) = \lambda_1 y_1^2 + \lambda_2 y_2^2 + \cdots + \lambda_n y_n^2</div>
+<p>步骤为:</p>
+<ol><li>按照变量顺序逐个配平方;</li><li>每次用线性代换消去该变量与后面变量的交叉项, 使得整个后面的式子不存在这一项;</li><li>反复操作, 直到只剩平方项.</li></ol>
+<p>实际上配平方就是在求相合矩阵.</p>
+<h4 id="1133-初等变换法">11.3.3 初等变换法<a class="anchor" href="#1133-初等变换法" aria-label="Link to section">#</a></h4>
+<ol><li>构造增广矩阵:</li></ol>
+<p>将矩阵 <span class="math" data-tex="A">A</span> 放在左边, 同时在右边附上单位阵 <span class="math" data-tex="I">I</span>, 形成增广矩阵：</p>
+<div class="math-block" data-tex="[A \,|\, I\,]" data-display="1">[A \,|\, I\,]</div>
+<p>我们会在 <span class="math" data-tex="A">A</span> 上进行初等变换, 同时对 <span class="math" data-tex="I">I</span> 做同样的操作以追踪变量替换过程.</p>
+<ol start="2"><li>进行初等行列变换:</li></ol>
+<p>使用对称的初等变换将 <span class="math" data-tex="A">A</span> 化为对角矩阵. 即: 同时对第 <span class="math" data-tex="i">i</span> 行和第 <span class="math" data-tex="i">i</span> 列做变换. 对称操作的目的是, 确保每一步操作都保持矩阵对称性. 结果为</p>
+<div class="math-block" data-tex="[P^TAP \,|\, P\,]" data-display="1">[P^TAP \,|\, P\,]</div>
+<p>变换后原本为单位矩阵的部分即为矩阵 <span class="math" data-tex="P">P</span>, 满足:</p>
+<div class="math-block" data-tex="P^T A P = D" data-display="1">P^T A P = D</div>
+<h3 id="114-主轴定理">11.4 主轴定理<a class="anchor" href="#114-主轴定理" aria-label="Link to section">#</a></h3>
+<h4 id="1141-对称阵的对角化">11.4.1 对称阵的对角化<a class="anchor" href="#1141-对称阵的对角化" aria-label="Link to section">#</a></h4>
+<p>显然根据正交相似, 我们有:</p>
+<div class="math-block" data-tex="P^TAP=\operatorname{diag}(\lambda_1,\lambda_2,\ldots,\lambda_n)" data-display="1">P^TAP=\operatorname{diag}(\lambda_1,\lambda_2,\ldots,\lambda_n)</div>
+<h4 id="1142-主轴定理">11.4.2 主轴定理<a class="anchor" href="#1142-主轴定理" aria-label="Link to section">#</a></h4>
+<p>由上可知:</p>
+<div class="math-block" data-tex="Q(\boldsymbol{x}) = \boldsymbol{x}^T A \boldsymbol{x}
+= \boldsymbol{y}^T D \boldsymbol{y}
+= \lambda_1 y_1^2 + \lambda_2 y_2^2 + \cdots + \lambda_n y_n^2" data-display="1">Q(\boldsymbol{x}) = \boldsymbol{x}^T A \boldsymbol{x}
+= \boldsymbol{y}^T D \boldsymbol{y}
+= \lambda_1 y_1^2 + \lambda_2 y_2^2 + \cdots + \lambda_n y_n^2</div>
+<p>变换后变量 <span class="math" data-tex="y_1, \dots, y_n">y_1, \dots, y_n</span> 所对应的新坐标系的轴, 称为主轴方向. 主轴和这些向量组是不唯一的, 但是既然相合是一个等价类, 就理应有类似的标准型. 我们可以证明, 实际上:</p>
+<h3 id="115-相合标准型">11.5 相合标准型<a class="anchor" href="#115-相合标准型" aria-label="Link to section">#</a></h3>
+<p>对任意实对称矩阵 <span class="math" data-tex="A">A</span>, 存在一个可逆矩阵 <span class="math" data-tex="P">P</span>, 使得:</p>
+<div class="math-block" data-tex="P^T A P = \mathrm{diag}(1, \dots, 1,\ -1, \dots, -1,\ 0, \dots, 0)" data-display="1">P^T A P = \mathrm{diag}(1, \dots, 1,\ -1, \dots, -1,\ 0, \dots, 0)</div>
+<p>即:</p>
+<div class="math-block" data-tex="P^T A P = \begin{bmatrix}
+I_p &amp; 0 &amp; 0 \\
+0 &amp; -I_q &amp; 0 \\
+0 &amp; 0 &amp; 0_r
+\end{bmatrix}" data-display="1">P^T A P = \begin{bmatrix}
+I_p &amp; 0 &amp; 0 \\
+0 &amp; -I_q &amp; 0 \\
+0 &amp; 0 &amp; 0_r
+\end{bmatrix}</div>
+<p>其中:</p>
+<ul><li><span class="math" data-tex="I_p">I_p</span> 是 <span class="math" data-tex="p \times p">p \times p</span> 的单位矩阵.</li><li><span class="math" data-tex="-I_q">-I_q</span> 是 <span class="math" data-tex="q \times q">q \times q</span> 的负单位矩阵.</li><li><span class="math" data-tex="0_r">0_r</span> 是 <span class="math" data-tex="r \times r">r \times r</span> 的零矩阵.</li><li><span class="math" data-tex="p + q + r = n">p + q + r = n</span>.</li></ul>
+<p>由此我们可以导出下面的惯性定理.</p>
+<h4 id="1151-惯性定理">11.5.1 惯性定理<a class="anchor" href="#1151-惯性定理" aria-label="Link to section">#</a></h4>
+<p>我们找到了一个相合不变量: 即不论进行如何的相合变换; 正, 负, 零的对角元个数 (即 <span class="math" data-tex="p, q, r">p, q, r</span>) 都是不变量. 实际上, 这三个数可以根据主轴定理里的特征值的正负性看出. 这三个数分别称为:</p>
+<ul><li><strong>正惯性指数</strong> <span class="math" data-tex="p">p</span></li><li><strong>负惯性指数</strong> <span class="math" data-tex="q">q</span></li><li><strong>零惯性指数</strong> <span class="math" data-tex="r">r</span></li></ul>
+<p>由惯性指数, 我们可以给出很多二次型的分类, 比如:</p>
+<h4 id="1152-分类">11.5.2 分类<a class="anchor" href="#1152-分类" aria-label="Link to section">#</a></h4>
+<ol><li>二维:</li></ol>
+<p>椭圆 双曲 抛物线.</p>
+<ol start="2"><li>三维:</li></ol>
+<p>椭球 双曲 抛物 二次锥 二次柱.</p>
+<h3 id="116-正定二次型">11.6 正定二次型<a class="anchor" href="#116-正定二次型" aria-label="Link to section">#</a></h3>
+<h4 id="1161-二次型的分类">11.6.1 二次型的分类<a class="anchor" href="#1161-二次型的分类" aria-label="Link to section">#</a></h4>
+<p>一个二次型是:</p>
+<ul><li>正定的, 如果对所有 <span class="math" data-tex="\boldsymbol{x}\neq 0">\boldsymbol{x}\neq 0</span> 都有 <span class="math" data-tex="Q(\boldsymbol{x})&gt;0">Q(\boldsymbol{x})&gt;0</span>;</li><li>半正定的, 如果对所有 <span class="math" data-tex="\boldsymbol{x}\neq 0">\boldsymbol{x}\neq 0</span> 都有 <span class="math" data-tex="Q(\boldsymbol{x})\geq0">Q(\boldsymbol{x})\geq0</span>;</li><li>负定的, 如果对所有 <span class="math" data-tex="\boldsymbol{x}\neq 0">\boldsymbol{x}\neq 0</span> 都有 <span class="math" data-tex="Q(\boldsymbol{x})&lt;0">Q(\boldsymbol{x})&lt;0</span>;</li><li>半负定的, 如果对所有 <span class="math" data-tex="\boldsymbol{x}\neq 0">\boldsymbol{x}\neq 0</span> 都有 <span class="math" data-tex="Q(\boldsymbol{x})\leq0">Q(\boldsymbol{x})\leq0</span>;</li><li>不定的, 如果正负都有.</li></ul>
+<h4 id="1162-正定性质">11.6.2 正定性质<a class="anchor" href="#1162-正定性质" aria-label="Link to section">#</a></h4>
+<p>我们先只讨论正定. 易知, 其充要条件为: 正惯性指数等于 <span class="math" data-tex="n">n</span>. 由此可知:</p>
+<ul><li>矩阵满秩;</li><li>矩阵相合于单位阵;</li><li>矩阵的所有特征值都是正数;</li><li><span class="math" data-tex="A">A</span> 所有<strong>顺序主子式</strong>为正.</li></ul>
+<p>那么什么是顺序主子式呢 ?</p>
+<h4 id="1163-sylvester-判据">11.6.3 Sylvester 判据<a class="anchor" href="#1163-sylvester-判据" aria-label="Link to section">#</a></h4>
+<p>即: <span class="math" data-tex="A">A</span> 正定的充要条件为, <span class="math" data-tex="A">A</span> 所有顺序主子式为正 <span class="math" data-tex="A">A</span> 的 <span class="math" data-tex="k">k</span> 阶顺序主子式是指从左上角开始的 <span class="math" data-tex="k \times k">k \times k</span> 子矩阵的行列式:</p>
+<div class="math-block" data-tex="D_k = \det \begin{bmatrix}
+a_{11} &amp; \cdots &amp; a_{1k} \\
+\vdots &amp; \ddots &amp; \vdots \\
+a_{k1} &amp; \cdots &amp; a_{kk}
+\end{bmatrix},\ \ k = 1, 2, \dots, n" data-display="1">D_k = \det \begin{bmatrix}
+a_{11} &amp; \cdots &amp; a_{1k} \\
+\vdots &amp; \ddots &amp; \vdots \\
+a_{k1} &amp; \cdots &amp; a_{kk}
+\end{bmatrix},\ \ k = 1, 2, \dots, n</div>
+<p>正定当且仅当所有顺序主子式均为正:</p>
+<div class="math-block" data-tex="\det(A_k)&gt;0,\ \ k=1,2,\ldots,n" data-display="1">\det(A_k)&gt;0,\ \ k=1,2,\ldots,n</div>
+<p>负定矩阵则稍微复杂. 负定当且仅当顺序主子式符号交替变化, 且奇数阶主子式为负, 偶数阶主子式为正, 即:</p>
+<div class="math-block" data-tex="(-1)^k\det(A_k)&gt;0,\ \ k=1,2,\ldots,n" data-display="1">(-1)^k\det(A_k)&gt;0,\ \ k=1,2,\ldots,n</div>
+<p>这个判据在判断二次型的正定性的时候非常好用 !</p>
+<h4 id="1164-半正定性质">11.6.4 半正定性质<a class="anchor" href="#1164-半正定性质" aria-label="Link to section">#</a></h4>
+<p>类比可知:</p>
+<ul><li>负惯性指数为 <span class="math" data-tex="0">0</span>.</li><li>特征值大于等于 <span class="math" data-tex="0">0</span>.</li><li>行列式大于等于 <span class="math" data-tex="0">0</span>.</li></ul>
+<h3 id="117-条件约束极值">11.7 条件约束极值<a class="anchor" href="#117-条件约束极值" aria-label="Link to section">#</a></h3>
+<p>设目标函数是一个二次型:</p>
+<div class="math-block" data-tex="Q(\boldsymbol{x}) = \boldsymbol{x}^T A \boldsymbol{x}, \quad A = A^T \in \mathbb{R}^{n \times n}" data-display="1">Q(\boldsymbol{x}) = \boldsymbol{x}^T A \boldsymbol{x}, \quad A = A^T \in \mathbb{R}^{n \times n}</div>
+<p>要求在约束条件:</p>
+<div class="math-block" data-tex="\boldsymbol{x}^T\boldsymbol{x}=1" data-display="1">\boldsymbol{x}^T\boldsymbol{x}=1</div>
+<p>下, 使 <span class="math" data-tex="Q(\boldsymbol{x})">Q(\boldsymbol{x})</span> 取极小值或极大值. 可转化为, 在单位球面上使 <span class="math" data-tex="Q(\boldsymbol{x})">Q(\boldsymbol{x})</span> 取极值, 进而可转化为特征值问题. 结论如下:</p>
+<ul><li>极大值: 最大特征值 <span class="math" data-tex="\lambda_{1}">\lambda_{1}</span>;</li><li>极小值: 最小特征值 <span class="math" data-tex="\lambda_{2}">\lambda_{2}</span>;</li></ul>
+<p>且取值点为对应特征向量.</p>
+<p>若进一步强化约束条件, 使得 <span class="math" data-tex="\boldsymbol{x}^T\boldsymbol{u_{i}}=0">\boldsymbol{x}^T\boldsymbol{u_{i}}=0</span>, 那么最大值可以取到第二大特征值 <span class="math" data-tex="\lambda_{2}">\lambda_{2}</span>. 以此类推, 可求任意约束条件.</p>
+<h3 id="118-奇异值分解-svd">11.8 奇异值分解 (SVD)<a class="anchor" href="#118-奇异值分解-svd" aria-label="Link to section">#</a></h3>
+<p></p><div style="text-align:center"><span style="color:#ff0000">本章并不是线性代数 B 的考点, 了解即可.</span></div><p></p>
+<p>奇异值分解是矩阵分解理论中最为普遍的形式, 它将正交对角化的思想从实对称方阵推广到了任意维度的实矩阵.</p>
+<h4 id="1181-svd-的定义">11.8.1 SVD 的定义<a class="anchor" href="#1181-svd-的定义" aria-label="Link to section">#</a></h4>
+<p>设 <span class="math" data-tex="A \in \mathbb{R}^{m \times n}">A \in \mathbb{R}^{m \times n}</span> 且 <span class="math" data-tex="\operatorname{rank}(A) = r">\operatorname{rank}(A) = r</span>. 则存在正交矩阵 <span class="math" data-tex="U \in \mathbb{R}^{m \times m}">U \in \mathbb{R}^{m \times m}</span> 和 <span class="math" data-tex="V \in \mathbb{R}^{n \times n}">V \in \mathbb{R}^{n \times n}</span>, 以及一个准对角矩阵 <span class="math" data-tex="\Sigma \in \mathbb{R}^{m \times n}">\Sigma \in \mathbb{R}^{m \times n}</span>, 使得:</p>
+<div class="math-block" data-tex="A = U \Sigma V^T" data-display="1">A = U \Sigma V^T</div>
+<p>其中:</p>
+<ul><li><span class="math" data-tex="U = [\boldsymbol{u}_1, \boldsymbol{u}_2, \dots, \boldsymbol{u}_m]">U = [\boldsymbol{u}_1, \boldsymbol{u}_2, \dots, \boldsymbol{u}_m]</span>, 其列向量称为<strong>左奇异向量</strong>.</li><li><span class="math" data-tex="V = [\boldsymbol{v}_1, \boldsymbol{v}_2, \dots, \boldsymbol{v}_n]">V = [\boldsymbol{v}_1, \boldsymbol{v}_2, \dots, \boldsymbol{v}_n]</span>, 其列向量称为<strong>右奇异向量</strong>.</li><li><span class="math" data-tex="\Sigma">\Sigma</span> 的非零元素全在主对角线上, 记为 <span class="math" data-tex="\sigma_1, \sigma_2, \dots, \sigma_r">\sigma_1, \sigma_2, \dots, \sigma_r</span>, 称为<strong>奇异值</strong>. 通常规定它们按降序排列:  <span class="math" data-tex="\sigma_1 \ge \sigma_2 \ge \dots \ge \sigma_r &gt; 0">\sigma_1 \ge \sigma_2 \ge \dots \ge \sigma_r &gt; 0</span>.</li></ul>
+<h4 id="1182-几何变换视角">11.8.2 几何变换视角<a class="anchor" href="#1182-几何变换视角" aria-label="Link to section">#</a></h4>
+<p>任意线性映射 <span class="math" data-tex="\mathscr{A}: \mathbb{R}^n \to \mathbb{R}^m, \boldsymbol{x} \mapsto A\boldsymbol{x}">\mathscr{A}: \mathbb{R}^n \to \mathbb{R}^m, \boldsymbol{x} \mapsto A\boldsymbol{x}</span>, 通过 SVD 可以分解为三个基本变换的复合:</p>
+<ol><li><span class="math" data-tex="V^T">V^T</span>: 在 <span class="math" data-tex="\mathbb{R}^n">\mathbb{R}^n</span> 内的正交变换, 把主轴方向旋转到右奇异向量对应的方向.</li><li><span class="math" data-tex="\Sigma">\Sigma</span>: 从 <span class="math" data-tex="\mathbb{R}^n">\mathbb{R}^n</span> 到 <span class="math" data-tex="\mathbb{R}^m">\mathbb{R}^m</span> 的映射, 沿坐标轴进行缩放, 奇异值即为缩放系数.</li><li><span class="math" data-tex="U">U</span>: 在 <span class="math" data-tex="\mathbb{R}^m">\mathbb{R}^m</span> 内的正交变换, 把主轴方向旋转到左奇异向量对应的方向.</li></ol>
+<p>注意上面所说的所有旋转其实是旋转或反射.</p>
+<p>这也表明, 在 <span class="math" data-tex="\mathbb{R}^n">\mathbb{R}^n</span> 中的单位球面, 经过任意线性映射后, 在 <span class="math" data-tex="\mathbb{R}^m">\mathbb{R}^m</span> 中一定映射为一个超椭球面, 奇异值正是该超椭球半轴的长度. 奇异值也就代表着这个线性变换在哪些方向"用力"比较大, 哪些方向"用力"比较小.</p>
+<h4 id="1183-eckart-young-截断定理">11.8.3 Eckart - Young 截断定理<a class="anchor" href="#1183-eckart-young-截断定理" aria-label="Link to section">#</a></h4>
+<p>将 SVD 展写为外积的叠加形式, 这一步被称为外积展开:</p>
+<div class="math-block" data-tex="A = \sum_{i=1}^{r} \sigma_i \boldsymbol{u}_i \boldsymbol{v}_i^T" data-display="1">A = \sum_{i=1}^{r} \sigma_i \boldsymbol{u}_i \boldsymbol{v}_i^T</div>
+<p>Eckart - Young - Mirsky 定理指出: 若要求在秩不超过 <span class="math" data-tex="k">k</span> (<span class="math" data-tex="k &lt; r">k &lt; r</span>) 的矩阵集合中, 寻找一个与原矩阵 <span class="math" data-tex="A">A</span> 在 Frobenius 范数下距离最近的矩阵 <span class="math" data-tex="A_k">A_k</span>, 其最优解恰好由 SVD 的前 <span class="math" data-tex="k">k</span> 项截断给出:</p>
+<div class="math-block" data-tex="A_k = \sum_{i=1}^{k} \sigma_i \boldsymbol{u}_i \boldsymbol{v}_i^T" data-display="1">A_k = \sum_{i=1}^{k} \sigma_i \boldsymbol{u}_i \boldsymbol{v}_i^T</div>
+<p>差的范数可以被类比为"残差", 换言之, 前 <span class="math" data-tex="k">k</span> 项截断可以在压缩掉一部分冗余信息的情况下, 尽可能的贴合原矩阵. 这经常被用在图片压缩中. 对于一张图片而言, 其包含非常多的冗余信息. 我们只需要取前 <span class="math" data-tex="k">k</span> 项奇异值, 就可以在极大压缩体积的条件下保留尽可能多的信息.</p>
+<h4 id="1184-moore-penrose-伪逆">11.8.4 Moore - Penrose 伪逆<a class="anchor" href="#1184-moore-penrose-伪逆" aria-label="Link to section">#</a></h4>
+<p>对于非方阵或不可逆矩阵 <span class="math" data-tex="A">A</span>, 利用 SVD 可以定义其广义逆矩阵 <span class="math" data-tex="A^+">A^+</span>:</p>
+<div class="math-block" data-tex="A^+ = V \Sigma^+ U^T" data-display="1">A^+ = V \Sigma^+ U^T</div>
+<p>其中 <span class="math" data-tex="\Sigma^+ \in \mathbb{R}^{n \times m}">\Sigma^+ \in \mathbb{R}^{n \times m}</span> 是将 <span class="math" data-tex="\Sigma">\Sigma</span> 的非零奇异值取倒数, 并转置矩阵形状得到的矩阵. 伪逆是满足 4 个 Penrose 方程的唯一解.</p>
+<p>伪逆常被用在求最小二乘解的过程中. 同时也可以被用来解决冗余或病态系统.</p>
+<h3 id="119-一些之后的东西">11.9 一些之后的东西<a class="anchor" href="#119-一些之后的东西" aria-label="Link to section">#</a></h3>
+<p>在目前我们很少接触到的 QR 分解, LU 分解, SVD 分解, 乃至 Schur 分解等等, 是数值线性代数的核心之一. 如果说我们所涉及到的线性代数所追求的是准确与真理, 那么数值线性代数所讲究的就是妥协. 面对病态矩阵乃至极大稀疏矩阵时, 仍然保持完全准确的思维会极大的增加计算的难度以及存储的容量需求.</p>
+<p>现代计算机计算能力的爆发, 很大程度上也来源于其学会了疯狂地做大量的矩阵运算的能力. 图形渲染, 图像处理, 大数据搜索, 乃至机器学习, 都会运用到大量这些我们在正常课程中一带而过的知识点. 略过它, 也只是因为我们的课程范围内不需要这些东西, 而并不代表它们不重要或是不美丽.</p>
+<p>(完) 2026.7</p>
+<hr><section class="footnotes"><ol><li id="fn-1"><a href="#fnref-1" class="footnote-backref">↩</a> 这种朴素的理解完全不是真正的信息论学科. 在这种秩为一的特殊情况下, 一个矩阵可以被拆分为向量与向量转置的外积, 或者用张量的视角来说, 是两个张量的张量积.</li><li id="fn-2"><a href="#fnref-2" class="footnote-backref">↩</a> 回想一下我们在高中所学过的三点共线定理: <span class="math" data-tex="\vec{\mathrm{OA}}=\lambda \vec{\mathrm{OB}}+(1-\lambda)\vec{\mathrm{OC}}">\vec{\mathrm{OA}}=\lambda \vec{\mathrm{OB}}+(1-\lambda)\vec{\mathrm{OC}}</span>. 移项就会发现, 这其实等价于 OA、OB、OC 三个向量通过特定系数的组合可以等于 0. 也就是说其线性相关. 线性相关性和共平面 / 共线的特性是一致的.</li><li id="fn-3"><a href="#fnref-3" class="footnote-backref">↩</a> 在后续的知识点中, 我们会遇到相似和相合变换, 可以知道它们是不改变秩的.</li><li id="fn-4"><a href="#fnref-4" class="footnote-backref">↩</a> 这是在 LaTeX 里输入行列式两边那个 || 的方法</li><li id="fn-5"><a href="#fnref-5" class="footnote-backref">↩</a> 目前我们还只能做一些简单的处理, 学到特征值时, 迹的威力才会真正体现. 当你学习了张量分析并且知道了各种规范之后, 这个东西就不再看起来那么友善了.</li><li id="fn-6"><a href="#fnref-6" class="footnote-backref">↩</a> 这一章涉及到秩的概念, 大家学完了秩再来看这一小节.</li><li id="fn-7"><a href="#fnref-7" class="footnote-backref">↩</a> 这个定义比较暧昧, 但是我们先只引入向量和度量矩阵都是实数的内积.</li><li id="fn-8"><a href="#fnref-8" class="footnote-backref">↩</a> 有点像くろねこ.</li><li id="fn-9"><a href="#fnref-9" class="footnote-backref">↩</a> 严谨地说: 直和为</li><li id="fn-10"><a href="#fnref-10" class="footnote-backref">↩</a> 在量子力学的 Dirac 符号里也通常约定第二变元即右矢为线性, 第一变元为共轭线性.</li></ol></section></div>
+        <div class="pager">
+          <a class="pg" href="/Notes/n/linear-algebra-1/">
+              <small>← 上一篇</small>
+              <b>理论控也能看懂的线代笔记（上）</b>
+            </a>
+          <a class="pg next" href="/Notes/n/probability-distributions/">
+              <small>下一篇 →</small>
+              <b>概率论分布速查表</b>
+            </a>
+        </div>
+      </article>
+    </div>
+  </div>
+
+        </div>
+      </main>
+      <aside class="side side-r" aria-label="笔记详情">
+        <div class="pane-tabs">
+          <button id="tocTab">大纲</button>
+          <button id="inTab">入链</button>
+          <button id="outTab">出链</button>
+          <button id="closeOutline" class="rib" type="button" title="收起右侧栏" aria-label="收起右侧栏">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 6 12 12M6 18 18 6"></path>
+            </svg>
+          </button>
+        </div>
+        <div class="side-body scroll" id="rightBody"></div>
+        <div class="side-body scroll" id="relations" hidden></div>
+      </aside>
+    </div>
+    <div class="scrim-side" id="sideScrim"></div>
+
+    <!-- Theme picker -->
+<div class="scrim" id="themeScrim" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div class="theme-pop">
+    <div class="theme-pop-head">
+      <span id="settingsTitle"></span> 
+      <button id="closeSettings" aria-label="关闭外观设置">
+        ×
+      </button>
+    </div>
+    <div id="typeSettings">
+      <div class="settings-row">
+        正文字号<div id="sizeOptions"></div>
+      </div>
+      <div class="settings-row">
+        正文字间距<div id="spacingOptions" role="group" aria-label="正文字间距"></div>
+      </div>
+      <div class="settings-row">
+        正文行距<div id="leadingOptions" role="group" aria-label="正文行距"></div>
+      </div>
+      <div class="settings-row">
+        阅读宽度<div id="widthOptions" role="group" aria-label="阅读宽度"></div>
+      </div>
+    </div>
+    <div id="toneSettings">
+      <div class="mode-options" role="group" aria-label="明暗模式">
+        <button data-mode="light">日间</button>
+        <button data-mode="dark">夜间</button>
+        <button data-mode="system" title="跟随浏览器的明暗偏好">
+          跟随系统
+        </button>
+      </div>
+      <h3 id="toneLabel">颜色主题</h3>
+      <div class="theme-grid" role="group" aria-labelledby="toneLabel"></div>
+    </div>
+  </div>
+</div>
+<div class="peek" id="peek" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
