@@ -1,10 +1,10 @@
 ---
 order: 9
-title: "理论控也能记住的量子物理公式"
+title: "理论控也能记住的原子物理公式"
 folder: "原子物理"
 tags: []
 created: "2026-03-23"
-updated: "2026-12-25"
+updated: "2026-12-29"
 pdf: "files/理论控也能记住的原子物理公式.pdf"
 summary: "从 Rutherford 散射、黑体辐射和 Bohr 模型讲起，整理原子能级、外磁场效应、X 射线与分子光谱公式。"
 ---
@@ -152,10 +152,11 @@ $$
 ### 3.5 电偶极跃迁
 1. $\Delta n$ 任意.
 2. $\Delta l=\pm 1$, 宇称 $(-1)^l$ 改变.
-3. 偏振分量 (量子化轴 $z$)
+3. 不计自旋与轨道的耦合时, $\Delta m_s=0$. 偏振分量 (量子化轴 $z$)
 	1. $\pi$ 分量 $\Delta m_l=0$.
 	2. $\sigma^\pm$ 分量 $\Delta m_l=\pm1$, 沿 $z$ 轴观察为旋向相反的圆偏振光.
-4. 能级宽度与寿命 $\Gamma\tau\sim\hbar$.
+4. 计入精细结构时, 单电子总角动量量子数 $j=l\pm\tfrac12$ ($l=0$ 时只有 $j=\tfrac12$), $\Delta j=0,\pm1$, $\Delta m_j=0,\pm1$.
+5. 能级宽度与寿命 $\Gamma\tau\sim\hbar$.
 
 ---
 ## 4 精细结构与外磁场
@@ -257,10 +258,18 @@ $$
 ![3p4d 组态的谱项与能级](/Notes/atomic-physics/组态与谱项.svg)
 
 ### 5.5 电偶极跃迁选择定则
-1. 总角动量 $\Delta J=0,\pm 1$, 但 $J=0\longleftrightarrow J'=0$ 禁戒.
-2. Laporte 定则 $\sum_i l_i$ 的奇偶性改变.
-3. $\Delta M_J=0,\pm 1$. 当 $\Delta J=0$ 时, $M_J=0\longleftrightarrow M'_J=0$ 禁戒.
-4. $LS$ 耦合 $\Delta S=0$ (单重态间、三重态间跃迁). $jj$ 耦合无此限制.
+只讨论原子的电偶极 ($\mathrm{E1}$) 跃迁, 忽略超精细结构.
+#### 严格成立
+1. $\Delta J=0,\pm1$, 但 $J=0\longleftrightarrow J'=0$ 禁戒.
+2. $\Delta M_J=0,\pm1$. 若 $\Delta J=0$, 则 $M_J=0\longleftrightarrow M'_J=0$ 禁戒.
+3. 宇称改变 $P'=-P$, 即 $\sum_i l_i$ 的奇偶性改变 (Laporte 定则).
+#### 可忽略组态混合
+4. 只有一个电子改变轨道, 该电子满足 $\Delta l=\pm1$, $\Delta n$ 任意.
+#### 纯 $LS$ 耦合
+5. 总自旋 $\Delta S=0$, 即多重度 $2S+1$ 不变.
+6. 总轨道角动量 $\Delta L=0,\pm1$, 但 $L=0\longleftrightarrow L'=0$ 禁戒.
+
+**区分 $l$ 与 $L$**. 例如 $2s2p\,{}^3P\longleftrightarrow 2p^2\,{}^3P$, 跃迁电子从 $s$ 轨道变到 $p$ 轨道或反之, 故 $|\Delta l|=1$. 两个谱项都是 $P$ 项, 故 $L=L'=1$, $\Delta L=0$.
 
 ---
 ## 6 X 射线
@@ -309,19 +318,30 @@ $$
 入射光频率 $\nu_i$, 分子能级差 $\Delta E=h\nu_m>0$.[^19]
 1. Stokes 线 $\nu_{\mathrm S}=\nu_i-\nu_m$ (分子吸能, 波长变长).
 2. 反 Stokes 线 $\nu_{\mathrm{AS}}=\nu_i+\nu_m$ (分子放能, 波长变短).
-3. 振动 Raman 线强度比 (热平衡)
+3. 纯转动 Raman 谱 (刚性转子, 分子极化率具有各向异性)
+	1. Stokes 线对应 $\Delta J=+2$, 反 Stokes 线对应 $\Delta J=-2$. $\Delta J=0$ 对应无频移的 Rayleigh 线.
+	2. 以 $J$ 表示两个转动能级中较小的转动量子数, 则 $J\longleftrightarrow J+2$ 对应的波数位移大小为
+$$
+\dfrac{E_{J+2}-E_J}{hc}=B[(J+2)(J+3)-J(J+1)]=(4J+6)B
+$$
+	3. 各 $J$ 均可取时, 两侧谱线距 Rayleigh 线的波数差依次为 $6B,10B,14B,\ldots$
+	4. **首线距中心** $6B$ ($0\longleftrightarrow 2$), **同侧相邻线间隔** $4B$, **两侧首线间隔** $12B$.
+4. 振动 Raman 线强度比 (热平衡)
 $$
 \dfrac{I_{\mathrm{AS}}}{I_{\mathrm S}}\simeq
 \left(\dfrac{\nu_i+\nu_m}{\nu_i-\nu_m}\right)^4
 \exp\left(-\dfrac{\Delta E}{k_BT}\right)
 $$
-4. 温度越高, 激发态布居越多, 反 Stokes 线相对越强.
+5. 温度越高, 激发态布居越多, 反 Stokes 线相对越强.
 
 ---
 ## 8 $g$ 因子与能级修正
 ### 8.1 单个价电子的 $g$ 因子
 1. 取 $s=\dfrac12$, $g_s=2$. $S$ 态 $j=\dfrac12$, $g_j=2$.
-2. $P,D,F$ 态 (同一 $l$ 下, 大 $j$ 取正号, 小 $j$ 取负号)$$g_j=\begin{cases}1+\dfrac{1}{2l+1},&j=l+\dfrac12\\[4pt]1-\dfrac{1}{2l+1},&j=l-\dfrac12\end{cases}$$
+2. $P,D,F$ 态 (同一 $l$ 下, 大 $j$ 取正号, 小 $j$ 取负号)
+$$
+g_j=\begin{cases}1+\dfrac{1}{2l+1},&j=l+\dfrac12\\[4pt]1-\dfrac{1}{2l+1},&j=l-\dfrac12\end{cases}
+$$
 3. 举例
 	1. $F_{7/2}=F_{3+1/2}$ 取正号, $g_{7/2}=\frac87$.
 	2. $F_{5/2}=F_{3-1/2}$ 取负号, $g_{5/2}=\frac67$.
