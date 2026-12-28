@@ -1,0 +1,256 @@
+/* Local OFL subsets. Only the site name and signatures use the brush face. */
+@font-face {
+  font-family: "Fuyu Ink";
+  src: url("./fonts/FuyuInk.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fuyu Chapter";
+  src: url("./fonts/FuyuChapter.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fuyu Index";
+  src: url("./fonts/FuyuIndex.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Fuyu Signature";
+  src: url("./fonts/FuyuSignature.woff2") format("woff2");
+  font-display: swap;
+}
+/* The outer sheet has twelve units, the text occupies the inner ten. */
+:root {
+  --paper: #f4f1e9;
+  --ink: #282823;
+  --quiet: #636259;
+  --pine: #214c3d;
+  --rule: rgb(40 40 35 / 37%);
+  --thin: rgb(40 40 35 / 20%);
+  --ui: "Fuyu Index", var(--body);
+  --body: "LXGW ZhiSong MN", "LXGW Neo ZhiSong", "Shanggu Serif SC VF", STSong, SimSun, "Songti SC", "Noto Serif SC", serif;
+  --display: "FOT-TsukuCOldMin Pr6", "FOT-TsukuCOldMin Pr6 L", var(--body);
+  --roman: "Adobe Garamond Pro", "EB Garamond", Garamond, "Times New Roman", var(--body);
+  --unit: min(8.33333333vw, 140px);
+  --width: calc(10 * var(--unit));
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  color: var(--ink);
+  background: var(--paper) url('./art/fibre.svg') repeat;
+  font: 400 17px/1.9 var(--body);
+  letter-spacing: .04em;
+  overflow-wrap: anywhere;
+}
+.measure { width: var(--width); margin-inline: auto; }
+[lang="ja"] { font-family: "FOT-TsukuCOldMin Pr6", "Yu Mincho", "Shippori Mincho", "MS Mincho", var(--body); }
+.latin { font-family: var(--roman); }
+ol { list-style: none; }
+button { font: inherit; letter-spacing: inherit; background: none; border: 0; text-align: inherit; cursor: pointer; }
+a, button {
+  color: inherit;
+  text-decoration: underline 1px transparent;
+  text-underline-offset: .36em;
+  transition: color .36s ease-in-out, text-decoration-color .36s ease-in-out;
+}
+a:hover, button:hover { color: var(--pine); text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--pine); outline-offset: 4px; }
+nav { display: flex; align-items: center; }
+nav > :is(a, button), .back { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; }
+
+/* Frontispiece */
+.cover { position: relative; min-height: 640px; height: clamp(640px, 56.6667vw, 920px); overflow: clip; }
+.drawing {
+  position: absolute;
+  inset: 0;
+  max-width: 1680px;
+  margin: auto;
+  background: url('./art/horizon.svg') center / 100% 100% no-repeat;
+  pointer-events: none;
+  animation: print .9s ease-in-out;
+}
+@keyframes print { from { opacity: 0; } to { opacity: 1; } }
+@media (min-width: 1681px) {
+  .drawing::before, .drawing::after { content: ''; position: absolute; top: 60.17%; width: 50vw; border-top: 1px solid rgb(40 40 35 / 80%); }
+  .drawing::before { right: 100%; }
+  .drawing::after { left: 100%; }
+}
+.cover .measure { position: absolute; inset-inline: 0; }
+.mast { top: calc(8% - 22px); display: flex; align-items: center; justify-content: space-between; }
+.seal { color: var(--pine); }
+.mast nav, dialog button, .status, output { font-family: var(--ui); }
+.mast nav {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  width: clamp(300px, 25vw, 420px);
+  font-size: 19px;
+  letter-spacing: .12em;
+  border-block: 1px solid var(--rule);
+  border-left: 1px solid var(--rule);
+}
+/* Registration marks share the navigation's existing rule intersections. */
+.mast nav { position: relative; }
+.mast nav[hidden] { display: none; }
+.mast { min-height: 46px; }
+.mast nav::before, .mast nav::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+.mast nav::before {
+  left: -8px;
+  bottom: -7px;
+  width: 14px;
+  height: 12px;
+  background: url('./art/nav-tail.svg') center / contain no-repeat;
+}
+.mast nav::after {
+  right: -13px;
+  top: -13px;
+  width: 44px;
+  height: 44px;
+  background: url('./art/nav-corner.svg') center / contain no-repeat;
+}
+.mast nav > * {
+  border-right: 1px solid var(--rule);
+  padding-left: .12em;
+  text-decoration: none;
+  transition: color .36s, background-color .36s;
+}
+.mast nav > :is(:hover,:focus-visible) { color: var(--pine); background: rgb(33 76 61 / 6%); }
+.wish, footer p[lang="ja"] { font-family: "Fuyu Ink", var(--display); }
+.imprint { bottom: 49.4%; }
+h1 { font: 400 clamp(50px, 6.32vw, 106px)/1.18 "Fuyu Ink", var(--display); letter-spacing: .07em; margin-inline-start: -.05em; }
+.signature { font-family: "Fuyu Signature", var(--roman); letter-spacing: .012em; }
+.imprint p { margin-top: clamp(12px, 1.36vw, 24px); font-size: clamp(19px, 1.7vw, 28px); color: #49483f; line-height: 1.48; }
+.wish { top: 65.5%; color: var(--quiet); font-size: 19px; letter-spacing: .15em; }
+
+#contents { padding: clamp(20px,4svh,50px) 0 clamp(60px,8svh,100px); }
+.transport:not([hidden]) { display:flex; justify-content:center; gap:clamp(20px,3vw,48px); }
+.transport button {
+  display:grid; place-items:center; width:60px; height:46px;
+  color:rgb(40 40 35 / 32%); transition:color .25s ease;
+}
+.transport button:is(:hover,:focus-visible,:active) { color:var(--pine); }
+.transport svg { width:42px; fill:none; stroke:currentColor; stroke-width:1.25; }
+#contents ol {
+  /* The engraved rules extend up to 1.29 times the SVG viewport. */
+  --panel:max(32.5vw,294px);
+  --size:min(calc(var(--panel) * .68),430px,46svh);
+  --shift:clamp(124px,min(16vw,25svh),240px);
+  --headroom:clamp(40px,5vw,80px);
+  position:relative; display:flex; overflow-x:auto; align-items:start;
+  padding-block:var(--headroom) 20px;
+}
+#contents li { flex:none; width:var(--panel); }
+#contents li:nth-child(even) { margin-top:var(--shift); }
+#contents .moving { overflow:clip; touch-action:pan-y pinch-zoom; user-select:none; }
+#contents .moving li { margin:0; position:absolute; top:0; left:0; will-change:transform; }
+#contents .moving { height:calc(var(--size) * .84 + var(--shift) + 102px + var(--headroom)); }
+.volume {
+  width:90%; margin-inline:auto; display:flex; flex-direction:column; align-items:center; text-decoration:none;
+  padding-block:10px 18px; cursor:pointer; -webkit-user-drag:none;
+}
+.volume:focus-visible { outline-offset:-4px; }
+.plate { display:block; width:var(--size); height:calc(var(--size) * .84); pointer-events:none; }
+.plate svg { display:block; width:100%; height:100%; overflow:visible; }
+.caption { display:flex; align-items:center; gap:13px; margin-top:clamp(5px,.65vw,12px); }
+.volume-title {
+  font:400 clamp(23px,2.05vw,34px)/1.32 "Fuyu Chapter",var(--display);
+  letter-spacing:.12em; padding-left:.12em;
+  text-decoration:underline 1px transparent; text-underline-offset:.32em;
+  transition:text-decoration-color .35s;
+}
+.volume:is(:hover,:focus-visible) .volume-title { text-decoration-color:currentColor; }
+.volume-title.latin { font:italic 400 clamp(24px,2.1vw,35px)/1.32 var(--roman); letter-spacing:.025em; }
+.arrow { width:20px; color:var(--pine); }
+.status { font-size:13px; color:var(--quiet); letter-spacing:.1em; }
+@media (max-width:600px) {
+  #contents ol { --panel:clamp(248px,78vw,294px); --shift:clamp(94px,28vw,124px); }
+  #contents { padding-bottom:42px; }
+}
+/* Colophon. Brand silhouettes from Simple Icons 11.15.0 (CC0). */
+footer { border-top: 1px solid rgb(40 40 35 / 64%); }
+footer .measure {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  column-gap: clamp(32px,6vw,108px);
+  padding: 84px 0 64px;
+}
+footer .measure::before {
+  content: ''; position: absolute; width: 192px; aspect-ratio: 1; top: 0; left: 30%;
+  transform: translate(-50%,-50%); background: url('./art/origin.svg') center/contain no-repeat; pointer-events: none;
+}
+footer p { font-size: 19px; letter-spacing: .12em; }
+footer nav { position: relative; gap: clamp(8px,1.6vw,28px); }
+footer i { width: 21px; height: 21px; background: currentColor; mask: var(--logo) center / contain no-repeat; }
+.github { --logo: url('./art/github.svg'); }
+.bilibili { --logo: url('./art/bilibili.svg'); }
+.qq { --logo: url('./art/tencentqq.svg'); }
+.netease { --logo: url('./art/neteasecloudmusic.svg'); }
+.back { justify-self: end; }
+output {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  pointer-events: none;
+  border: 1px solid var(--rule);
+  background: var(--paper) url('./art/fibre.svg');
+  padding: 17px 34px;
+  color: var(--pine);
+  font-size: 18px;
+  line-height: 1.7;
+  letter-spacing: .08em;
+  white-space: nowrap;
+}
+output:empty { opacity: 0; }
+output:not(:empty) { animation: copied 1.4s ease-in-out both; }
+@keyframes copied {
+  0%, 100% { opacity: 0; }
+  10%, 80% { opacity: 1; }
+}
+#message { user-select: text; }
+dialog { margin: auto; padding: 32px; background: #efece4; color: var(--ink); width: min(344px,100% - 48px); border: 1px solid var(--rule); text-align: center; }
+dialog::backdrop { background: rgb(40 40 35 / 24%); }
+dialog p { font: 400 19px/1.9 var(--ui); letter-spacing: .065em; text-wrap: balance; }
+dialog button { margin-top: 24px; min-height: 44px; padding: 0 26px; font-size: 17px; letter-spacing: .09em; border: 1px solid var(--rule); }
+html { scrollbar-gutter: stable; }
+html:has(dialog[open]) { overflow: hidden; }
+
+#profile { width: min(450px,100% - 36px); }
+#profile h2 { font: 400 35px/1.4 "Fuyu Chapter", var(--display); margin-bottom: 24px; }
+#profile p { text-align: left; font: 400 16px/1.9 var(--ui); }
+#profile blockquote { font-family: var(--ui); text-align: left; margin-block: 24px 6px; padding-left: 18px; border-left: 1px solid var(--rule); color: var(--quiet); font-size: 15px; }
+#profile blockquote span { display: block; }
+@media (min-width: 768px) and (max-width: 1199px) {
+  :root { --width: 90vw; }
+}
+@media (max-width: 767px) {
+  :root { --width: calc(100% - 2 * clamp(20px,6.15vw,32px)); }
+  body { font-size: 16px; line-height: 2; }
+  .cover { height: max(680px,100svh,116vw); }
+  .drawing { background-image: url('./art/vertical.svg'); }
+  .mast { top: 22px; }
+  .seal { width: clamp(40px,12vw,50px); height: auto; }
+  .mast nav { width: min(100% - 60px,280px); font-size: clamp(15px,4.25vw,18px); letter-spacing: .06em; }
+  .mast nav > * { padding-left: .06em; }
+  .imprint { top: 23%; bottom: auto; }
+  h1 { font-size: clamp(31px, min(10.25vw, 14.6vw - 16px), 54px); letter-spacing: .065em; }
+  .imprint p { font-size: clamp(16px, 4.45vw, 21px); }
+  .wish { top: max(39%,23% + 111px); font-size: 16px; letter-spacing: .11em; }
+  footer .measure { padding: 59px 0 48px; grid-template-columns: 1fr auto; gap: 12px; }
+  footer .measure::before { width: 128px; }
+  footer p { font-size: 17px; letter-spacing: .05em; }
+  footer nav { grid-column: 1/-1; justify-content: space-between; gap: 0; }
+  .back { grid-area: 1/2; }
+  output { font-size: 17px; padding: 14px 28px; }
+  dialog { padding-inline: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .drawing, output:not(:empty) { animation: none; }
+  a, button, .volume, .mast nav > * { transition: none; }
+}

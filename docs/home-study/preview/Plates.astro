@@ -1,0 +1,11 @@
+---
+import leaves from './art/leaves.svg?raw';
+import parasol from './art/parasol.svg?raw';
+import resonance from './art/resonance.svg?raw';
+import prism from './art/prism.svg?raw';
+import type from './art/type.svg?raw';
+const images = { leaves, parasol, resonance, prism, type };
+interface Props { art: keyof typeof images }
+const { art } = Astro.props;
+---
+<span aria-hidden="true" class="plate" data-art={art} set:html={images[art]} />

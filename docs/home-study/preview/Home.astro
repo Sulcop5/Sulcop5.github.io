@@ -1,0 +1,179 @@
+---
+import { name, signature } from '../../../src/notes/profile.js';
+import './paper.css';
+import Plates from './Plates.astro';
+import activeSeal from './art/seal-active.svg?url&no-inline';
+import idleSeal from './art/seal-idle.svg?url&no-inline';
+
+const sections = [
+  { label: '学习笔记', art: 'leaves', href: '/Notes/' },
+  { label: '迫伞部', art: 'parasol', href: 'https://posanbu.github.io/' },
+  { label: '音乐', art: 'resonance', href: null },
+  { label: 'Obsidian', art: 'prism', href: null },
+  { label: '字体', art: 'type', href: null },
+] as const;
+const stamp = 'Fuyukara、Kururu。';
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="theme-color" content="#f4f1e9" />
+    <link rel="icon" href={activeSeal} data-idle={idleSeal} type="image/svg+xml" sizes="any" />
+    <title>{name} · 个人网站</title>
+  </head>
+  <body id="top">
+    <header class="cover">
+      <div class="drawing" aria-hidden="true"></div>
+      <div class="mast measure">
+        <svg class="seal" viewBox="0 0 68 36" width="64" height="34" aria-hidden="true">
+          <defs>
+            <path id="ink-dot" d="M-2.7-.5Q-2.4-3.3.4-2.9Q3.2-2.4 2.8.6Q2.4 3.1-.4 2.8Q-3.2 2.2-2.7-.5Z"/>
+          </defs>
+          <path fill="currentColor" d="M1 1.5 31 .8 30.6 31 1.3 30.6Z"/>
+          <g fill="var(--paper)">
+            <use href="#ink-dot" x="10" y="11"/><use href="#ink-dot" x="22" y="11"/><use href="#ink-dot" x="16" y="21.4"/>
+          </g>
+          <path fill="none" stroke="currentColor" stroke-width="1.3" d="M37.2 5.2 66.7 5.5 66.3 34.6 37 34.1Z"/>
+          <g fill="currentColor">
+            <use href="#ink-dot" x="46" y="25"/><use href="#ink-dot" x="58" y="25"/><use href="#ink-dot" x="52" y="14.6"/>
+          </g>
+        </svg>
+        <nav aria-label="页内导航" hidden>
+          <button type="button" aria-haspopup="dialog" aria-controls="profile">小传</button>
+          <a href="/Notes/">笔记</a>
+          <a href="#contents">目录</a>
+          <a href="#contact">联络</a>
+        </nav>
+      </div>
+      <div class="imprint measure">
+        <h1>{name}</h1>
+        <p class="signature">{stamp}</p>
+      </div>
+      <p class="wish measure" lang="ja">幸せでありますように。</p>
+    </header>
+
+    <main id="contents" aria-label="全站目录">
+      <div class="transport" hidden>
+        {[-1, 1].map(step => (
+          <button type="button" aria-label={step < 0 ? '上一幅' : '下一幅'} data-step={step}>
+            <svg aria-hidden="true" viewBox="0 0 48 20">
+              <path d={step < 0 ? 'M46 10H2L11 2M2 10L11 18' : 'M2 10H46L37 2M46 10L37 18'} />
+            </svg>
+          </button>
+        ))}
+      </div>
+      <ol aria-label="图版入口">
+        {sections.map(({label, art, href}) => {
+          const Tag = href ? 'a' : 'button';
+          return (
+            <li>
+              <Tag class="volume" {...(href ? {href} : {type:'button', 'data-section':label, 'aria-haspopup':'dialog'})}>
+                <Plates art={art}/>
+                <span class="caption">
+                <span class:list={['volume-title', {latin: art === 'prism'}]}>{label}</span>
+                {href ? (
+                  <svg aria-hidden="true" class="arrow" width="26" height="20" viewBox="0 0 28 20" fill="none" stroke="currentColor" stroke-width="1.2">
+                    <path d={href.startsWith('https:') ? 'M6 18L22 2M10 2H22V14' : 'M1 10H26L18 3M26 10L18 17'} />
+                  </svg>
+                ) : <span class="status">更新中</span>}
+                </span>
+              </Tag>
+            </li>
+          );
+        })}
+      </ol>
+    </main>
+    <footer id="contact" aria-label="联络">
+      <div class="measure">
+        <p lang="ja">ふゆから、くるる。</p>
+        <nav aria-label="社交与联络">
+          <a href="https://github.com/sulcop5" aria-label="GitHub"><i class="github"></i></a>
+          <a href="https://space.bilibili.com/398278423" aria-label="Bilibili"><i class="bilibili"></i></a>
+          <button type="button" id="qq" data-copy="2263467979" data-success="QQ号已复制" aria-label="复制 QQ 号"><i class="qq"></i></button>
+          <a href="https://y.music.163.com/m/user?id=3384714585" aria-label="网易云音乐"><i class="netease"></i></a>
+          <button type="button" id="email" data-copy="2263467979@qq.com" data-success="邮箱已复制" aria-label="复制邮箱地址">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M2 5H22V19H2ZM2 6L12 13L22 6"/>
+            </svg>
+          </button>
+        </nav>
+        <a class="back" href="#top" aria-label="回到页首">
+          <svg aria-hidden="true" viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="currentColor">
+            <path opacity=".44" d="M2 7.5H46M7.5 3V45M40.5 3V45M7.5 40.5H40.5"/>
+            <path stroke-width="1.5" d="M24 35V14M16 22L24 14L32 22"/>
+            <path fill="var(--pine)" stroke="none" d="M38 5H43V10H38Z"/>
+          </svg>
+        </a>
+
+      </div>
+    </footer>
+    <output for="qq email" aria-live="polite" aria-atomic="true"></output>
+    <dialog id="profile" aria-labelledby="profile-title">
+      <h2 id="profile-title">小传</h2>
+      <p>我在中国科学技术大学读理论物理。</p>
+      <p>这里放着我的课程笔记，也留了一些位置给音乐与字体。</p>
+      <blockquote>{signature.map(line => <span>{line.replace(/\s*\/$/, '')}</span>)}</blockquote>
+      <button type="button" autofocus>关闭</button>
+    </dialog>
+    <dialog id="notice" aria-labelledby="message">
+      <p id="message"></p>
+      <button type="button" autofocus>知道了</button>
+    </dialog>
+    <script>
+      import './gallery';
+      const favicon = document.querySelector<HTMLLinkElement>('link[rel="icon"]')!;
+      const active = favicon.href;
+      const idle = new URL(favicon.dataset.idle!, document.baseURI).href;
+      function syncSeal() {
+        const target = document.hidden ? idle : active;
+        if (favicon.href !== target) favicon.href = target;
+      }
+      document.addEventListener('visibilitychange', syncSeal);
+      window.addEventListener('pageshow', syncSeal);
+      syncSeal();
+
+      const profile = document.querySelector<HTMLDialogElement>('#profile')!;
+      document.querySelector('[aria-controls="profile"]')!.addEventListener('click', () => profile.showModal());
+      const modal = document.querySelector<HTMLDialogElement>('#notice')!;
+      const message = modal.querySelector('p')!;
+      document.querySelectorAll<HTMLButtonElement>('[data-section]').forEach(button => {
+        button.addEventListener('click', () => {
+          message.textContent = '「' + button.dataset.section + '」还在更新中';
+          modal.showModal();
+        });
+      });
+      for (const dialog of [profile, modal]) {
+        dialog.querySelector('button')!.addEventListener('click', () => dialog.close());
+        dialog.addEventListener('click', e => {
+          if (e.target !== dialog) return;
+          const b = dialog.getBoundingClientRect();
+          if (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom) dialog.close();
+        });
+      }
+      const output = document.querySelector('output')!;
+      let timer: number;
+      let latest = 0;
+      document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach(button => {
+        button.addEventListener('click', async () => {
+          const request = ++latest;
+          const value = button.dataset.copy!;
+          window.clearTimeout(timer);
+          output.value = '';
+          try {
+            await navigator.clipboard.writeText(value);
+            if (request !== latest) return;
+            output.value = button.dataset.success!;
+            timer = window.setTimeout(() => { output.value = ''; }, 1400);
+          } catch {
+            if (request !== latest) return;
+            message.textContent = '请手动复制：' + value;
+            modal.showModal();
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

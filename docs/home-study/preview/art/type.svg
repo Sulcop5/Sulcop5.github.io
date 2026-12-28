@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 144">
+<defs>
+  <path id="letter" d="M119 17H126L163 108Q167 118 179 118V124H132V118Q146 118 142 107L135 89H96L89 107Q85 118 100 118V124H64V118Q76 118 80 108ZM99 82H132L115.5 40Z"/>
+  <clipPath id="cut"><use href="#letter" clip-rule="evenodd"/></clipPath>
+</defs>
+<g fill="none" stroke="#302e27" opacity=".46">
+  <path d="M39 17.5H176M62 82.5H168M42 124.5H208M80.5 35V132M163.5 9V131M115.5 6V102M73 125L123 7"/>
+</g>
+<use href="#letter" fill="#595344" fill-opacity=".21" fill-rule="evenodd"/>
+<g clip-path="url(#cut)">
+  <path fill="#39372f" opacity=".18" d="M126 10L115.5 40L135 89L130 126H182V10Z"/>
+  <path fill="#39372f" opacity=".68" d="M131 108H163.5V124H131Z"/>
+  <path d="M139 108H163.5V125" fill="none" stroke="#292925" stroke-width="1.6"/>
+  <path d="M115.5 40L126 10" stroke="#302e27" stroke-width="1.15"/>
+  <path d="M121 82H132L135 89H121Z" fill="#214c3d"/>
+</g>
+<use href="#letter" stroke="#302e27" stroke-width="1.2" fill="none"/>
+<path d="M0 88.5H240" stroke="#302e27" opacity=".68"/>
+</svg>
