@@ -1,0 +1,38 @@
+<!-- Theme picker -->
+<div class="scrim" id="themeScrim" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+  <div class="theme-pop">
+    <div class="theme-pop-head">
+      <span id="settingsTitle"></span>{" "}
+      <button id="closeSettings" aria-label="关闭外观设置">
+        ×
+      </button>
+    </div>
+    <div id="typeSettings">
+      <div class="settings-row">
+        正文字号<div id="sizeOptions"></div>
+      </div>
+      <div class="settings-row">
+        正文字间距<div id="spacingOptions" role="group" aria-label="正文字间距"></div>
+      </div>
+      <div class="settings-row">
+        正文行距<div id="leadingOptions" role="group" aria-label="正文行距"></div>
+      </div>
+      <div class="settings-row">
+        阅读宽度<div id="widthOptions" role="group" aria-label="阅读宽度"></div>
+      </div>
+    </div>
+    <div id="toneSettings">
+      <div class="mode-options" role="group" aria-label="明暗模式">
+        <button data-mode="light">日间</button>
+        <button data-mode="dark">夜间</button>
+        <button data-mode="system" title="跟随浏览器的明暗偏好">
+          跟随系统
+        </button>
+      </div>
+      <h3 id="toneLabel">颜色主题</h3>
+      <div class="theme-grid" role="group" aria-labelledby="toneLabel"></div>
+    </div>
+  </div>
+</div>
+<div class="peek" id="peek" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>

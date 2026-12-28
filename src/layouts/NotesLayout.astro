@@ -1,0 +1,81 @@
+---
+import Navigator from "../components/notes/Navigator.astro";
+import Settings from "../components/notes/Settings.astro";
+import { name } from "../notes/profile.js";
+import "katex/dist/katex.min.css";
+import "../styles/notes.css";
+import "../styles/topaz.css";
+
+const { notes, active } = Astro.props;
+const meta = notes.map(({ meta }) => meta);
+---
+
+<!doctype html>
+<html lang="zh-CN" data-theme="light" data-palette="topaz" data-tone="jade">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+
+    <title>{active ? active.meta.title + " · " + name : name}</title>
+    <meta name="description" content={active?.meta.summary || name + "：笔记集"} />
+    <!-- Google Analytics -->
+    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-6ZPNG4BVK1"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-6ZPNG4BVK1");
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/logo.svg?v=6" />
+
+    <script>
+      import "../notes/reader.js";
+    </script>
+  </head>
+  <body
+    class={active ? "reading" : "is-library"}
+    data-left="off"
+    data-right="off"
+    data-width="normal"
+    data-active={active?.meta.slug}
+    data-notes={JSON.stringify(meta)}
+  >
+    <div class="app">
+      <Navigator />
+      <main class="main">
+        <div id="view" class="view scroll">
+          <slot />
+        </div>
+      </main>
+      <aside class="side side-r" aria-label="笔记详情">
+        <div class="pane-tabs">
+          <button id="tocTab">大纲</button>
+          <button id="inTab">入链</button>
+          <button id="outTab">出链</button>
+          <button id="closeOutline" class="rib" type="button" title="收起右侧栏" aria-label="收起右侧栏">
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m6 6 12 12M6 18 18 6" />
+            </svg>
+          </button>
+        </div>
+        <div class="side-body scroll" id="rightBody"></div>
+        <div class="side-body scroll" id="relations" hidden></div>
+      </aside>
+    </div>
+    <div class="scrim-side" id="sideScrim"></div>
+
+    <Settings />
+  </body>
+</html>

@@ -1,127 +1,31 @@
-# Study Vault
+# 笔记维护
 
-A personal notes site: Obsidian's three-pane reading layout, in Claude's warm cream-and-clay palette. Write notes as plain Markdown files, run one command, get a static site you can host anywhere.
+## 写作和预览
 
-No build tooling, no dependencies, no framework. `index.html` is the entire application.
+在项目根目录用 Node.js 24 运行 `npm run dev`，打开 `/Notes/`。修改 `src/content/notes/` 中的 Markdown 文件即可预览。新建文件时使用小写英文、数字和连字符，例如 `quantum-mechanics.md`。
 
+```yaml
 ---
-
-## Run it
-
-```bash
-python3 build.py --serve      # rebuild and open http://localhost:8000
+title: 量子力学
+folder: 量子力学
+created: "2026-12-27"
+updated: "2026-12-27"
+tags: []
+summary: ""
+---
 ```
 
-Or rebuild only:
+在第二条分隔线下写正文。日期请加引号。可选项 `order` 用于同日排序，数值小的在前。`pdf` 填相对路径，如 `files/量子力学.pdf`，也支持 PNG。`unfinished` 可填写未完成部分起始二级标题的前缀。文件名决定网址，已分享的文件尽量不要改名。
 
-```bash
-python3 build.py
-```
+正文支持行内和行间公式、脚注、表格、提示框、双链和图片。插图请使用 `![图注](/Notes/excalidraw-svg/文件名.svg)` 这样的站内绝对路径。使用 Obsidian 图片语法时，在 `src/notes/images.json` 登记图片名与路径。只放准备公开的内容，勿将草稿放入集合或 public。
 
-You can also just double-click `index.html` — everything is embedded, so it works straight off the filesystem. PDF previews behave better over `http://` than `file://`, so the local server is worth using while you write.
+运行 `npm run build` 后执行 `npm run check:notes`，再用 `npm run preview` 检查构建结果。以上命令都不会提交或上传。
 
----
+## 文件分工
 
-## Add a note
-
-1. Drop a Markdown file into `content/notes/`. **The filename is the note's ID** — `bayes-theorem.md` is linked elsewhere as `[[bayes-theorem]]`.
-2. Give it frontmatter:
-
-```markdown
----
-title: "Bayes' theorem is bookkeeping for belief"
-folder: 02 Mathematics
-tags: [statistics, inference]
-created: 2026-07-24
-updated: 2026-07-26
-pdf: content/pdf/bayes.pdf
-summary: "One or two sentences. Used on cards, in search, and in hover previews."
----
-
-Your note starts here.
-```
-
-Only `title` really matters; everything else has a sensible default. Filenames starting with `_` are skipped, so `_template.md` and any `_draft-…` files stay unpublished. `folder` groups notes in the sidebar and creates the subject list. Wrap `title` and `summary` in quotes if they contain a colon.
-
-3. Run `python3 build.py`.
-
-### Attaching a PDF
-
-Put the file in `content/pdf/` and point `pdf:` at it. The note then gets a download button and an inline preview. Notes without a `pdf:` field simply don't show the panel.
-
----
-
-## What the Markdown supports
-
-Standard Markdown, plus the Obsidian pieces that matter for study notes:
-
-| Syntax | Result |
-| --- | --- |
-| `[[note-id]]` / `[[note-id\|Custom text]]` | Internal link, with hover preview |
-| `[[note-id#Heading]]` | Link that jumps to a section |
-| `#tag` | Clickable tag, also collected into the filter bar |
-| `> [!note]` `> [!tip]` `> [!warning]` `> [!info]` | Coloured callouts |
-| `- [ ]` / `- [x]` | Task lists |
-| `==highlight==` | Highlighted text |
-| `$inline$` and `$$display$$` | Math, rendered with KaTeX |
-| ` ```lang ` | Code block with a language label and copy button |
-
-Links are two-way: whenever note A links to note B, B automatically grows a **Linked from** entry and a node in the graph. Nothing to maintain by hand.
-
-Math uses KaTeX from a CDN. If you're offline or the CDN is blocked, the raw TeX shows instead — nothing breaks.
-
----
-
-## Getting around
-
-| Key | Action |
-| --- | --- |
-| `Ctrl`/`⌘` + `K`, or `/` | Quick switcher — searches titles, tags, and full text |
-| `↑` `↓` `↵` | Move and open in the switcher |
-| `Esc` | Close |
-
-The ribbon down the left edge toggles the file explorer, opens search, jumps to the graph, cycles reading width (normal → wide → full), and switches light/dark. Your choices persist between visits.
-
----
-
-## Make it yours
-
-**Name and intro** — edit `content/vault.json`. The `tagline` accepts inline HTML.
-
-**Colours** — every colour is a CSS variable at the top of `index.html`. The light theme lives in `:root`, dark in `[data-theme="dark"]`. To shift the accent, change `--accent` and `--accent-ink`; everything else follows.
-
-```css
---bg:      #F0EEE6;   /* page background  */
---surface: #F5F3EC;   /* sidebars         */
---card:    #FBFAF7;   /* cards, callouts  */
---ink:     #141413;   /* headings         */
---accent:  #D97757;   /* the clay accent  */
-```
-
-**Type** — `--serif` sets note body text and headings, `--sans` the interface, `--mono` code. They're loaded from Google Fonts in `<head>`, with system fallbacks if that's blocked.
-
-**Reading measure** — `--read-w` (default `44rem`) is the base column width the width toggle multiplies.
-
----
-
-## Publish it
-
-The site is static, so anywhere works. Push the folder to a repo and turn on GitHub Pages, drag it into Netlify, or copy it to any web host. Keep the `content/` folder alongside `index.html` — the note text is embedded in the HTML, but the PDFs are fetched from disk.
-
----
-
-## Layout
-
-```
-study-vault/
-├── index.html          the whole site: markup, styles, app, and note data
-├── build.py            reads content/notes/*.md → refreshes the data block
-├── content/
-│   ├── vault.json      site name and intro line
-│   ├── notes/          your Markdown files (one per note)
-│   │   └── _template.md
-│   └── pdf/            attachments
-└── README.md
-```
-
-The eight notes included are working examples — real content showing every feature. Delete them once yours are in.
+- `src/content.config.ts` 定义正文元数据。`src/notes/library.js` 读取集合，生成链接关系、章节、检索文本和经过 DOMPurify 清理的 HTML。解析规则在 `src/notes/markdown.js`。
+- `src/pages/Notes/index.astro` 生成目录，`n/[slug].astro` 生成单篇文章。`search.json.js` 生成按需加载的全文索引。
+- `src/layouts/NotesLayout.astro` 和 `src/components/notes/` 管理共用界面。`src/notes/reader.js` 负责公式排版、导航、搜索、阅读偏好和旧链接跳转。
+- `src/notes/profile.js` 管理签名和友链，`shared.js` 管理分类、链接与日期。`src/styles/notes.css` 和 `topaz.css` 仅由笔记布局引入。
+- 已有链接 `/Notes/#/n/linear-algebra-1?h=431-乘法计算` 会跳转到 `/Notes/n/linear-algebra-1/#431-乘法计算`。保留原文件名和标题有助于维持旧链接。
+- `tools/notes/excalidraw/` 中的原稿和字体轮廓转换工具仅供离线维护。网站直接使用 `public/Notes/excalidraw-svg/` 内的成品。

@@ -1,0 +1,105 @@
+---
+import NotesLayout from "../../../layouts/NotesLayout.astro";
+import { loadNotes } from "../../../notes/library.js";
+import { attachment, fmtDate, noteURL } from "../../../notes/shared.js";
+import { FRIEND_LINKS } from "../../../notes/profile.js";
+
+export async function getStaticPaths() {
+  const notes = await loadNotes();
+  const catalog = notes.map(({ meta }) => ({ meta }));
+  return notes.map(({ meta, html, headings }, index) => ({
+    params: { slug: meta.slug },
+    props: { notes: catalog, active: { meta, html, headings }, index },
+  }));
+}
+const { notes, active, index } = Astro.props;
+const n = active.meta;
+const prev = notes[index - 1]?.meta;
+const next = notes[index + 1]?.meta;
+const friend = FRIEND_LINKS[n.slug];
+---
+
+<NotesLayout notes={notes} active={active}>
+  <div class="pad">
+    <div class="wrap">
+      <article class="rise">
+        <header class="note-head">
+          <div class="note-kicker">
+            <a href="/Notes/">全部笔记</a>　/　{n.folder}
+          </div>
+          <h1 class="note-title">{n.title}</h1>
+          {n.unfinished && <div class="unfinished-note-badge">⚠ 本笔记尚未完成</div>}
+          {friend && (
+            <div class="friend-link">
+              <span class="fl-label">{friend.label}</span>
+              <a href={friend.url} target="_blank" rel="noopener">
+                {friend.desc} ↗
+              </a>
+            </div>
+          )}
+          <div class="note-meta">
+            <span title="按原稿创建日期估算">发布于 {fmtDate(n.created)}</span>
+            <span class="sep"></span>
+            <span>更新于 {fmtDate(n.updated)}</span>
+            <span class="sep"></span>
+            <span>{n.chars.toLocaleString("zh-CN")} 字符</span>
+            <a class="note-category" href={"/Notes/#/tag/" + encodeURIComponent(n.tags.at(-1))}>
+              {n.tags.at(-1)}
+            </a>
+          </div>
+        </header>
+        {n.pdf && (
+          <>
+            <div class="pdf-panel">
+              <div class="pdf-ico">{attachment(n)}</div>
+              <div class="pdf-txt">
+                <b>{n.pdf.split("/").pop()}</b>
+              </div>
+              <button class="btn btn-ghost" id="pdfToggle" type="button">
+                预览
+              </button>
+              <a class="btn btn-primary" href={n.pdf} download data-pdf-download>
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 3v12m0 0 4-4m-4 4-4-4M4 19h16" />
+                </svg>
+                下载
+              </a>
+            </div>
+            <div class="pdf-frame" id="pdfFrame" hidden></div>
+          </>
+        )}
+        <div
+          class="md"
+          id="mdBody"
+          data-headings={JSON.stringify(active.headings)}
+          set:html={active.html}
+        />
+        <div class="pager">
+          {prev ? (
+            <a class="pg" href={noteURL(prev)}>
+              <small>← 上一篇</small>
+              <b>{prev.title}</b>
+            </a>
+          ) : (
+            <span />
+          )}
+          {next && (
+            <a class="pg next" href={noteURL(next)}>
+              <small>下一篇 →</small>
+              <b>{next.title}</b>
+            </a>
+          )}
+        </div>
+      </article>
+    </div>
+  </div>
+</NotesLayout>

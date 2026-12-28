@@ -1,0 +1,120 @@
+---
+import NotesLayout from "../../layouts/NotesLayout.astro";
+import { loadNotes } from "../../notes/library.js";
+import { name, signature, friends } from "../../notes/profile.js";
+import { courseGroups, noteURL, fmtDate } from "../../notes/shared.js";
+
+const notes = await loadNotes();
+const folders = [...new Set(notes.map((n) => n.meta.folder))].sort();
+const groups = courseGroups(folders);
+---
+
+<NotesLayout notes={notes}>
+  <div class="wrap library rise">
+    <header class="hero">
+      <img class="author-portrait" src="/Notes/avatar.jpg" width="80" height="80" alt="头像" />
+      <h1 class="vault-name">
+        {name}
+        <span class="vault-suffix">：笔记集</span>
+      </h1>
+      <p class="vault-sub">
+        <em>
+          {signature.map((line, i) => (
+            <>
+              {i > 0 && <br />}
+              {line}
+            </>
+          ))}
+        </em>
+      </p>
+    </header>
+    <div class="catalog-layout">
+      <section class="catalog" aria-labelledby="listTitle">
+        <div class="sec-head">
+          <h2 class="sec-title" id="listTitle">
+            全部笔记
+          </h2>
+          <span id="countNote" aria-live="polite">
+            {folders.length} 门课 · {notes.length} 篇
+          </span>
+          <button id="resetScope" hidden>
+            清除筛选
+          </button>
+          <span class="date-label">最后更新</span>
+        </div>
+        <div class="cards" id="cardGrid">
+          {groups.map(([label, items]) => {
+            const rows = items.flatMap((folder) => notes.filter((n) => n.meta.folder === folder));
+            return (
+              <details class="catalog-group" open data-category={label}>
+                <summary>
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m9 6 6 6-6 6" />
+                  </svg>
+                  <h3>{label}</h3>
+                  <small>{rows.length} 篇</small>
+                </summary>
+                <div class="group-list">
+                  {rows.map(({ meta: n }) => (
+                      <div class="catalog-entry" data-slug={n.slug}>
+                        <a class="entry-link" href={noteURL(n)}>
+                          <span class="entry-title">{n.title}</span>
+                          <time datetime={n.updated} title={"最后更新于 " + n.updated}>
+                            {fmtDate(n.updated).slice(2)}
+                          </time>
+                        </a>
+                        {n.pdf?.toLowerCase().endsWith(".pdf") && (
+                          <a class="entry-download" href={n.pdf} download
+                            aria-label={`下载《${n.title}》PDF`} title="下载 PDF">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                              stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                              stroke-linejoin="round" aria-hidden="true">
+                              <path d="M12 3v12m-4-4 4 4 4-4M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" />
+                            </svg>
+                          </a>
+                        )}
+                      </div>
+                  ))}
+                </div>
+              </details>
+            );
+          })}
+          <p class="quiet" id="noMatches" hidden>
+            没有匹配的笔记，请更换类型或清除筛选。
+          </p>
+        </div>
+      </section>
+    </div>
+    <section class="sec" id="friendsSec">
+      <div class="sec-head">
+        <h2 class="sec-title">友链</h2>
+      </div>
+      <div class="friends-list" id="friendsList">
+        {friends.map((f) => (
+          <a class="friends-card" href={f.url} target="_blank" rel="noopener noreferrer">
+            <div class="fc-avatar" aria-hidden="true">
+              {f.initial}
+            </div>
+            <div class="fc-info">
+              <span class="fc-name">{f.name}</span>
+              <span class="fc-url">{new URL(f.url).hostname}</span>
+            </div>
+            <span class="fc-arrow" aria-hidden="true">
+              ↗
+            </span>
+          </a>
+        ))}
+      </div>
+    </section>
+  </div>
+</NotesLayout>

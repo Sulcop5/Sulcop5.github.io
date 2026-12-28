@@ -2,15 +2,73 @@
 const nav = [
   { label: '学习笔记', href: '/Notes/', key: 'Notes' },
   { label: '迫伞部', href: 'https://posanbu.github.io/', key: 'posanbu' },
-  { label: '音乐', href: '/Music/', key: 'Music' },
-  { label: 'Obsidian', href: '/Obsidian/', key: 'Obsidian' },
-  { label: '字体', href: '/Typography/', key: 'Typography' },
+  { label: '音乐', href: null, key: 'Music' },
+  { label: 'Obsidian', href: null, key: 'Obsidian' },
+  { label: '字体', href: null, key: 'Typography' },
 ] as const;
 interface Props { active?: typeof nav[number]["key"] }
 const {active} = Astro.props;
 ---
-      <div class="topbar-nav">
-        {nav.map((item) => (
-          <a href={item.href} aria-current={item.key === active ? "page" : undefined} class={item.key === active ? 'topbar-nav-link topbar-nav-link--active' : 'topbar-nav-link'}>{item.label}</a>
-        ))}
-      </div>
+<div class="topbar-nav">
+  {nav.map((item) => item.href ? (
+    <a href={item.href} aria-current={item.key === active ? "page" : undefined} class={item.key === active ? 'topbar-nav-link topbar-nav-link--active' : 'topbar-nav-link'}>{item.label}</a>
+  ) : (
+    <button type="button" class="topbar-nav-link" data-updating={item.label} aria-haspopup="dialog">{item.label}</button>
+  ))}
+</div>
+
+<dialog id="update-notice" aria-labelledby="update-message">
+  <p id="update-message"></p>
+  <button type="button">知道了</button>
+</dialog>
+
+<script>
+  const notice = document.querySelector<HTMLDialogElement>('#update-notice')!;
+  const message = notice.querySelector('p')!;
+  document.querySelectorAll<HTMLButtonElement>('[data-updating]').forEach((button) => {
+    button.addEventListener('click', () => {
+      message.textContent = '「' + button.dataset.updating + '」还在更新中';
+      notice.showModal();
+    });
+  });
+  notice.querySelector('button')!.addEventListener('click', () => notice.close());
+  notice.addEventListener('click', (event) => {
+    if (event.target !== notice) return;
+    const rect = notice.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom) notice.close();
+  });
+</script>
+
+<style>
+  :global(:where(button[data-updating])) {
+    font: inherit;
+    text-align: start;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+  #update-notice {
+    margin: auto;
+    padding: 36px 24px 28px;
+    width: min(340px, 90vw);
+    text-align: center;
+    background: var(--color-paper, #fffffb);
+    color: var(--color-ink, #2b2b2b);
+    border: 1px solid var(--color-border, #d9d4ce);
+    font: 18px/1.8 var(--font-display, serif);
+    letter-spacing: .06em;
+  }
+  #update-notice::backdrop { background: rgb(32 33 38 / 32%); }
+  #update-notice button {
+    margin-top: 22px;
+    padding: 7px 24px;
+    color: inherit;
+    background: transparent;
+    border: 1px solid var(--color-border, #d9d4ce);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  #update-notice button:hover { background: var(--color-surface, #f5f2ed); }
+</style>
