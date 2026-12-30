@@ -50,48 +50,13 @@ const tones = {
   amber: ["琥珀", "#fff9ef", "#855120", "#eac18a", "#29241d"],
 };
 let currentTone = store.get("tone", "jade");
-let currentMode = "light";
-
-// Keep the static icon as a fallback until the shared SVG is ready.
-let logo;
-function updateLogo() {
-  if (!logo) return;
-  const [, paper, ink, light, night] = tones[currentTone];
-  const dark = currentMode === "dark";
-  const accent = dark ? light : ink;
-  const background = dark ? night : paper;
-  const original = !dark && currentTone === "jade";
-  for (const [id, attr, color] of [
-    ["paper", "fill", background],
-    ["bulb", "stroke", accent],
-    ["sprout", "stroke", "color-mix(in srgb, " + accent + " 68%, " + background + ")"],
-  ]) {
-    const part = logo.querySelector("#" + id);
-    part.dataset.original ??= part.getAttribute(attr);
-    part.setAttribute(attr, original ? part.dataset.original : color);
-  }
-  const url = "data:image/svg+xml," + encodeURIComponent(logo.outerHTML);
-  $('link[rel="icon"]').href = url;
-}
-fetch($('link[rel="icon"]').href)
-  .then((response) => response.text())
-  .then((source) => {
-    const svg = new DOMParser().parseFromString(source, "image/svg+xml").documentElement;
-    if (svg.querySelector("#paper") && svg.querySelector("#bulb") && svg.querySelector("#sprout")) {
-      logo = svg;
-      updateLogo();
-    }
-  })
-  .catch(() => {
-    /* The original file still works without recoloring. */
-  });
 
 const browserScheme = matchMedia("(prefers-color-scheme: dark)");
 let modePreference = store.get("theme", "system");
 if (!["light", "dark", "system"].includes(modePreference)) modePreference = "system";
 
 function applyTheme(key) {
-  currentMode =
+  const currentMode =
     modePreference === "system" ? (browserScheme.matches ? "dark" : "light") : modePreference;
   document.documentElement.dataset.theme = currentMode;
   currentTone = Object.hasOwn(tones, key) ? key : "jade";
@@ -100,7 +65,6 @@ function applyTheme(key) {
   const root = document.documentElement.style;
   root.setProperty("--paper", currentMode === "dark" ? night : paper);
   root.setProperty("--tint", currentMode === "dark" ? light : ink);
-  updateLogo();
 }
 applyTheme(currentTone);
 browserScheme.addEventListener("change", () => {
@@ -332,6 +296,19 @@ function scrollToEl(t, smooth = true) {
   view.scrollTo({ top, behavior: smooth && !reduced() ? "smooth" : "instant" });
 }
 
+// Reuse the rendered math (including MathML), without nesting links or copying heading IDs.
+function appendOutlineLabel(link, parent) {
+  for (const node of parent.childNodes) {
+    if (node.nodeType === Node.TEXT_NODE) link.append(node.data);
+    else if (node.nodeType === Node.ELEMENT_NODE && !node.matches(".anchor, .footnote")) {
+      if (node.matches(".katex")) link.append(node.cloneNode(true));
+      else if (node.matches("br")) link.append(" ");
+      else if (node.matches("img")) link.append(node.alt);
+      else appendOutlineLabel(link, node);
+    }
+  }
+}
+
 function buildOutline(n, headings, fitInlineMath) {
   const targets = headings.map((h) => document.getElementById(h.id));
   const min = Math.min(3, ...headings.map((h) => h.level));
@@ -340,7 +317,7 @@ function buildOutline(n, headings, fitInlineMath) {
     <ul class="outline" id="outline">${headings
       .map(
         (h) => `<li>
-      <a style="--depth:${Math.min(3, h.level - min)}" href="${sectionURL(n, h.id)}">${esc(h.text)}</a></li>`,
+      <a style="--depth:${Math.min(3, h.level - min)}" href="${sectionURL(n, h.id)}"></a></li>`,
       )
       .join("")}</ul>`);
   $("#toStart").onclick = () => {
@@ -352,14 +329,16 @@ function buildOutline(n, headings, fitInlineMath) {
   const panel = $("#rightBody"),
     bar = $("#progBar"),
     pct = $("#readPct");
-  links.forEach(
-    (a, i) =>
-      (a.onclick = (e) => {
-        if (e.ctrlKey || e.metaKey || e.shiftKey || !targets[i]) return;
-        e.preventDefault();
-        jump(targets[i]);
-      }),
-  );
+  links.forEach((a, i) => {
+    const target = targets[i];
+    if (target) appendOutlineLabel(a, target);
+    if (!a.hasChildNodes()) a.textContent = headings[i].text;
+    a.onclick = (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || !target) return;
+      e.preventDefault();
+      jump(target);
+    };
+  });
   let offsets = [],
     active = -1,
     raf = 0,

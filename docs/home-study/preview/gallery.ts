@@ -16,6 +16,8 @@ let paused=reduced.matches, visible=false;
 let index=0, offset=0, elapsed=0, last=0, request=0, painted=-1;
 let width=1, pad=0, stagger=0, viewport=1;
 let count=1, margin=0;
+let drag: { id:number; x:number; y:number; start:number; active:boolean } | null=null;
+let suppressClick=false;
 
 function size(){
   width=items[0].getBoundingClientRect().width;
@@ -54,7 +56,7 @@ function tick(now:number){
   request=0;
   const dt=last ? Math.min(.05,(now-last)/1000) : 0;
   last=now;
-  if(offset!==index){
+  if(!drag?.active && offset!==index){
     offset+=(index-offset)*(1-Math.exp(-dt*9));
     if(Math.abs(index-offset)<.001) offset=index;
   }
@@ -80,14 +82,63 @@ document.addEventListener('visibilitychange',schedule);
 document.querySelectorAll('dialog').forEach(d=>new MutationObserver(schedule).observe(d,{attributes:true,attributeFilter:['open']}));
 new IntersectionObserver(([entry])=>{ visible=entry.isIntersecting; schedule(); }).observe(strip);
 
-// Only the two controls change the destination. The drawings keep their own clock.
+function settle(destination:number){
+  index=destination;
+  if(paused) offset=index;
+  render();
+  schedule();
+}
+
 transport.querySelectorAll<HTMLButtonElement>('[data-step]').forEach(button=>{
-  button.onclick=()=>{
-    index+=Number(button.dataset.step);
-    if(paused){
-      offset=index;
-      render(true);
-    }
-    schedule();
-  };
+  button.onclick=()=>settle(index+Number(button.dataset.step));
 });
+
+// Leave taps and vertical scrolling to the browser until a horizontal drag is clear.
+strip.addEventListener('dragstart',event=>event.preventDefault());
+strip.addEventListener('pointerdown',event=>{
+  if(!event.isPrimary || event.button!==0 || drag) return;
+  suppressClick=false;
+  drag={id:event.pointerId,x:event.clientX,y:event.clientY,start:offset,active:false};
+});
+window.addEventListener('pointermove',event=>{
+  if(!drag || drag.id!==event.pointerId) return;
+  const dx=event.clientX-drag.x;
+  if(!drag.active){
+    const dy=event.clientY-drag.y;
+    if(Math.max(Math.abs(dx),Math.abs(dy))<7) return;
+    if(Math.abs(dy)>=Math.abs(dx)){
+      drag=null;
+      return;
+    }
+    drag.active=true;
+    drag.start=offset;
+    suppressClick=true;
+    strip.setPointerCapture(event.pointerId);
+    strip.classList.add('dragging');
+  }
+  offset=drag.start-dx/width;
+  if(paused) render();
+});
+function endDrag(event:PointerEvent){
+  if(!drag || drag.id!==event.pointerId) return;
+  const {active,start}=drag;
+  drag=null;
+  if(!active) return;
+  strip.classList.remove('dragging');
+  const delta=offset-start;
+  // A short deliberate swipe advances one panel. Longer drags can skip several.
+  const distance=Math.abs(delta);
+  const target=Math.round(offset);
+  const step=target===Math.round(start) && distance>=.2 ? Math.sign(delta) : 0;
+  settle(target+step);
+}
+window.addEventListener('pointerup',endDrag);
+window.addEventListener('pointercancel',endDrag);
+strip.addEventListener('lostpointercapture',event=>{
+  if(event.target===strip) endDrag(event);
+});
+strip.addEventListener('click',event=>{
+  if(!suppressClick || event.detail===0) return;
+  event.preventDefault();
+  event.stopPropagation();
+},true);

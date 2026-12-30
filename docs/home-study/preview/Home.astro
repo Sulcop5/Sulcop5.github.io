@@ -2,8 +2,7 @@
 import { name, signature } from '../../../src/notes/profile.js';
 import './paper.css';
 import Plates from './Plates.astro';
-import activeSeal from './art/seal-active.svg?url&no-inline';
-import idleSeal from './art/seal-idle.svg?url&no-inline';
+import DiceIcon from '../../../src/components/DiceIcon.astro';
 
 const sections = [
   { label: '学习笔记', art: 'leaves', href: '/Notes/' },
@@ -20,7 +19,7 @@ const stamp = 'Fuyukara、Kururu。';
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f4f1e9" />
-    <link rel="icon" href={activeSeal} data-idle={idleSeal} type="image/svg+xml" sizes="any" />
+    <DiceIcon />
     <title>{name} · 个人网站</title>
   </head>
   <body id="top">
@@ -123,17 +122,6 @@ const stamp = 'Fuyukara、Kururu。';
     </dialog>
     <script>
       import './gallery';
-      const favicon = document.querySelector<HTMLLinkElement>('link[rel="icon"]')!;
-      const active = favicon.href;
-      const idle = new URL(favicon.dataset.idle!, document.baseURI).href;
-      function syncSeal() {
-        const target = document.hidden ? idle : active;
-        if (favicon.href !== target) favicon.href = target;
-      }
-      document.addEventListener('visibilitychange', syncSeal);
-      window.addEventListener('pageshow', syncSeal);
-      syncSeal();
-
       const profile = document.querySelector<HTMLDialogElement>('#profile')!;
       document.querySelector('[aria-controls="profile"]')!.addEventListener('click', () => profile.showModal());
       const modal = document.querySelector<HTMLDialogElement>('#notice')!;

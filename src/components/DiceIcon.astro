@@ -1,0 +1,17 @@
+---
+import activeSeal from '../../docs/home-study/preview/art/seal-active.svg?url&no-inline';
+import idleSeal from '../../docs/home-study/preview/art/seal-idle.svg?url&no-inline';
+---
+<link rel="icon" href={activeSeal} data-idle={idleSeal} type="image/svg+xml" sizes="any" />
+<script>
+  const icon = document.querySelector<HTMLLinkElement>('link[rel="icon"][data-idle]')!;
+  const active = icon.href;
+  const idle = new URL(icon.dataset.idle!, document.baseURI).href;
+  function syncSeal() {
+    const target = document.hidden ? idle : active;
+    if (icon.href !== target) icon.href = target;
+  }
+  document.addEventListener('visibilitychange', syncSeal);
+  window.addEventListener('pageshow', syncSeal);
+  syncSeal();
+</script>

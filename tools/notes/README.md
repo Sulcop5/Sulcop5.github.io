@@ -21,6 +21,19 @@ summary: ""
 
 运行 `npm run build` 后执行 `npm run check:notes`，再用 `npm run preview` 检查构建结果。以上命令都不会提交或上传。
 
+## 笔记字体
+
+标题使用仓耳明楷 W04，正文使用仓耳云黑 W03、W05，界面使用 ChiuKong Gothic MN Regular、Bold，代码使用 Fira Code Medium。`src/styles/fonts/` 下的 WOFF2 子集由 Astro 打包，阅读设备无需安装原字体。明楷本身缺少的部分汉字会使用后备字体。
+
+新增笔记、修改标题或界面文字后，在项目根目录重新生成子集，再构建预览。脚本扫描笔记、界面和样式，额外保留常用标点、数字和数学符号。原字体文件名见 `subset_fonts.py` 的 `FONTS` 表。可将命令中的目录换成存放原字体的目录。
+
+```powershell
+py -3.14 -m pip install "fonttools[woff]==4.63.0" "brotli==1.2.0"
+py -3.14 tools/notes/subset_fonts.py "$env:LOCALAPPDATA\Microsoft\Windows\Fonts"
+```
+
+本地预览和静态站点使用相同的字体子集。上传源码或发布静态站点前请确认仓耳字体授权涵盖字体子集、网页嵌入及分发。脚本保留原字体版权和授权信息，并将项目 `public/home-fonts-OFL.txt` 中的 SIL OFL 1.1 正文写入 ChiuKong 和 Fira Code 的字体许可字段。
+
 ## 文件分工
 
 - `src/content.config.ts` 定义正文元数据。`src/notes/library.js` 读取集合，生成链接关系、章节、检索文本和经过 DOMPurify 清理的 HTML。解析规则在 `src/notes/markdown.js`。

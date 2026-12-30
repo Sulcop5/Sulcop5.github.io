@@ -301,7 +301,7 @@ function parse(src, ctx = {}) {
         Object.entries(footnotes)
           .map(
             ([k, v]) =>
-              `<li id="fn-${k}"><a href="#fnref-${k}" class="footnote-backref">↩</a> ${inline(v, ctx)}</li>`,
+              `<li id="fn-${k}"><a href="#fnref-${k}" class="footnote-backref" aria-label="返回引用位置">←</a> ${inline(v, ctx)}</li>`,
           )
           .join("") +
         "</ol></section>",
