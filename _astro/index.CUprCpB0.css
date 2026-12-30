@@ -125,7 +125,7 @@ h1 { font: 400 clamp(50px, 6.32vw, 106px)/1.18 "Fuyu Ink", var(--display); lette
 .imprint p { margin-top: clamp(12px, 1.36vw, 24px); font-size: clamp(19px, 1.7vw, 28px); color: #49483f; line-height: 1.48; }
 .wish { top: 65.5%; color: var(--quiet); font-size: 19px; letter-spacing: .15em; }
 
-#contents { padding: clamp(20px,4svh,50px) 0 clamp(60px,8svh,100px); }
+#contents { padding: clamp(20px,4svh,50px) 0 clamp(60px,8svh,100px); -webkit-tap-highlight-color:rgb(33 76 61 / 8%); }
 .transport:not([hidden]) { display:flex; justify-content:center; gap:clamp(20px,3vw,48px); }
 .transport button {
   display:grid; place-items:center; width:60px; height:46px;
@@ -135,16 +135,19 @@ h1 { font: 400 clamp(50px, 6.32vw, 106px)/1.18 "Fuyu Ink", var(--display); lette
 .transport svg { width:42px; fill:none; stroke:currentColor; stroke-width:1.25; }
 #contents ol {
   /* The engraved rules extend up to 1.29 times the SVG viewport. */
-  --panel:max(32.5vw,294px);
-  --size:min(calc(var(--panel) * .68),430px,46svh);
+  --panel:32.5%;
+  --size:min(22.1vw,430px,46svh);
   --shift:clamp(124px,min(16vw,25svh),240px);
   --headroom:clamp(40px,5vw,80px);
   position:relative; display:flex; overflow-x:auto; align-items:start;
+  scrollbar-width:none;
   padding-block:var(--headroom) 20px;
 }
+#contents ol::-webkit-scrollbar { display:none; }
 #contents li { flex:none; width:var(--panel); }
 #contents li:nth-child(even) { margin-top:var(--shift); }
-#contents .moving { overflow:clip; touch-action:pan-y pinch-zoom; user-select:none; }
+#contents .moving { overflow:clip; touch-action:pan-y pinch-zoom; -webkit-user-select:none; user-select:none; cursor:grab; }
+#contents .moving.dragging, #contents .dragging .volume { cursor:grabbing; }
 #contents .moving li { margin:0; position:absolute; top:0; left:0; will-change:transform; }
 #contents .moving { height:calc(var(--size) * .84 + var(--shift) + 102px + var(--headroom)); }
 .volume {
@@ -161,13 +164,31 @@ h1 { font: 400 clamp(50px, 6.32vw, 106px)/1.18 "Fuyu Ink", var(--display); lette
   text-decoration:underline 1px transparent; text-underline-offset:.32em;
   transition:text-decoration-color .35s;
 }
-.volume:is(:hover,:focus-visible) .volume-title { text-decoration-color:currentColor; }
+.volume:focus-visible .volume-title { text-decoration-color:currentColor; }
+@media (hover:hover) {
+  .moving:not(.dragging) .volume:hover .volume-title { text-decoration-color:currentColor; }
+}
 .volume-title.latin { font:italic 400 clamp(24px,2.1vw,35px)/1.32 var(--roman); letter-spacing:.025em; }
 .arrow { width:20px; color:var(--pine); }
 .status { font-size:13px; color:var(--quiet); letter-spacing:.1em; }
+@media (max-width:900px) {
+  #contents ol {
+    --panel:calc(100% / 3);
+    --size:min(23.5vw,46svh);
+    --shift:clamp(48px,15vw,124px);
+    --headroom:clamp(16px,4vw,36px);
+  }
+  .caption { gap:clamp(4px,1.25vw,10px); white-space:nowrap; }
+  .volume-title,.volume-title.latin { font-size:clamp(16px,4.5vw,23px); }
+  .volume-title { letter-spacing:.06em; padding-left:.06em; }
+  .arrow { width:clamp(14px,4vw,20px); }
+}
 @media (max-width:600px) {
-  #contents ol { --panel:clamp(248px,78vw,294px); --shift:clamp(94px,28vw,124px); }
-  #contents { padding-bottom:42px; }
+  #contents { padding-bottom:30px; }
+  .transport svg { width:34px; }
+  .volume { width:100%; padding-block:8px; }
+  button.volume .caption { flex-direction:column; gap:2px; }
+  .status { font-size:12px; line-height:1.5; }
 }
 /* Colophon. Brand silhouettes from Simple Icons 11.15.0 (CC0). */
 footer { border-top: 1px solid rgb(40 40 35 / 64%); }

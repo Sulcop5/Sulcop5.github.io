@@ -1429,27 +1429,46 @@ Study Vault — Claude-inspired palette, Obsidian-inspired shell
      color: var(--faint);
      margin-top: 2px;
    }
-/* Blue Topaz · Autumn Topaz. Use installed fonts without distributing font files. */
+/* The same note and interface subsets are used on every device. */
 @font-face {
   font-family: "Vault Yun";
-  src: local("仓耳云黑 W03"), local("TsangerYunHei W03");
+  src: url("/_astro/YunHei-W03.BACn69b6.woff2") format("woff2");
   font-weight: 400;
+  font-display: swap;
 }
 @font-face {
   font-family: "Vault Yun";
-  src: local("仓耳云黑 W05"), local("TsangerYunHei W05");
+  src: url("/_astro/YunHei-W05.BZoFfUYm.woff2") format("woff2");
   font-weight: 600 900;
+  font-display: swap;
 }
 @font-face {
   font-family: "Vault Kai";
-  src: local("TsangerMingKai W04"), local("仓耳明楷 W04");
+  src: url("/_astro/MingKai-W04.CBx_T5xP.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Vault Sans";
+  src: url("/_astro/ChiuKong-Regular.s7j9eGTO.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Vault Sans";
+  src: url("/_astro/ChiuKong-Bold.CdLTCzsC.woff2") format("woff2");
+  font-weight: 600 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Vault Mono";
+  src: url("/_astro/FiraCode-Medium.BNrO11K5.woff2") format("woff2");
+  font-display: swap;
 }
 /* All swatches share the same typography and interaction rules. */
 html[data-palette="topaz"] {
-  --sans: "ChiuKong Gothic MN", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
-  --mono: "Fira Code", "Operator Mono", "Cascadia Code", Consolas, monospace;
-  --body-font: "Vault Yun", "仓耳云黑", "TsangerYunHei", "仓耳明楷", var(--sans);
-  --serif: "Vault Kai", "TsangerMingKai", "仓耳明楷", "Kaiti SC", KaiTi, "Songti SC", "Noto Serif CJK SC", serif;
+  --sans: "Vault Sans", "ChiuKong Gothic MN", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --mono: "Vault Mono", "Fira Code", "Vault Sans", Consolas, monospace;
+  --body-font: "Vault Yun", var(--sans);
+  --serif: "Vault Kai", "Vault Yun", var(--sans);
   --paper: #fafaf3; --tint: #005a43;
   --bg: var(--paper);
   --surface: color-mix(in srgb,var(--paper),var(--tint) 2.8%);
@@ -1460,6 +1479,7 @@ html[data-palette="topaz"] {
   --faint: color-mix(in srgb,var(--ink) 69%,var(--bg));
   --line: color-mix(in srgb,var(--ink) 17%,var(--bg));
   --line-soft: color-mix(in srgb,var(--ink) 10%,var(--bg));
+  --rule: color-mix(in srgb,var(--tint) 33%,var(--paper));
   --accent: var(--tint); --accent-ink: var(--tint); --heading: var(--tint);
   --accent-soft: color-mix(in srgb,var(--tint) 8%,transparent);
   --accent-line: color-mix(in srgb,var(--tint) 32%,transparent);
@@ -1467,6 +1487,9 @@ html[data-palette="topaz"] {
   --em: color-mix(in srgb,var(--accent) 90%,var(--ink));
 
   color-scheme: light;
+  -webkit-tap-highlight-color: var(--accent-soft);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 html[data-theme="dark"] { color-scheme:dark; }
 body { font-variant-numeric:tabular-nums; }
@@ -1534,7 +1557,7 @@ body[data-left=on] .side-l {
   transform:translateX(0);
   transition:transform .25s cubic-bezier(.2,.75,.25,1);
 }
-.side-r { transition:visibility 0s .19s; }
+.side-r { background:var(--paper); transition:visibility 0s .19s; }
 body[data-left=off] .side-l,body[data-right=off] .side-r { visibility:hidden; }
 body[data-left=on] .side-l,body[data-right=on] .side-r { visibility:visible; transition-delay:0s; }
 .pane-tabs { display:flex; align-items:center; gap:4px; border-bottom:1px solid var(--line); padding:8px; }
@@ -1583,9 +1606,16 @@ details[open]>summary svg,[data-fold][aria-expanded=true] svg { transform:rotate
 .result mark { background:var(--accent-line); color:var(--ink); }
 summary { cursor:pointer; display:flex; align-items:center; gap:7px; list-style:none; }
 summary::-webkit-details-marker { display:none; }
-.link-group { border-bottom:1px solid var(--line); padding-bottom:12px; margin-bottom:12px; }
-.link-group summary { font-size:13px; font-weight:600; padding:7px 4px; }
-.link-group .quiet { font-size:13px; padding-inline:6px; }
+.link-group { margin-bottom:16px; }
+.link-group summary { font:600 14px/1.6 var(--sans); letter-spacing:.035em; }
+.link-group summary small { font-weight:400; letter-spacing:normal; }
+.link-group .quiet { margin:0; padding:10px 4px 0 23px; line-height:1.65; }
+.link-group .result {
+  padding:9px 4px 9px 23px; border-bottom:1px solid var(--line-soft); border-radius:0;
+  font:15px/1.55 var(--body-font);
+}
+.link-group .result strong { font-weight:400; }
+.link-group .result span { font-family:var(--sans); }
 .scrim-side { left:var(--ribbon-w); background:rgba(12,17,16,.12); }
 @media(max-width:1220px){
   html[data-palette=topaz] { --right-w:0px; }
@@ -1602,7 +1632,7 @@ summary::-webkit-details-marker { display:none; }
   .side-r { transition:transform .19s ease-out,visibility 0s .19s; }
 }
 /* Catalogue */
-.library { --rule:color-mix(in srgb,var(--accent) 33%,var(--paper)); width:min(880px,90%); max-width:none; }
+.library { width:min(880px,90%); max-width:none; }
 .library { padding-bottom:10vh; }
 .library .hero {
   display:flex; align-items:center; gap:24px; margin:0; padding:36px 0;
@@ -1625,7 +1655,7 @@ summary::-webkit-details-marker { display:none; }
 .date-label { margin-left:auto; padding-right:44px; }
 .cards { display:block; }
 .catalog-group { margin:0 0 20px; }
-.catalog-group summary { padding:7px 4px; color:var(--heading); border-bottom:1px solid var(--rule); }
+.catalog-group summary,.link-group summary { padding:7px 4px; color:var(--heading); border-bottom:1px solid var(--rule); }
 .catalog-group summary :is(h2,h3) { font:600 15px/1.6 var(--sans); letter-spacing:.035em; margin:0; }
 .catalog-group summary small { font:12px var(--sans); color:var(--faint); }
 .catalog-group[open] .group-list { animation:appear .17s ease-out; }
@@ -1648,7 +1678,7 @@ summary::-webkit-details-marker { display:none; }
 @container center (max-width:680px){
   .library .hero { display:grid; grid-template-columns:auto 1fr; gap:12px; padding:22px 0; }
   .author-portrait { width:42px; height:42px; }
-  .library h1.vault-name { font-size:min(8.8cqi,36px); }
+  .library h1.vault-name { font-size:min(8.8cqi,calc(11cqi - 8px),36px); }
   .library .vault-sub { grid-column:1/-1; margin:0; border:none; padding:0; font-size:16px; }
   .library .catalog-layout { padding-top:20px; }
   .library .sec-title { font-size:24px; }
@@ -1659,6 +1689,12 @@ summary::-webkit-details-marker { display:none; }
   .entry-link { padding-left:6px; gap:8px; }
   .catalog-entry time { font-size:12px; }
   .date-label { padding-right:36px; }
+}
+@container center (max-width:310px){
+  .library .sec-title { font-size:21px; }
+  .library .sec-head { gap:6px; }
+  .date-label { padding-right:28px; }
+  .date-label,#countNote { font-size:12px; }
 }
 .friends-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr)); }
 .friends-card { gap:12px; padding:12px 0; border-radius:0; border-bottom:1px solid var(--line-soft); }
@@ -1768,7 +1804,7 @@ html[data-theme="dark"] .md img[src^="excalidraw-svg/"] {
 }
 .md figcaption,.md p:has(>img:only-child) + p:has(>em:only-child) { text-align:center; color:var(--muted); font-size:.8em; }
 .md .math { color:inherit; font-size:1em; font-family:inherit; }
-.md .katex { font-size:1.03em; line-height:1.22; overflow-wrap:normal; text-autospace:no-autospace; }
+.md .katex,#outline .katex { font-size:1.03em; line-height:1.22; overflow-wrap:normal; text-autospace:no-autospace; }
 .md em .math:not(.math-block):not(:is(h1,h2,h3,h4,h5,h6) *) { color:var(--em); }
 .md .math-block,.md .math.math-block {
   display:block; max-width:100%; padding:.45em .14em .55em; border:none; border-radius:0;
@@ -1884,7 +1920,7 @@ html[data-theme="dark"] .md img[src^="excalidraw-svg/"] {
 .md .katex { text-autospace:no-autospace; }
 #outline a { border-width:0; border-radius:4px; }
 #outline li:has(>a[style="--depth:0"]) { margin-top:6px; font-weight:600; }
-#outline a[style="--depth:0"] { color:var(--ink); font-weight:600; }
+#outline a[style="--depth:0"] { color:var(--heading); font-weight:600; }
 @container center (max-width:540px){
   .pad { padding-inline:16px; }
   .note-head { padding-top:22px; }
