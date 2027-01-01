@@ -1,0 +1,6 @@
+---
+import { text, type Field } from './release';
+interface Props { field: Field; class?: string }
+const { field, class: className } = Astro.props;
+---
+<span class={className} data-copy={import.meta.env.DEV ? field : undefined}>{text(field)}</span>

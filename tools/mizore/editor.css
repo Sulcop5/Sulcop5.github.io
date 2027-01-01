@@ -1,0 +1,84 @@
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+:root {
+  --blue: #145bc9;
+  --line: #dbe3ec;
+  --mute: #536780;
+  color: #13273f;
+  font: 14px/1.55 "Segoe UI", "Microsoft YaHei", sans-serif;
+}
+body, h1, h2, p { margin: 0 }
+body { display: grid; height: 100dvh; grid-template-rows: auto 1fr }
+header, nav, .sizes, .title { display: flex; align-items: center; gap: 12px }
+header { border-bottom: 1px solid var(--line); padding: 12px 22px }
+h1 { font-size: 16px }
+h1 span { margin-right: 8px; font-size: 18px; letter-spacing: -.04em }
+.local { padding: 2px 8px; color: var(--blue); background: #eef5ff; border-radius: 6px; font-size: 12px }
+output { margin-left: auto; color: var(--mute); font-size: 13px }
+output.dirty { color: #99510e }
+button, input, textarea { font: inherit; color: inherit }
+button, a { font-weight: 500; cursor: pointer; color: var(--mute); text-decoration: none }
+button { border: none; border-radius: 8px; padding: 7px 12px; background: transparent; white-space: nowrap }
+button:hover, a:hover { color: var(--blue) }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px }
+#save { padding: 10px 16px; background: var(--blue); color: white }
+#save:hover { background: #0c479f }
+#save:disabled { cursor: default; background: #e8eef5; color: var(--mute) }
+kbd { font: inherit; font-size: 12px; margin-left: 6px; opacity: .8 }
+main { display: grid; grid-template-columns: minmax(0,1fr) clamp(360px, 28vw, 460px); min-height: 0 }
+.preview { display: flex; flex-direction: column; min-height: 0; background: #edf1f6 }
+nav { padding: 12px 20px; font-size: 13px }
+.sizes { gap: 0; background: #dde5ef; padding: 3px; border-radius: 10px }
+[aria-pressed=true] { background: white; color: var(--blue); box-shadow: 0 1px 3px #29457514 }
+#pick::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: currentColor; margin-right: 7px; vertical-align: 2px }
+nav a { margin-left: auto }
+.canvas { flex: 1; min-height: 0; margin: 0 20px 20px; position: relative; overflow: hidden }
+iframe {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border: 1px solid #cfdbe6;
+  border-radius: 16px;
+  background: white;
+  transform: translate(-50%, -50%) scale(var(--scale, 1));
+}
+aside { border-left: 1px solid var(--line); display: flex; min-height: 0; flex-direction: column }
+.intro, #fields { padding: 18px 22px }
+.intro { border-bottom: 1px solid var(--line) }
+h2 { font-size: 18px }
+p, small { display: block; color: var(--mute); font-size: 13px; margin-top: 6px }
+input, textarea { width: 100%; padding: 9px 11px; border: 1px solid #cdd9e6; border-radius: 8px; background: white }
+input { margin-top: 12px; background: #f7f9fc }
+textarea { display: block; resize: vertical; min-height: 42px; line-height: 1.6 }
+textarea:focus { border-color: var(--blue); outline: 3px solid #dfefff }
+#fields { min-height: 0; overflow-y: auto; scrollbar-gutter: stable; padding-block: 0 32px }
+details { border-bottom: 1px solid var(--line); padding-block: 6px }
+summary { cursor: pointer; font-weight: 600; font-size: 15px; line-height: 40px }
+summary::marker { color: #7f90a5; font-size: 12px }
+.field { margin: 4px 0 18px; scroll-margin: 16px }
+.title { margin-bottom: 6px; color: var(--mute); font-size: 13px; min-height: 23px }
+.title button { padding: 0; margin-left: auto; font-size: 12px; color: var(--blue) }
+.changed label::after { content: ' •'; color: #bd620e }
+#empty, #error { padding: 10px 0 0 }
+#empty { text-align: center }
+#error { color: #af3228 }
+#error:empty { display: none }
+@media (max-width: 960px) {
+  main { grid-template-columns: 1fr; grid-template-rows: 44% 56% }
+  aside { border-top: 1px solid var(--line); border-left: none }
+  header, nav { padding: 8px 12px; gap: 8px }
+  .canvas { margin: 0 8px 8px }
+  .intro { padding: 10px 16px }
+  .intro p, h2, kbd { display: none }
+  input { margin-top: 0 }
+}
+@media (max-width: 560px) {
+  h1 span, .local { display: none }
+  nav { font-size: 12px; gap: 4px }
+  nav button { padding: 6px }
+  nav a { font-size: 0 }
+  nav a::after { content: '预览 ↗'; font-size: 12px }
+  #save { padding: 8px 10px }
+  header img { height: 26px; width: 26px }
+  output { font-size: 12px }
+}

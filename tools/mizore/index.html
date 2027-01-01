@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/Mizore-Player/icon.png">
+  <title>Mizore Player · 文案调试</title>
+  <link rel="stylesheet" href="/edit/editor.css">
+</head>
+<body>
+  <header>
+    <img src="/Mizore-Player/icon.png" width="32" height="32" alt="">
+    <h1><span>Mizore Player</span> 文案调试</h1>
+    <span class="local">仅本地</span>
+    <output id="status">正在加载…</output>
+    <button id="save" disabled>保存文案 <kbd>Ctrl S</kbd></button>
+  </header>
+  <main>
+    <section class="preview" aria-label="实时预览">
+      <nav>
+        <div class="sizes" aria-label="预览尺寸">
+          <button data-size="1440" aria-pressed="true">桌面</button>
+          <button data-size="390" aria-pressed="false">手机</button>
+          <button data-size="0" aria-pressed="false">自适应</button>
+        </div>
+        <button id="pick" aria-pressed="true" title="关闭后可直接操作页面">点选文字</button>
+        <a href="/Mizore-Player/" target="_blank" rel="noopener">查看已保存页面 ↗</a>
+      </nav>
+      <div class="canvas">
+        <iframe title="Mizore Player 发布页预览"></iframe>
+      </div>
+    </section>
+    <aside>
+      <div class="intro">
+        <h2>页面文案</h2>
+        <p>点击预览中的文字，或在下方查找。保存只更新本地文件，不会发布。</p>
+        <input id="search" type="search" aria-label="搜索文案" placeholder="搜索标题或正文">
+        <div id="error" role="alert"></div>
+      </div>
+      <div id="fields"></div>
+      <p id="empty" hidden>没有匹配的文案</p>
+    </aside>
+  </main>
+  <script type="module" src="/edit/editor.js"></script>
+</body>
+</html>

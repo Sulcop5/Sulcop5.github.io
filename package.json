@@ -7,6 +7,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "edit:mizore": "node tools/mizore/editor.mjs",
     "check:notes": "node tools/notes/check.mjs"
   },
   "dependencies": {
