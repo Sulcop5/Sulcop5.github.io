@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-type="software" data-buttons="solid" data-radius="round" data-motion="live">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="base-uri 'none'; object-src 'none'; form-action 'none'; frame-src 'self'; script-src 'self' https://www.googletagmanager.com 'sha256-DR13LpislSUUZanl6OkCxWjPLGdrTu01aqk9PRSZ6gU=' 'sha256-ozsGVvSSfSRSRKapQySxYMOju9dk+DHK+mtPmVv9vVE='">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Mizore Player · 网易云播放页优化插件</title>
+    <meta name="description" content="下载 Mizore Player 4.7.5，为网易云音乐 3.x 提供播放界面优化、古典模式和多种播放背景等多种功能。">
+    <meta name="theme-color" content="#f6f9fd">
+    <meta name="page-type" content="software">
+    <meta name="site-kind" content="software">
+    <meta property="og:title" content="Mizore Player · 网易云播放页优化插件">
+    <meta property="og:description" content="下载 Mizore Player 4.7.5，为网易云音乐 3.x 提供播放界面优化、古典模式和多种播放背景等多种功能。">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://sulcop5.github.io/Mizore-Player/lyrics-1600.webp">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://sulcop5.github.io/Mizore-Player/">
+    <link rel="icon" type="image/png" href="/Mizore-Player/icon.png">
+    <link rel="stylesheet" href="/Mizore-Player/assets/motion/motion.css">
+    <script>
+      document.documentElement.classList.add('m-enter');
+      setTimeout(() => document.documentElement.classList.add('m-enter-done'), 700);
+    </script>
+  <link rel="stylesheet" href="/_astro/index.CBvh8LgC.css"></head>
+  <body>
+    <header class="nav">
+      <div class="wrap">
+        <a class="skip-link" href="#top"><span>跳至正文</span></a>
+        <a class="brand" href="#top">
+          <img src="/Mizore-Player/icon.png" width="36" height="36" alt="">
+          <span>Mizore Player</span>
+        </a>
+        <nav aria-label="导航">
+          <a href="#install"><span>安装指南</span></a>
+          <a class="github" href="https://github.com/sulcop5" rel="noopener noreferrer" target="_blank" aria-label="Sulcop5 的 GitHub 主页">
+            <img src="/_astro/github.QpYQ9fJQ.svg" width="20" height="20" alt="">
+            <span>GitHub</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">
+  <path d="M6 18 18 6M7.5 6H18v10.5"></path>
+</svg>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero hero--split" aria-labelledby="player" data-enter>
+        <svg class="waves" viewBox="0 0 1440 450" preserveAspectRatio="none" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="tide">
+              <stop stop-color="#699bea"></stop>
+              <stop offset=".55" stop-color="#8eb4f5"></stop>
+              <stop offset="1" stop-color="#fff"></stop>
+            </linearGradient>
+          </defs>
+          <g stroke="url(#tide)" stroke-width="1">
+            <path d="M-5 125 C370 580 810 120 1090 205 S1510 150 1570 15"></path><path d="M-5 133 C370 574 810 116 1090 210 S1510 152 1570 24"></path><path d="M-5 141 C370 568 810 112 1090 215 S1510 154 1570 33"></path><path d="M-5 149 C370 562 810 108 1090 220 S1510 156 1570 42"></path><path d="M-5 157 C370 556 810 104 1090 225 S1510 158 1570 51"></path><path d="M-5 165 C370 550 810 100 1090 230 S1510 160 1570 60"></path><path d="M-5 173 C370 544 810 96 1090 235 S1510 162 1570 69"></path><path d="M-5 181 C370 538 810 92 1090 240 S1510 164 1570 78"></path><path d="M-5 189 C370 532 810 88 1090 245 S1510 166 1570 87"></path><path d="M-5 197 C370 526 810 84 1090 250 S1510 168 1570 96"></path><path d="M-5 205 C370 520 810 80 1090 255 S1510 170 1570 105"></path><path d="M-5 213 C370 514 810 76 1090 260 S1510 172 1570 114"></path><path d="M-5 221 C370 508 810 72 1090 265 S1510 174 1570 123"></path><path d="M-5 229 C370 502 810 68 1090 270 S1510 176 1570 132"></path><path d="M-5 237 C370 496 810 64 1090 275 S1510 178 1570 141"></path><path d="M-5 245 C370 490 810 60 1090 280 S1510 180 1570 150"></path><path d="M-5 253 C370 484 810 56 1090 285 S1510 182 1570 159"></path><path d="M-5 261 C370 478 810 52 1090 290 S1510 184 1570 168"></path><path d="M-5 269 C370 472 810 48 1090 295 S1510 186 1570 177"></path><path d="M-5 277 C370 466 810 44 1090 300 S1510 188 1570 186"></path><path d="M-5 285 C370 460 810 40 1090 305 S1510 190 1570 195"></path><path d="M-5 293 C370 454 810 36 1090 310 S1510 192 1570 204"></path><path d="M-5 301 C370 448 810 32 1090 315 S1510 194 1570 213"></path><path d="M-5 309 C370 442 810 28 1090 320 S1510 196 1570 222"></path><path d="M-5 317 C370 436 810 24 1090 325 S1510 198 1570 231"></path><path d="M-5 325 C370 430 810 20 1090 330 S1510 200 1570 240"></path><path d="M-5 333 C370 424 810 16 1090 335 S1510 202 1570 249"></path><path d="M-5 341 C370 418 810 12 1090 340 S1510 204 1570 258"></path><path d="M-5 349 C370 412 810 8 1090 345 S1510 206 1570 267"></path><path d="M-5 357 C370 406 810 4 1090 350 S1510 208 1570 276"></path><path d="M-5 365 C370 400 810 0 1090 355 S1510 210 1570 285"></path><path d="M-5 373 C370 394 810 -4 1090 360 S1510 212 1570 294"></path>
+          </g>
+        </svg>
+        <div class="wrap hero__grid">
+          <div class="hero__text">
+            <p class="hero__kicker">
+              <svg viewBox="0 0 27 24" width="27" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true">
+                <path d="M2 10v4m5-8v12m5-16v20m5-14v8m5-11v14m5-9v4"></path>
+              </svg>
+              <span>网易云音乐 3.x 播放页插件</span>
+            </p>
+            <h1 id="player" data-enter-whole><span>Mizore</span> <span class="accent">Player</span></h1>
+            <p class="hero__lead"><span>集成原版网易云的收藏播放和播放列表功能
+优化播放页面显示，且自带无右侧歌词的古典模式</span></p>
+            <div class="release">
+              <a class="btn btn--primary" href="/Mizore-Player/MizorePlayer-Setup-4.7.5-x64.exe" download>
+                <svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">
+  <path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"></path>
+</svg><span>下载 Windows 版</span>
+              </a>
+              <p class="metadata">
+                <span>v4.7.5</span> <span>x64</span> <span>15.4 MiB</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="hero__media" data-enter-media>
+            <div class="app-frame">
+              <div id="lyrics" role="tabpanel" aria-labelledby="tab-lyrics">
+                  <a class="screenshot" href="/Mizore-Player/lyrics-2560.webp" aria-label="放大普通模式" aria-haspopup="dialog">
+                    <img src="/Mizore-Player/lyrics-960.webp" srcset="/Mizore-Player/lyrics-960.webp 960w, /Mizore-Player/lyrics-1600.webp 1600w" sizes="(max-width: 959px) 92vw, (max-width: 1440px) 54vw, 770px" width="2560" height="1516" alt="双语歌词优化展示" loading="eager" fetchpriority="high">
+                    <span class="expand"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">
+  <path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"></path>
+</svg></span>
+                  </a>
+                </div><div id="classical" role="tabpanel" aria-labelledby="tab-classical" hidden>
+                  <a class="screenshot" href="/Mizore-Player/classical-2560.webp" aria-label="放大古典模式" aria-haspopup="dialog">
+                    <img src="/Mizore-Player/classical-960.webp" srcset="/Mizore-Player/classical-960.webp 960w, /Mizore-Player/classical-1600.webp 1600w" sizes="(max-width: 959px) 92vw, (max-width: 1440px) 54vw, 770px" width="2560" height="1516" alt="古典音乐模式展示" loading="lazy" fetchpriority="auto">
+                    <span class="expand"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">
+  <path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"></path>
+</svg></span>
+                  </a>
+                </div><div id="queue" role="tabpanel" aria-labelledby="tab-queue" hidden>
+                  <a class="screenshot" href="/Mizore-Player/queue-2560.webp" aria-label="放大播放列表" aria-haspopup="dialog">
+                    <img src="/Mizore-Player/queue-960.webp" srcset="/Mizore-Player/queue-960.webp 960w, /Mizore-Player/queue-1600.webp 1600w" sizes="(max-width: 959px) 92vw, (max-width: 1440px) 54vw, 770px" width="2560" height="1516" alt="播放列表生态展示" loading="lazy" fetchpriority="auto">
+                    <span class="expand"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">
+  <path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"></path>
+</svg></span>
+                  </a>
+                </div><div id="settings" role="tabpanel" aria-labelledby="tab-settings" hidden>
+                  <a class="screenshot" href="/Mizore-Player/settings-2560.webp" aria-label="放大界面设置" aria-haspopup="dialog">
+                    <img src="/Mizore-Player/settings-960.webp" srcset="/Mizore-Player/settings-960.webp 960w, /Mizore-Player/settings-1600.webp 1600w" sizes="(max-width: 959px) 92vw, (max-width: 1440px) 54vw, 770px" width="2560" height="1516" alt="设置界面展示" loading="lazy" fetchpriority="auto">
+                    <span class="expand"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">
+  <path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"></path>
+</svg></span>
+                  </a>
+                </div>
+            </div>
+            <div class="tabs" role="tablist" aria-label="界面预览" hidden>
+              <button type="button" role="tab" class="tab" id="tab-lyrics" aria-selected="true" aria-controls="lyrics" tabindex="0">
+                  <svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">
+  <path d="M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1ZM7.5 9h9M7.5 13h5"></path>
+</svg><span>普通模式</span>
+                </button><button type="button" role="tab" class="tab" id="tab-classical" aria-selected="false" aria-controls="classical" tabindex="-1">
+                  <svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">
+  <path d="M3 6h18M4 6l8-4 8 4M5 18h14M3 21h18M6 9v6m4-6v6m4-6v6m4-6v6"></path>
+</svg><span>古典模式</span>
+                </button><button type="button" role="tab" class="tab" id="tab-queue" aria-selected="false" aria-controls="queue" tabindex="-1">
+                  <svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">
+  <path d="M3 5h14M3 11h9M3 17h6M18 17V9l3 1.5M18 17a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"></path>
+</svg><span>播放列表</span>
+                </button><button type="button" role="tab" class="tab" id="tab-settings" aria-selected="false" aria-controls="settings" tabindex="-1">
+                  <svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">
+  <path d="M3 7h4m5 0h9M3 17h9m5 0h4M12 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0ZM17 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Z"></path>
+</svg><span>界面设置</span>
+                </button>
+            </div>
+            <noscript>
+              <div class="fallback">
+                <a href="/Mizore-Player/lyrics-2560.webp">普通模式</a><a href="/Mizore-Player/classical-2560.webp">古典模式</a><a href="/Mizore-Player/queue-2560.webp">播放列表</a><a href="/Mizore-Player/settings-2560.webp">界面设置</a>
+              </div>
+            </noscript>
+          </div>
+        </div>
+      </section>
+
+      <section class="guide" id="install" aria-labelledby="guide-title">
+        <div class="wrap">
+          <div class="guide-intro">
+            <h2 id="guide-title"><span>安装指南</span></h2>
+            <p><span>需要网易云音乐 3.x 桌面版。</span></p>
+            <p><span>安装包内含 Mizore Player 4.7.5 和 BetterNCM 插件。没有安装 Better NZM 的用户也能直接下载使用。</span></p>
+            <a class="btn btn--primary" href="/Mizore-Player/MizorePlayer-Setup-4.7.5-x64.exe" download>
+              <svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">
+  <path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"></path>
+</svg><span>下载 Windows 版</span>
+            </a>
+            <details class="verify">
+              <summary><span>查看 SHA-256 校验值</span></summary>
+              <code>01f5d5e2007467db859828880cca8ddf12522f797ce6fb30a5ba9dd9555beb02</code>
+              <button type="button" id="copy" data-success="复制成功" data-fallback="复制失败" hidden>
+                <svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">
+  <path d="M10 9h9a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2ZM4 15a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1"></path>
+</svg><span role="status"><span>复制校验值</span></span>
+              </button>
+            </details>
+          </div>
+          <div class="instructions">
+            <ol>
+              <li>
+                <h3><span>退出网易云音乐</span></h3>
+                <p><span>在 Windows 系统托盘中右键点击网易云音乐图标，选择「退出」。</span></p>
+              </li>
+              <li>
+                <h3><span>运行安装程序</span></h3>
+                <p><span>确认客户端位置后，点击「一键安装」。如果未自动找到客户端，请在安装目录中选择 cloudmusic.exe。写入 BetterNCM 时需要管理员权限。</span></p>
+              </li>
+              <li>
+                <h3><span>进入 Mizore Player 界面</span></h3>
+                <p><span>重新打开网易云音乐，播放一首歌；此时网易云音乐原声播放界面即被替换为 Mizore Player 界面。在右上角的设置中可以切换布局、调整封面取色和歌词动效。</span></p>
+              </li>
+            </ol>
+            <details>
+              <summary><span>已装的播放页插件会怎样处理？</span></summary>
+              <p><span>安装程序会先在本地备份被替换的插件。为避免冲突，它会移出 BetterNCM 内已有的 Refined Now Playing 和 Apple Music-like 歌词。你可以在 BetterNCM 设置的「插件总览」里管理插件。</span></p>
+            </details>
+            <details>
+              <summary><span>安装时提示缺少运行库怎么办？</span></summary>
+              <p><span>请安装 Microsoft Visual C++ 2015–2022 运行库（x64），然后重新运行安装程序。</span></p>
+            </details>
+          </div>
+        </div>
+        <footer class="wrap">
+          <span><span>Mizore Player</span> <span class="version">v4.7.5</span></span>
+          <a href="https://github.com/sulcop5" rel="noopener noreferrer" target="_blank">
+            <img src="/_astro/github.QpYQ9fJQ.svg" width="18" height="18" alt="GitHub" loading="lazy"><span>Sulcop5</span><svg width="15" height="15" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">
+  <path d="M6 18 18 6M7.5 6H18v10.5"></path>
+</svg>
+          </a>
+          <a href="#top"><span>回到顶部</span><svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">
+  <path d="M12 20V4m-7 7 7-7 7 7"></path>
+</svg></a>
+        </footer>
+      </section>
+    </main>
+
+    <dialog aria-label="界面预览" id="viewer">
+      <div class="viewer-bar">
+        <span id="viewer-label"></span>
+        <button type="button" aria-label="关闭预览" autofocus><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">
+  <path d="M5 5l14 14M5 19 19 5"></path>
+</svg></button>
+      </div>
+      <div class="viewer-image"></div>
+    </dialog>
+    <script type="module" src="/Mizore-Player/assets/motion/motion.js"></script>
+    <script type="module">var e=document.querySelector(`[role="tablist"]`),t=Array.from(e.querySelectorAll(`[role="tab"]`)),n=t.map(e=>document.getElementById(e.getAttribute(`aria-controls`)));function r(e){t.forEach((t,r)=>{t.setAttribute(`aria-selected`,String(r===e)),t.tabIndex=r===e?0:-1,n[r].hidden=r!==e})}e.hidden=!1,t.forEach((e,n)=>{e.addEventListener(`click`,()=>r(n)),e.addEventListener(`keydown`,e=>{let i;switch(e.key){case`ArrowRight`:i=(n+1)%t.length;break;case`ArrowLeft`:i=(n+t.length-1)%t.length;break;case`Home`:i=0;break;case`End`:i=t.length-1;break;default:return}e.preventDefault(),r(i),t[i].focus()})});var i=document.querySelector(`#viewer`),a=i.querySelector(`.viewer-image`),o=i.querySelector(`button`),s=i.querySelector(`#viewer-label`);n.forEach((e,n)=>{let r=e.querySelector(`a`);r.addEventListener(`click`,o=>{if(!i.showModal||o.ctrlKey||o.metaKey||o.shiftKey||o.altKey)return;o.preventDefault();let c=new Image(2560,1516);c.alt=e.querySelector(`img`).alt,c.src=r.href,a.replaceChildren(c),s.textContent=t[n].textContent,a.classList.remove(`zoom`),i.showModal()})}),o.addEventListener(`click`,()=>i.close()),i.addEventListener(`click`,e=>{e.target===i&&i.close()}),a.addEventListener(`click`,e=>{let t=e.target;if(!(t instanceof HTMLImageElement))return;let n=e.offsetX/t.width,r=e.offsetY/t.height;a.classList.toggle(`zoom`)&&(a.scrollLeft=n*t.width-a.clientWidth/2,a.scrollTop=r*t.height-a.clientHeight/2)});var c=document.querySelector(`#copy`),l=c.querySelector(`span span`),u=l.textContent,d=document.querySelector(`.verify code`);c.hidden=!1;var f;c.addEventListener(`click`,async()=>{window.clearTimeout(f);try{await navigator.clipboard.writeText(d.textContent),l.textContent=c.dataset.success}catch{window.getSelection()?.selectAllChildren(d),l.textContent=c.dataset.fallback}f=window.setTimeout(()=>{l.textContent=u},2400)});</script>
+  </body>
+</html>
